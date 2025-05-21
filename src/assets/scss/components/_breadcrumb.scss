@@ -1,0 +1,30 @@
+//
+// breadcrumb.scss
+//
+
+// Breadcrumb item arrow
+.breadcrumb-item {
+    >a {
+        color: var(--#{$prefix}body-color);
+
+        &:hover {
+            color: $primary;
+        }
+    }
+
+    +.breadcrumb {
+        svg {
+            font-family: "boxicons";
+            font-size: 1rem;
+        }
+    }
+
+    &.active {
+        color: $breadcrumb-active-color;
+    }
+}
+
+
+.breadcrumb {
+    margin-bottom: 0;
+}
