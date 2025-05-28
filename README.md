@@ -1,50 +1,33 @@
-# React + TypeScript + Vite
+# Getting Started with Phoenix-React
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Welcome to the ReactJS version of the original Phoenix theme. This document will guide you on how the Phoenix-React theme is organized, the basics of customization, and how to compile it from the source code if needed.
 
-Currently, two official plugins are available:
+## Running in Local Environment
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+This project is scaffolded using Create React App.
 
-## Expanding the ESLint configuration
+- Install Node.js if you do not already have it installed on your machine.
+- Open the “phoenix-react-{version}” directory with your cmd or terminal and run npm i
+- This command will download all the necessary dependencies for phoenix in the node_modules directory.
+- Run npm start. A local web server will start at http://localhost:3000.
 
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
+## Creating a Production Build
 
-- Configure the top-level `parserOptions` property like this:
+After you've done your customization and are ready to build, follow these steps:
 
-```js
-export default tseslint.config({
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+- Edit homepage in your package.json file to change asset files relative paths. For more information, visit Create React App Doc.
+- Then Run npm run build command in your project directory to make the Production build.
+
+This will create an optimized production build by compiling, merging, and minifying all the source files as necessary and will put them in the build/ folder.
+
+To run the production build locally, run the following commands:
+
+```shell
+ npm install -g serve
+ serve -s build
 ```
 
-- Replace `tseslint.configs.recommended` to `tseslint.configs.recommendedTypeChecked` or `tseslint.configs.strictTypeChecked`
-- Optionally add `...tseslint.configs.stylisticTypeChecked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and update the config:
+### Design File
 
-```js
-// eslint.config.js
-import react from 'eslint-plugin-react'
-
-export default tseslint.config({
-  // Set the react version
-  settings: { react: { version: '18.3' } },
-  plugins: {
-    // Add the react plugin
-    react,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended rules
-    ...react.configs.recommended.rules,
-    ...react.configs['jsx-runtime'].rules,
-  },
-})
-```
+Get the figma design file here:
+[https://www.figma.com/design/s2oA3ZYWiYRG6yfXewBSlw/Phoenix-React-Distributed-(v1.9.0)](<https://www.figma.com/design/s2oA3ZYWiYRG6yfXewBSlw/Phoenix-React-Distributed-(v1.9.0)
