@@ -90,7 +90,7 @@
   --phoenix-body-font-weight: 400;
   --phoenix-body-line-height: 1.49;
   --phoenix-body-color: #31374a;
-  --phoenix-body-color-rgb: 49, 55, 74;
+  --phoenix-body-color-rgb: #0f111a;
   --phoenix-body-bg: #f5f7fa;
   --phoenix-body-bg-rgb: 245, 247, 250;
   --phoenix-emphasis-color: #141824;
@@ -140,7 +140,7 @@
 [data-bs-theme=dark] {
   color-scheme: dark;
   --phoenix-body-color: #9fa6bc;
-  --phoenix-body-color-rgb: 159, 166, 188;
+  --phoenix-body-color-rgb: #0f111a;
   --phoenix-body-bg: #0f111a;
   --phoenix-body-bg-rgb: 15, 17, 26;
   --phoenix-emphasis-color: #eff2f6;
@@ -10673,7 +10673,7 @@ textarea.form-control-lg {
 
 .text-body {
   --phoenix-text-opacity: 1;
-  color: rgba(var(--phoenix-body-color-rgb), var(--phoenix-text-opacity)) !important;
+  color:rgba(var(--phoenix-body-color-rgb), var(--phoenix-text-opacity)) !important;
 }
 
 .text-muted {
@@ -35460,4 +35460,7 @@ a[href].bg-body-secondary:hover, a[href].bg-body-secondary:focus {
 
 .treeview-body-height {
   height: 28.75rem;
+}
+.newButton{
+  color: #5E29C9
 }

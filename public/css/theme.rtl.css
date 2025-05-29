@@ -10647,7 +10647,7 @@ textarea.form-control-lg {
 
 .text-body {
   --phoenix-text-opacity: 1;
-  color: rgba(var(--phoenix-body-color-rgb), var(--phoenix-text-opacity)) !important;
+  color: red
 }
 
 .text-muted {

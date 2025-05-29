@@ -235,7 +235,7 @@ const routes: RouteObject[] = [
         path: '/',
         element: (
           <MainLayoutProvider>
-            <MainLayout />
+            <SplitSignIn/>
           </MainLayoutProvider>
         ),
         children: [
