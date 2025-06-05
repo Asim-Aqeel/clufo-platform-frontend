@@ -19,6 +19,7 @@
     "@fullcalendar/list": "^6.1.9",
     "@fullcalendar/react": "^6.1.9",
     "@fullcalendar/timegrid": "^6.1.9",
+    "@hookform/resolvers": "^5.0.1",
     "@iconscout/react-unicons": "^2.0.2",
     "@picmo/popup-picker": "^5.8.5",
     "@react-leaflet/core": "^2.1.0",
@@ -60,6 +61,7 @@
     "react-dom": "^18.2.0",
     "react-dropzone": "^14.2.3",
     "react-flatpickr": "^3.10.13",
+    "react-hook-form": "^7.56.4",
     "react-intersection-observer": "^9.16.0",
     "react-leaflet": "^4.2.1",
     "react-live": "^3.1.2",
@@ -78,7 +80,8 @@
     "vite-plugin-checker": "^0.9.1",
     "vite-tsconfig-paths": "^5.0.1",
     "web-vitals": "^3.5.0",
-    "worker-loader": "^3.0.8"
+    "worker-loader": "^3.0.8",
+    "yup": "^1.6.1"
   },
   "scripts": {
     "dev": "vite",

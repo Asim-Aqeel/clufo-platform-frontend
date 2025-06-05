@@ -1,5 +1,5 @@
 import React from 'react';
-import logo from 'assets/img/icons/logo.png';
+import logo from 'assets/img/clufo/logo.png';
 import classNames from 'classnames';
 
 interface LogoProps {
@@ -9,7 +9,7 @@ interface LogoProps {
   className?: string;
 }
 
-const Logo = ({ width = 27, text = true, textClass, className }: LogoProps) => {
+const Logo = ({ width = 50, text = true, textClass, className }: LogoProps) => {
   return (
     <div className={classNames(className, 'd-flex align-items-center')}>
       <img src={logo} alt="phoenix" width={width} />

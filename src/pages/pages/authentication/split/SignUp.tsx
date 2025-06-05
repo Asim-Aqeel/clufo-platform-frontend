@@ -1,5 +1,5 @@
 import AuthSplitLayout from 'layouts/AuthSplitLayout';
-import bg from 'assets/img/bg/32.png';
+import bg from 'assets/img/clufo/bacground_clufo.png';
 import SignUpForm from 'components/modules/auth/SignUpForm';
 
 const SignUp = () => {
