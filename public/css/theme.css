@@ -26681,6 +26681,7 @@ html:not(.navbar-vertical-collapsed) .navbar-vertical.navbar-expand-xs .navbar-v
     z-index: 2;
   }
 
+  
   &.last::before {
     height: 0.75rem;
   }
