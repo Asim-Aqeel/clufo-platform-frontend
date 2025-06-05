@@ -47,7 +47,7 @@ const NavItems = () => {
           <NotificationDropdownMenu />
         </Dropdown>
       </Nav.Item>
-      <Nav.Item>
+      {/* <Nav.Item>
         <Dropdown autoClose="outside" className="h-100">
           <Dropdown.Toggle
             as={Link}
@@ -75,7 +75,7 @@ const NavItems = () => {
           </Dropdown.Toggle>
           <NineDotMenu />
         </Dropdown>
-      </Nav.Item>
+      </Nav.Item> */}
       <Nav.Item>
         <Dropdown autoClose="outside" className="h-100">
           <Dropdown.Toggle
@@ -84,7 +84,15 @@ const NavItems = () => {
             className="dropdown-caret-none nav-link pe-0 py-0 lh-1 h-100 d-flex align-items-center"
             variant=""
           >
+            <div className=' d-flex align-items-center gap-2'>
             <Avatar src={avatar57} size="l" />
+            <div className=' d-flex flex-column align-items-center'><span className='fs-8'>Welcome Back</span> 
+            <strong className='fs-8' style={{color:'black'}}>Clufo member</strong>
+            </div>
+            
+            </div>
+            
+            
           </Dropdown.Toggle>
           <ProfileDropdownMenu />
         </Dropdown>

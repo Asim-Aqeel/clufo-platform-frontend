@@ -31,7 +31,7 @@ const NavItemsSlim = () => {
             className="dropdown-caret-none nav-link py-0"
             variant=""
           >
-            <FeatherIcon icon="bell" size={12} />
+            {/* <FeatherIcon icon="bell" size={12} /> */}
           </Dropdown.Toggle>
           <NotificationDropdownMenu />
         </Dropdown>
@@ -66,6 +66,7 @@ const NavItemsSlim = () => {
         </Dropdown>
       </Nav.Item>
       <Nav.Item>
+   
         <Dropdown autoClose="outside">
           <Dropdown.Toggle
             as={Link}
@@ -76,6 +77,7 @@ const NavItemsSlim = () => {
             Olivia <FontAwesomeIcon icon={faChevronDown} className="fs-10" />
           </Dropdown.Toggle>
           <ProfileDropdownMenu />
+        
         </Dropdown>
       </Nav.Item>
 

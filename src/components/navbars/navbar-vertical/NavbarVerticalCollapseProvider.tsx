@@ -20,6 +20,7 @@ const NavbarVerticalCollapseProvider = ({ children }: PropsWithChildren) => {
   const [openItems, setOpenItems] = useState(['']);
   return (
     <NavbarVerticalCollapseContext.Provider value={{ openItems, setOpenItems }}>
+      hi
       {children}
     </NavbarVerticalCollapseContext.Provider>
   );

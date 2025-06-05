@@ -22,7 +22,7 @@ const DropdownSearchBox = ({
   const [openDropdown, setOpenDropdown] = useState(false);
   const [searchInputValue, setSearchInputValue] = useState('');
   return (
-    <Dropdown
+    <Dropdown style={{width:"70%"}}
       className={className}
       onToggle={() => setOpenDropdown(!openDropdown)}
       show={openDropdown}
@@ -32,6 +32,7 @@ const DropdownSearchBox = ({
           placeholder="Search..."
           className={searchBoxClassName}
           value={searchInputValue}
+          inputClassName=''
           onChange={({ target }) => {
             setSearchInputValue(target.value);
             setOpenDropdown(true);
@@ -41,8 +42,9 @@ const DropdownSearchBox = ({
       </Dropdown.Toggle>
       {children && (
         <Dropdown.Menu
-          className="dropdown-menu border font-base start-0 py-0 overflow-hidden w-100"
-          style={{ width: 400 }}
+        style={{width:"32%"}}
+          className="dropdown-menu border font-base start-0 py-0 overflow-hidden "
+       
         >
           {Children.map(children, child =>
             cloneElement(child as ReactElement, {

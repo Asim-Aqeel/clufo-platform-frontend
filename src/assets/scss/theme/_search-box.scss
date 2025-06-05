@@ -47,6 +47,7 @@
 }
 
 .navbar-top-search-box {
+
   .search-input {
     &:focus {
       border-color: var(--#{$prefix}gray-300);
@@ -59,6 +60,7 @@
     border-radius: 0.375rem 0.375rem 0 0 !important;
   }
   .dropdown-menu {
+   
     margin-top: 0;
     &.show {
       border-top: 0 !important;

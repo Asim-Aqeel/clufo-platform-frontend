@@ -11,7 +11,7 @@ import Button from 'components/base/Button';
 import NavbarTopNav from '../navbar-horizontal/NavbarTopNav';
 import { useBreakpoints } from 'providers/BreakpointsProvider';
 import NavbarVerticalCollapseProvider from './NavbarVerticalCollapseProvider';
-
+import club from "../../../assets/img/clufo/club.png"
 const NavbarVerical = () => {
   const {
     config: {
@@ -36,7 +36,15 @@ const NavbarVerical = () => {
         }
       >
         <Navbar.Collapse id="navbarVerticalCollapse" in={openNavbarVertical}>
+           
           <div className="navbar-vertical-content">
+          <div className="navbar-avatar-container text-center my-2 mb-4">
+            <img
+              src={club || '/images/avatar-placeholder.png'} // fallback placeholder
+              alt="Club Logo"
+              className="navbar-avatar-img"
+            />
+          </div>
             <Nav className="flex-column" as="ul" id="navbarVerticalNav">
               {routes.map(route => (
                 <Nav.Item key={route.label}>

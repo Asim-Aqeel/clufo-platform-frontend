@@ -23,11 +23,13 @@ interface NavItemProps {
 }
 
 const NavItem = ({ route, level }: NavItemProps) => {
+ 
   const {
     config: { isNavbarVerticalCollapsed }
   } = useAppContext();
   const { setOpenItems, openItems } = useNavbarVerticalCollapse();
   return (
+    <>
     <Nav.Item as="li">
       <NavLink
         to={route.path ? route.path : '#!'}
@@ -92,6 +94,7 @@ const NavItem = ({ route, level }: NavItemProps) => {
         </div>
       </NavLink>
     </Nav.Item>
+    </>
   );
 };
 
@@ -133,18 +136,23 @@ const CollapsableNavItem = ({ route, level }: NavItemProps) => {
     <>
       <Nav.Link
         onClick={() => {
+          
           if (route.name === openItems[level]) {
             updateOpenItems('');
           } else {
             updateOpenItems(route.name);
           }
+          console.warn("clickkkked", openItems,route.name,level,route)
         }}
         className={classNames('dropdown-indicator', {
           'label-1': level === 1,
           collapsed: openItems[level] !== route.name,
-          'text-body-quaternary': !route.active
+          'text-body-quaternary': !route.active,
+          'newActive': openItems[level] == route.name && level==1
         })}
+        style={{background:(openItems[level] == route.name && level==1)?'#7641D8':'',color:(openItems[level] == route.name && level==1)?'white':''}}
         aria-expanded={openItems[level] === route.name}
+
       >
         <div className="d-flex align-items-center">
           <div className="dropdown-indicator-icon">
@@ -191,7 +199,7 @@ const CollapsableNavItem = ({ route, level }: NavItemProps) => {
         <Collapse in={openItems[level] === route.name} className="nav parent">
           <div>
             {level === 1 && (
-              <div className="collapsed-nav-item-title d-none">
+              <div className="collapsed-nav-item-title d-none ">
                 {capitalize(route.name)}
                 {isNavbarVerticalCollapsed && route.new && (
                   <Badge variant="phoenix" bg="warning" className="ms-2">
@@ -205,6 +213,7 @@ const CollapsableNavItem = ({ route, level }: NavItemProps) => {
                 )}
               </div>
             )}
+        
             <NavbarVerticalMenu routes={route.pages || []} level={level + 1} />
           </div>
         </Collapse>
@@ -216,29 +225,40 @@ const CollapsableNavItem = ({ route, level }: NavItemProps) => {
 const NavbarVerticalMenu = ({ routes, level }: NavbarVerticalMenuProps) => {
   return (
     <>
-      {routes.map(route => (
-        <div key={route.name}>
-          {level === 1 ? (
-            <div className="nav-item-wrapper">
+      {routes.map((route, index) => {
+        const isLast = index === routes.length - 1;
+
+        if (level === 1) {
+          return (
+            <div className="nav-item-wrapper" key={route.name}>
               {route.pages ? (
                 <CollapsableNavItem route={route} level={level} />
               ) : (
                 <NavItem route={route} level={level} />
               )}
             </div>
-          ) : (
-            <>
-              {route.pages ? (
-                <CollapsableNavItem route={route} level={level} />
-              ) : (
-                <NavItem route={route} level={level} />
-              )}
-            </>
-          )}
-        </div>
-      ))}
+          );
+        }
+
+        return (
+          <div
+            key={route.name}
+            className={classNames('nav-item-wrapper level-2', {
+              last: isLast
+            })}
+          >
+            <span className="dot-indicator" />
+            {route.pages ? (
+              <CollapsableNavItem route={route} level={level} />
+            ) : (
+              <NavItem route={route} level={level} />
+            )}
+          </div>
+        );
+      })}
     </>
   );
 };
+
 
 export default NavbarVerticalMenu;
