@@ -320,7 +320,7 @@
   --phoenix-navbar-vertical-link-color: #525b75;
   --phoenix-navbar-vertical-link-hover-color: #3e465b;
   --phoenix-navbar-vertical-link-hover-bg: #eff2f6;
-  --phoenix-navbar-vertical-link-active-color: #000000;
+  --phoenix-navbar-vertical-link-active-color: #3874ff;
   --phoenix-navbar-vertical-link-disable-color: #8a94ad;
   --phoenix-navbar-vertical-width: 15.875rem;
   --phoenix-navbar-vertical-dropdown-indicator-color: #8a94ad;
@@ -26611,24 +26611,9 @@ html:not(.navbar-vertical-collapsed) .navbar-vertical.navbar-expand-xs .navbar-v
   display: none;
 }
 .navbar-vertical .navbar-vertical-content {
-  padding: 2rem 0;
+  padding: 1rem 0;
   overflow-y: auto;
 }
-.navbar-avatar-container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.navbar-avatar-img {
-  width: 107px;
-  height: 107px;
-  object-fit: cover;
-  border-radius: 50%;
-  border: 2px solid #ddd;
-  background-color: #f8f9fa;
-}
-
 .navbar-vertical .navbar-vertical-content .navbar-vertical-label {
   text-transform: uppercase;
   font-weight: 700;
@@ -26656,41 +26641,7 @@ html:not(.navbar-vertical-collapsed) .navbar-vertical.navbar-expand-xs .navbar-v
 .navbar-vertical .navbar-vertical-content .navbar-nav .nav-link:hover {
   color: var(--phoenix-navbar-vertical-link-hover-color);
 }
-.nav-item-wrapper.level-2 {
-  position: relative;
-  padding-left: 1.5rem;
-
-
-  &::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 50px; 
-    height: 100%;
-    border: 1px dotted #21ADBD;
-  }
-
-  .dot-indicator {
-    position: absolute;
-    top: 0.75rem;
-    left: 47px; 
-    width: 8px;
-    height: 8px;
-    background-color: #21ADBD;
-    border-radius: 50%;
-    z-index: 2;
-  }
-
-  
-  &.last::before {
-    height: 0.75rem;
-  }
-}
-
-
-
 .navbar-vertical .navbar-vertical-content .navbar-nav .nav-link.active {
-  font-weight: 700 !important;
   color: var(--phoenix-navbar-vertical-link-active-color);
 }
 .navbar-vertical .navbar-vertical-content .navbar-nav .nav-link.nav-link-disable {
@@ -26705,7 +26656,7 @@ html:not(.navbar-vertical-collapsed) .navbar-vertical.navbar-expand-xs .navbar-v
   padding-left: 3.125rem;
 }
 .navbar-vertical .navbar-vertical-content .navbar-nav .nav .nav .nav-link {
-  padding-left: 3.875rem;
+  /* padding-left: 3.875rem; */
 }
 .navbar-vertical .navbar-vertical-content .navbar-nav .nav .nav .nav .nav-link {
   padding-left: 4.625rem;
@@ -26840,7 +26791,7 @@ html:not(.navbar-vertical-collapsed) .navbar-vertical.navbar-expand-xs .navbar-v
     background-color: var(--phoenix-navbar-vertical-link-hover-bg);
   }
   .navbar-vertical.navbar-expand-xxl .navbar-vertical-content .navbar-nav .nav .nav-link {
-    /* padding-left: 3.3125rem; */
+    padding-left: 3.3125rem;
     scroll-margin-top: 200px;
   }
   .navbar-vertical.navbar-expand-xxl .navbar-vertical-content .navbar-nav .nav .nav-link .nav-link-text {
@@ -26915,7 +26866,7 @@ html:not(.navbar-vertical-collapsed) .navbar-vertical.navbar-expand-xs .navbar-v
     background-color: var(--phoenix-navbar-vertical-link-hover-bg);
   }
   .navbar-vertical.navbar-expand-xl .navbar-vertical-content .navbar-nav .nav .nav-link {
-    /* padding-left: 3.3125rem; */
+    padding-left: 3.3125rem;
     scroll-margin-top: 200px;
   }
   .navbar-vertical.navbar-expand-xl .navbar-vertical-content .navbar-nav .nav .nav-link .nav-link-text {
@@ -26990,7 +26941,7 @@ html:not(.navbar-vertical-collapsed) .navbar-vertical.navbar-expand-xs .navbar-v
     background-color: var(--phoenix-navbar-vertical-link-hover-bg);
   }
   .navbar-vertical.navbar-expand-lg .navbar-vertical-content .navbar-nav .nav .nav-link {
-    /* padding-left: 3.3125rem; */
+    padding-left: 3.3125rem;
     scroll-margin-top: 200px;
   }
   .navbar-vertical.navbar-expand-lg .navbar-vertical-content .navbar-nav .nav .nav-link .nav-link-text {
@@ -27000,7 +26951,7 @@ html:not(.navbar-vertical-collapsed) .navbar-vertical.navbar-expand-xs .navbar-v
     padding-left: 3px;
   }
   .navbar-vertical.navbar-expand-lg .navbar-vertical-content .navbar-nav .nav .nav .nav-link {
-    padding-left: 4.375rem;
+    /* padding-left: 4.375rem; */
   }
   .navbar-vertical.navbar-expand-lg .navbar-vertical-content .navbar-nav .nav .nav .nav .nav-link {
     padding-left: 5.125rem;
@@ -27065,7 +27016,7 @@ html:not(.navbar-vertical-collapsed) .navbar-vertical.navbar-expand-xs .navbar-v
     background-color: var(--phoenix-navbar-vertical-link-hover-bg);
   }
   .navbar-vertical.navbar-expand-md .navbar-vertical-content .navbar-nav .nav .nav-link {
-    /* padding-left: 3.3125rem; */
+    padding-left: 3.3125rem;
     scroll-margin-top: 200px;
   }
   .navbar-vertical.navbar-expand-md .navbar-vertical-content .navbar-nav .nav .nav-link .nav-link-text {
@@ -27140,7 +27091,7 @@ html:not(.navbar-vertical-collapsed) .navbar-vertical.navbar-expand-xs .navbar-v
     background-color: var(--phoenix-navbar-vertical-link-hover-bg);
   }
   .navbar-vertical.navbar-expand-sm .navbar-vertical-content .navbar-nav .nav .nav-link {
-    /* padding-left: 3.3125rem; */
+    padding-left: 3.3125rem;
     scroll-margin-top: 200px;
   }
   .navbar-vertical.navbar-expand-sm .navbar-vertical-content .navbar-nav .nav .nav-link .nav-link-text {
@@ -27214,7 +27165,7 @@ html:not(.navbar-vertical-collapsed) .navbar-vertical.navbar-expand-xs .navbar-v
   background-color: var(--phoenix-navbar-vertical-link-hover-bg);
 }
 .navbar-vertical.navbar-expand-xs .navbar-vertical-content .navbar-nav .nav .nav-link {
-  /* padding-left: 3.3125rem; */
+  padding-left: 3.3125rem;
   scroll-margin-top: 200px;
 }
 .navbar-vertical.navbar-expand-xs .navbar-vertical-content .navbar-nav .nav .nav-link .nav-link-text {
@@ -28373,7 +28324,7 @@ html:not(.navbar-vertical-collapsed) .navbar-vertical.navbar-expand-xs .navbar-v
 }
 
 .navbar-vertical + .navbar-top .navbar-brand {
-  margin-left: 1.4rem;
+  margin-left: 0.4rem;
 }
 
 .theme-control-toggle .theme-control-toggle-label {
@@ -35509,4 +35460,36 @@ a[href].bg-body-secondary:hover, a[href].bg-body-secondary:focus {
 
 .treeview-body-height {
   height: 28.75rem;
+}
+
+
+.nav-item-wrapper.level-2 {
+  position: relative;
+  padding-left: 1.5rem;
+ 
+ 
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50px;
+    height: 100%;
+    border: 1px dotted #21ADBD;
+  }
+ 
+  .dot-indicator {
+    position: absolute;
+    top: 0.75rem;
+    left: 47px;
+    width: 8px;
+    height: 8px;
+    background-color: #21ADBD;
+    border-radius: 50%;
+    z-index: 2;
+  }
+ 
+ 
+  &.last::before {
+    height: 0.75rem;
+  }
 }

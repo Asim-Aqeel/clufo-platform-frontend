@@ -18,7 +18,7 @@ const WizardFormFooter = ({
   hidePrevBtn?: boolean;
   handleSubmit?: () => void;
 }) => {
-  const { selectedStep, goToStep, getCanNextPage, getCanPreviousPage } =
+  const { selectedStep, goToStep, getCanNextPage, getCanPreviousPage,formData } =
     useWizardFormContext();
 
   return (
@@ -43,6 +43,7 @@ const WizardFormFooter = ({
         endIcon={<FontAwesomeIcon icon={faChevronRight} className="fs-10" />}
         onClick={() => {
           if (getCanNextPage) {
+            console.log('object :>> ', formData);
             goToStep(selectedStep + 1);
           } else {
             if (handleSubmit) {

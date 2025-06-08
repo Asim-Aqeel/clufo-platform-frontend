@@ -160,6 +160,7 @@ import Timeline from 'pages/pages/Timeline';
 import DraggableExample from 'pages/modules/components/DraggableExample';
 import Widgets from 'pages/modules/Widgets';
 import ComingSoon from 'pages/ComingSoon';
+import ClubRegistrationForm from 'pages/clubRegistration/ClubRegistrationForm.tsx'
 
 const FontAwesomeExample = lazy(
   () => import('pages/modules/components/FontAwesomeExample')
@@ -1306,6 +1307,15 @@ const routes: RouteObject[] = [
           {
             path: '2FA',
             element: <CardTwoFA />
+          }
+        ]
+      },
+      {
+        path: 'club',
+        children: [
+          {
+            path: 'registration',
+            element: <ClubRegistrationForm/>
           }
         ]
       },
