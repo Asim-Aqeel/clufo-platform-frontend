@@ -1,7 +1,7 @@
 import React from 'react';
 import { Navigate, Outlet } from 'react-router-dom';
 
-const AuthGuard = () => {
+const UserGuard = () => {
   const isAuthenticated = Boolean(localStorage.getItem('token')); // Replace with your auth logic
 
   if (!isAuthenticated) {
@@ -11,4 +11,4 @@ const AuthGuard = () => {
   return <Outlet />;
 };
 
-export default AuthGuard;
+export default UserGuard;

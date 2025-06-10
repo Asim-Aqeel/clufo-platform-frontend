@@ -227,7 +227,8 @@ import TripCheckout from 'pages/apps/travel-agency/trip/Checkout';
 import TripLayout from 'layouts/TripLayout';
 import FileManagerProvider from 'providers/FileManagerProvider';
 import ClubRegistrationForm from 'pages/clubRegistration/ClubRegistrationForm';
-import AuthGuard from 'components/auth/authGuard';
+import UserGuard from 'components/auth/userGuard';
+import SuperAdminGuard from 'components/auth/superAdminGuard';
 
 const routes: RouteObject[] = [
   {
@@ -249,7 +250,7 @@ const routes: RouteObject[] = [
   
   },
   {
-    element: <AuthGuard />,
+    element: <UserGuard />,
     children: [
       {
         element: <App />,
@@ -1345,7 +1346,22 @@ const routes: RouteObject[] = [
       }
 
     ]
-  }
+  },
+  {
+        element: <SuperAdminGuard />,
+        children: [
+          {
+            element: <App />,
+            children: [
+              {
+                path: 'super-admin',
+                element: <div>welcome to super admin</div>
+              }
+            ]
+          }
+
+        ]
+      }
 ];
 
 export const router = createBrowserRouter(routes, {
