@@ -2,27 +2,49 @@ import { useWizardFormContext } from 'providers/WizardFormProvider';
 import { Col, Form, Row } from 'react-bootstrap';
 import { Card } from 'react-bootstrap';
 import WizardFormFooter from 'components/wizard/WizardFormFooter';
-import classNames from 'classnames';
 import png3 from '../../assets/img/club/3.png'
 import png4 from '../../assets/img/club/4.png'
 import png5 from '../../assets/img/club/5.png'
 import png6 from '../../assets/img/club/6.png'
+import { apiCall } from 'helpers/api';
+import { useNavigate } from 'react-router-dom';
 
 const PaymentInfoForm = ({ form }: { form: any }) => {
-
+    const navigate = useNavigate();
+    
     interface WizardFormData {
         stripPaymentId: string;
         billingName: string;
         paymentPlatform: 'stripe' | 'paypal' | 'payoneer';
-        city: string;
-        zipCode: string;
-        country: string;
     }
 
 
     const methods = useWizardFormContext<WizardFormData>();
-    const { formData, onChange, validation } = methods;
-    // formData.paymentPlatform = "stripe"
+    const { formData, onChange, validation, formRefs,selectedStep  } = methods;
+
+    const handleSubmit = async () => {
+        const form = formRefs.current[selectedStep - 1];
+        if (!form?.checkValidity()) {
+            form?.classList.add('was-validated');
+            return; 
+        } 
+        try {
+            const result = await apiCall('/club/registration', {
+                method: 'POST',
+                body: formData,
+                // token: yourAuthToken, // optional
+            });
+
+            console.log('Success:', result);
+
+            navigate('/')
+
+        } catch (error: any) {
+            console.log('Error submitting:', error);
+            alert(error.message || 'Submission failed');
+        }
+    };
+
     return (
         <div style={{ height: '75vh' }} className="d-flex flex-row">
             {/* 70% Width Section */}
@@ -171,7 +193,10 @@ const PaymentInfoForm = ({ form }: { form: any }) => {
                 </div>
                 <Card.Footer className="border-top-0">
                     <WizardFormFooter
-                        className={classNames({ 'd-none': !form.getCanNextPage })}
+                        // className={classNames({ 'd-none': !form.getCanNextPage })}
+                        // hidePrevBtn={false}
+                        nextBtnLabel={"Submit"}
+                        handleSubmit={handleSubmit}
                     />
                 </Card.Footer>
 

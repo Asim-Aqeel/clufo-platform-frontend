@@ -1,9 +1,6 @@
 
-import WizardBillingForm from 'components/forms/WizardBillingForm';
-import WizardPersonalForm from 'components/forms/WizardPersonalForm';
 import WizardForm from 'components/wizard/WizardForm';
 import WizardNav from 'components/wizard/WizardNav';
-import WizardSuccessStep from 'components/wizard/WizardSuccessStep';
 import useWizardForm from 'hooks/useWizardForm';
 import WizardFormProvider from 'providers/WizardFormProvider';
 import { Card, Tab } from 'react-bootstrap';
@@ -12,33 +9,17 @@ import {
   fa1,
   fa2,
   fa3,
-  faCheck
 } from '@fortawesome/free-solid-svg-icons';
 import ClubDetailsForm from './ClubDetailsForm';
 import PlatformSettingsForm from './PlatformSettingsForm';
 import PaymentInfoForm from './PaymentInfoForm';
+import { WizardFormData } from 'pages/modules/forms/WizardExample';
 
-interface WizardFormData {
-  name: string;
-  accept_terms: boolean;
-  email: string;
-  password: string;
-  confirm_password: string;
-  gender: string;
-  phone: string;
-  dob: string;
-  address: string;
-  card: number;
-  country: string;
-  zip: number;
-  date_of_expire: string;
-  cvv: number;
-}
 
 const ClubRegistrationForm = () => {
   const form = useWizardForm<WizardFormData>({
-    totalStep: 4,
-    validation: false
+    totalStep: 3,
+    validation: true
   });
   const items = [
     {
@@ -129,9 +110,9 @@ const ClubRegistrationForm = () => {
                   <PaymentInfoForm form={form} />
                 </WizardForm>
               </Tab.Pane>
-              <Tab.Pane eventKey={4}>
+              {/* <Tab.Pane eventKey={4}>
                 <WizardSuccessStep />
-              </Tab.Pane>
+              </Tab.Pane> */}
             </Tab.Content>
           </Card.Body>
           {/* <Card.Footer className="border-top-0">

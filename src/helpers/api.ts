@@ -1,0 +1,45 @@
+type ApiMethod = 'GET' | 'POST' | 'PUT' | 'DELETE' | 'PATCH';
+
+interface ApiOptions<T> {
+    method?: ApiMethod;
+    body?: T;
+    token?: string; // optional auth token
+    headers?: Record<string, string>;
+}
+
+export async function apiCall<TResponse = any, TRequest = any>(
+    endpoint: string,
+    options: ApiOptions<TRequest> = {}
+): Promise<TResponse> {
+    const { method = 'GET', body, token, headers = {} } = options;
+
+    const defaultHeaders: Record<string, string> = {
+        'Content-Type': 'application/json',
+        ...headers,
+    };
+
+    if (token) {
+        defaultHeaders['Authorization'] = `Bearer ${token}`;
+    }
+    // const fullUrl = `${process.env.BACKEND_URL}${endpoint}`;
+    const fullUrl = `${"http://localhost:8000"}${endpoint}`;
+    const response = await fetch(fullUrl , {
+        method,
+        headers: defaultHeaders,
+        body: body ? JSON.stringify(body) : undefined,
+    });
+
+    let data = {} as any
+    try {
+        data = await response.json();
+    } catch (error) {
+        console.log(error)
+    }
+    data = response
+
+    if (!response.ok) {
+        throw new Error(data?.message || 'API error');
+    }
+
+    return data;
+}
