@@ -28,7 +28,7 @@ const SignInForm = ({ layout }: { layout: 'simple' | 'card' | 'split' }) => {
     console.log('Form Submitted:', data);
     // TODO: Handle actual login logic
     try {
-      const result = await apiCall('/api/auth/login', {
+      const result = await apiCall('/api/user/login', {
         method: 'POST',
         body: data,
       });

@@ -29,7 +29,7 @@ const PaymentInfoForm = ({ form }: { form: any }) => {
             return; 
         } 
         try {
-            const result = await apiCall('/api/auth/signup', {
+            const result = await apiCall('/api/club/signup', {
                 method: 'POST',
                 body: formData,
                 // token: yourAuthToken, // optional
