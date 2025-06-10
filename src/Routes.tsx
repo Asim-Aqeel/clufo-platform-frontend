@@ -227,6 +227,7 @@ import TripCheckout from 'pages/apps/travel-agency/trip/Checkout';
 import TripLayout from 'layouts/TripLayout';
 import FileManagerProvider from 'providers/FileManagerProvider';
 import ClubRegistrationForm from 'pages/clubRegistration/ClubRegistrationForm';
+import AuthGuard from 'components/auth/authGuard';
 
 const routes: RouteObject[] = [
   {
@@ -248,1094 +249,1101 @@ const routes: RouteObject[] = [
   
   },
   {
-    element: <App />,
+    element: <AuthGuard />,
     children: [
       {
-        element: (
-          <MainLayoutProvider>
-            <MainLayout />
-          </MainLayoutProvider>
-        ),
+        element: <App />,
         children: [
           {
-            path: 'dashboard',
+            element: (
+              <MainLayoutProvider>
+                <MainLayout />
+              </MainLayoutProvider>
+            ),
             children: [
               {
-                index: true,
-                element: (
-                  <Suspense fallback={<PhoenixLoader />}>
-                    <Ecommerce />
-                  </Suspense>
-                )
-              },
-
-              {
-                path: 'project-management',
-                element: (
-                  <Suspense fallback={<PhoenixLoader />}>
-                    <ProjectManagement />
-                  </Suspense>
-                )
-              },
-              {
-                path: 'crm',
-                element: (
-                  <Suspense fallback={<PhoenixLoader />}>
-                    <Crm />
-                  </Suspense>
-                )
-              },
-              {
-                path: 'travel-agency',
-                element: (
-                  <Suspense fallback={<PhoenixLoader />}>
-                    <TravelAgency />
-                  </Suspense>
-                )
-              }
-            ]
-          },
-          {
-            path: '/apps',
-            children: [
-              {
-                path: 'e-commerce/admin',
-                children: [
-                  {
-                    path: 'add-product',
-                    element: <AddProduct />
-                  },
-                  {
-                    path: 'products',
-                    element: <Products />
-                  },
-                  {
-                    path: 'customers',
-                    element: <Customers />
-                  },
-                  {
-                    path: 'orders',
-                    element: <Orders />
-                  },
-                  {
-                    path: 'order-details',
-                    element: <OrderDetails />
-                  },
-                  {
-                    path: 'refund',
-                    element: <Refund />
-                  },
-                  {
-                    path: 'customer-details',
-                    element: <CustomerDetails />
-                  }
-                ]
-              },
-              {
-                path: 'crm',
-                children: [
-                  {
-                    path: 'analytics',
-                    element: (
-                      <Suspense fallback={<PhoenixLoader />}>
-                        <Analytics />
-                      </Suspense>
-                    )
-                  },
-                  {
-                    path: 'deals',
-                    element: <Deals />
-                  },
-                  {
-                    path: 'deal-details',
-                    element: <DealDetails />
-                  },
-                  {
-                    path: 'report-details',
-                    element: <ReportDetails />
-                  },
-                  {
-                    path: 'leads',
-                    element: <Leads />
-                  },
-                  {
-                    path: 'lead-details',
-                    element: <LeadDetails />
-                  },
-                  {
-                    path: 'reports',
-                    element: <Reports />
-                  },
-                  {
-                    path: 'add-contact',
-                    element: <AddContact />
-                  }
-                ]
-              },
-              {
-                path: 'project-management',
-                children: [
-                  {
-                    path: 'create-new',
-                    element: <CreateNew />
-                  },
-                  {
-                    path: 'project-list-view',
-                    element: <ProjectListView />
-                  },
-                  {
-                    path: 'project-card-view',
-                    element: <ProjectCardView />
-                  },
-                  {
-                    path: 'project-board-view',
-                    element: <ProjectBoardView />
-                  },
-                  {
-                    path: 'todo-list',
-                    element: <ProjectTodoList />
-                  },
-                  {
-                    path: 'project-details',
-                    element: <ProjectDetails />
-                  }
-                ]
-              },
-              {
-                path: 'events',
-                children: [
-                  {
-                    path: 'create-an-event',
-                    element: <CreateAnEvent />
-                  },
-                  {
-                    path: 'event-detail',
-                    element: <EventDetail />
-                  }
-                ]
-              },
-              {
-                path: 'kanban',
-                children: [
-                  {
-                    path: 'kanban',
-                    element: (
-                      <Suspense fallback={<PhoenixLoader />}>
-                        <Kanban />
-                      </Suspense>
-                    )
-                  },
-                  {
-                    path: 'boards',
-                    element: <Boards />
-                  },
-                  {
-                    path: 'create-board',
-                    element: <CreateBoard />
-                  }
-                ]
-              },
-              {
-                path: 'chat',
-                element: (
-                  <Suspense fallback={<PhoenixLoader />}>
-                    <Chat />
-                  </Suspense>
-                ),
+                path: 'dashboard',
                 children: [
                   {
                     index: true,
-                    element: <ChatHomepage />
-                  },
-                  {
-                    path: ':userId/conversation',
-                    element: <ChatConversation />
-                  }
-                ]
-              },
-              {
-                path: 'social',
-                children: [
-                  {
-                    path: 'profile',
-                    element: <SocialProfile />
-                  },
-                  {
-                    path: 'settings',
-                    element: <Settings />
-                  },
-                  {
-                    path: 'feed',
-                    element: <Feed />
-                  }
-                ]
-              },
-              {
-                path: 'calendar',
-                element: (
-                  <Suspense fallback={<PhoenixLoader />}>
-                    <Calendar />
-                  </Suspense>
-                )
-              },
-              {
-                path: 'email',
-                children: [
-                  {
-                    path: 'inbox',
-                    element: <Inbox />
-                  },
-                  {
-                    path: 'email-detail',
-                    element: <EmailDetail />
-                  },
-                  {
-                    path: 'compose',
-                    element: <Compose />
-                  }
-                ]
-              },
-              {
-                path: 'travel-agency/hotel/admin',
-                children: [
-                  {
-                    path: 'add-property',
-                    element: <AddProperty />
-                  },
-                  {
-                    path: 'add-room',
-                    element: <AddRoom />
-                  },
-                  {
-                    path: 'room-listing',
-                    element: <RoomListing />
-                  },
-                  {
-                    path: 'search-room',
-                    element: <SearchRoom />
-                  }
-                ]
-              },
-              {
-                path: 'file-manager',
-                children: [
-                  {
-                    path: 'grid-view',
-                    element: (
-                      <FileManagerProvider>
-                        <Suspense fallback={<PhoenixLoader />}>
-                          <GridView />
-                        </Suspense>
-                      </FileManagerProvider>
-                    )
-                  },
-                  {
-                    path: 'list-view',
-                    element: (
-                      <FileManagerProvider>
-                        <Suspense fallback={<PhoenixLoader />}>
-                          <ListView />
-                        </Suspense>
-                      </FileManagerProvider>
-                    )
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            path: '/pages',
-            children: [
-              {
-                path: 'starter',
-                element: <Starter />
-              },
-              {
-                path: 'faq',
-                children: [
-                  {
-                    path: 'faq-accordion',
-                    element: <FaqAccordion />
-                  },
-                  {
-                    path: 'faq-tab',
-                    element: <FaqTab />
-                  }
-                ]
-              },
-              {
-                path: 'pricing',
-                children: [
-                  {
-                    path: 'pricing-column',
-                    element: <PricingColumn />
-                  },
-                  {
-                    path: 'pricing-grid',
-                    element: <PricingGrid />
-                  }
-                ]
-              },
-              {
-                path: 'notifications',
-                element: <Notification />
-              },
-              {
-                path: 'members',
-                element: <Members />
-              },
-              {
-                path: 'timeline',
-                element: <Timeline />
-              },
-              {
-                path: 'coming-soon',
-                element: <ComingSoon />
-              },
-              {
-                path: 'demo',
-                children: [
-                  {
-                    path: 'vertical-sidenav',
-                    element: <VerticalSidenav />
-                  },
-                  {
-                    path: 'dark-mode',
-                    element: <DarkModeDemo />
-                  },
-                  {
-                    path: 'sidenav-collapse',
-                    element: <SidenavCollapse />
-                  },
-                  {
-                    path: 'darknav',
-                    element: <Darknav />
-                  },
-                  {
-                    path: 'topnav-slim',
-                    element: <TopnavSlim />
-                  },
-                  {
-                    path: 'navbar-top-slim',
-                    element: <NavbarTopSlim />
-                  },
-                  {
-                    path: 'navbar-top',
-                    element: <NavbarTop />
-                  },
-                  {
-                    path: 'horizontal-slim',
-                    element: <NavbarHorizontalSlim />
-                  },
-                  {
-                    path: 'combo-nav',
-                    element: <ComboNav />
-                  },
-                  {
-                    path: 'combo-nav-slim',
-                    element: <ComboNavSlim />
-                  },
-                  {
-                    path: 'dual-nav',
-                    element: <DualNav />
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            path: '/modules',
-            children: [
-              {
-                path: 'tables',
-                children: [
-                  {
-                    path: 'basic-tables',
-                    element: <BasicTableExample />
-                  },
-                  {
-                    path: 'advance-tables',
                     element: (
                       <Suspense fallback={<PhoenixLoader />}>
-                        <AdvanceTableExample />
+                        <Ecommerce />
+                      </Suspense>
+                    )
+                  },
+
+                  {
+                    path: 'project-management',
+                    element: (
+                      <Suspense fallback={<PhoenixLoader />}>
+                        <ProjectManagement />
+                      </Suspense>
+                    )
+                  },
+                  {
+                    path: 'crm',
+                    element: (
+                      <Suspense fallback={<PhoenixLoader />}>
+                        <Crm />
+                      </Suspense>
+                    )
+                  },
+                  {
+                    path: 'travel-agency',
+                    element: (
+                      <Suspense fallback={<PhoenixLoader />}>
+                        <TravelAgency />
                       </Suspense>
                     )
                   }
                 ]
               },
               {
-                path: 'charts',
+                path: '/apps',
                 children: [
                   {
-                    path: 'e-charts',
+                    path: 'e-commerce/admin',
+                    children: [
+                      {
+                        path: 'add-product',
+                        element: <AddProduct />
+                      },
+                      {
+                        path: 'products',
+                        element: <Products />
+                      },
+                      {
+                        path: 'customers',
+                        element: <Customers />
+                      },
+                      {
+                        path: 'orders',
+                        element: <Orders />
+                      },
+                      {
+                        path: 'order-details',
+                        element: <OrderDetails />
+                      },
+                      {
+                        path: 'refund',
+                        element: <Refund />
+                      },
+                      {
+                        path: 'customer-details',
+                        element: <CustomerDetails />
+                      }
+                    ]
+                  },
+                  {
+                    path: 'crm',
+                    children: [
+                      {
+                        path: 'analytics',
+                        element: (
+                          <Suspense fallback={<PhoenixLoader />}>
+                            <Analytics />
+                          </Suspense>
+                        )
+                      },
+                      {
+                        path: 'deals',
+                        element: <Deals />
+                      },
+                      {
+                        path: 'deal-details',
+                        element: <DealDetails />
+                      },
+                      {
+                        path: 'report-details',
+                        element: <ReportDetails />
+                      },
+                      {
+                        path: 'leads',
+                        element: <Leads />
+                      },
+                      {
+                        path: 'lead-details',
+                        element: <LeadDetails />
+                      },
+                      {
+                        path: 'reports',
+                        element: <Reports />
+                      },
+                      {
+                        path: 'add-contact',
+                        element: <AddContact />
+                      }
+                    ]
+                  },
+                  {
+                    path: 'project-management',
+                    children: [
+                      {
+                        path: 'create-new',
+                        element: <CreateNew />
+                      },
+                      {
+                        path: 'project-list-view',
+                        element: <ProjectListView />
+                      },
+                      {
+                        path: 'project-card-view',
+                        element: <ProjectCardView />
+                      },
+                      {
+                        path: 'project-board-view',
+                        element: <ProjectBoardView />
+                      },
+                      {
+                        path: 'todo-list',
+                        element: <ProjectTodoList />
+                      },
+                      {
+                        path: 'project-details',
+                        element: <ProjectDetails />
+                      }
+                    ]
+                  },
+                  {
+                    path: 'events',
+                    children: [
+                      {
+                        path: 'create-an-event',
+                        element: <CreateAnEvent />
+                      },
+                      {
+                        path: 'event-detail',
+                        element: <EventDetail />
+                      }
+                    ]
+                  },
+                  {
+                    path: 'kanban',
+                    children: [
+                      {
+                        path: 'kanban',
+                        element: (
+                          <Suspense fallback={<PhoenixLoader />}>
+                            <Kanban />
+                          </Suspense>
+                        )
+                      },
+                      {
+                        path: 'boards',
+                        element: <Boards />
+                      },
+                      {
+                        path: 'create-board',
+                        element: <CreateBoard />
+                      }
+                    ]
+                  },
+                  {
+                    path: 'chat',
                     element: (
                       <Suspense fallback={<PhoenixLoader />}>
-                        <ECharts />
+                        <Chat />
                       </Suspense>
-                    )
+                    ),
+                    children: [
+                      {
+                        index: true,
+                        element: <ChatHomepage />
+                      },
+                      {
+                        path: ':userId/conversation',
+                        element: <ChatConversation />
+                      }
+                    ]
                   },
                   {
-                    path: 'gantt-chart',
-                    element: (
-                      <Suspense fallback={<PhoenixLoader />}>
-                        <GanttChart />
-                      </Suspense>
-                    )
-                  }
-                ]
-              },
-              {
-                path: 'icons',
-                children: [
-                  {
-                    path: 'font-awesome',
-                    element: (
-                      <Suspense fallback={<PhoenixLoader />}>
-                        <FontAwesomeExample />
-                      </Suspense>
-                    )
-                  },
-                  {
-                    path: 'feather',
-                    element: (
-                      <Suspense fallback={<PhoenixLoader />}>
-                        <FeatherIconsExample />
-                      </Suspense>
-                    )
-                  },
-                  {
-                    path: 'unicons',
-                    element: (
-                      <Suspense fallback={<PhoenixLoader />}>
-                        <UniconsExample />
-                      </Suspense>
-                    )
-                  }
-                ]
-              },
-              {
-                path: 'components',
-                children: [
-                  {
-                    path: 'accordion',
-                    element: <AccordionExample />
-                  },
-                  {
-                    path: 'avatar',
-                    element: <AvatarExample />
-                  },
-                  {
-                    path: 'alerts',
-                    element: <AlertsExample />
-                  },
-                  {
-                    path: 'button',
-                    element: <ButtonExample />
-                  },
-                  {
-                    path: 'badge',
-                    element: <BadgeExample />
-                  },
-                  {
-                    path: 'breadcrumb',
-                    element: <BreadcrumbExample />
-                  },
-                  {
-                    path: 'card',
-                    element: <CardExample />
-                  },
-                  {
-                    path: 'carousel/bootstrap',
-                    element: <BootstrapCarousel />
-                  },
-                  {
-                    path: 'carousel/swiper',
-                    element: <SwiperCarousel />
-                  },
-                  {
-                    path: 'collapse',
-                    element: <CollapseExample />
-                  },
-                  {
-                    path: 'dropdown',
-                    element: <DropdownExample />
-                  },
-                  {
-                    path: 'list-group',
-                    element: <ListGroupExample />
-                  },
-                  {
-                    path: 'countup',
-                    element: <CountupExample />
-                  },
-                  {
-                    path: 'draggable',
-                    element: <DraggableExample />
-                  },
-                  {
-                    path: 'modal',
-                    element: <ModalExample />
-                  },
-                  {
-                    path: 'offcanvas',
-                    element: <OffcanvasExample />
-                  },
-                  {
-                    path: 'progress-bar',
-                    element: <ProgressbarExample />
-                  },
-                  {
-                    path: 'placeholder',
-                    element: <PlaceholderExample />
-                  },
-                  {
-                    path: 'pagination',
-                    element: <PaginationExample />
-                  },
-                  {
-                    path: 'popovers',
-                    element: <PopoversExample />
-                  },
-                  {
-                    path: 'spinners',
-                    element: <SpinnerExample />
-                  },
-                  {
-                    path: 'toast',
-                    element: <ToastsExample />
-                  },
-                  {
-                    path: 'tooltips',
-                    element: <TooltipExample />
+                    path: 'social',
+                    children: [
+                      {
+                        path: 'profile',
+                        element: <SocialProfile />
+                      },
+                      {
+                        path: 'settings',
+                        element: <Settings />
+                      },
+                      {
+                        path: 'feed',
+                        element: <Feed />
+                      }
+                    ]
                   },
                   {
                     path: 'calendar',
                     element: (
                       <Suspense fallback={<PhoenixLoader />}>
-                        <CalendarExample />
+                        <Calendar />
                       </Suspense>
                     )
                   },
                   {
-                    path: 'navs-and-tabs/navs',
-                    element: <NavsExample />
+                    path: 'email',
+                    children: [
+                      {
+                        path: 'inbox',
+                        element: <Inbox />
+                      },
+                      {
+                        path: 'email-detail',
+                        element: <EmailDetail />
+                      },
+                      {
+                        path: 'compose',
+                        element: <Compose />
+                      }
+                    ]
                   },
                   {
-                    path: 'navs-and-tabs/tabs',
-                    element: <TabsExample />
+                    path: 'travel-agency/hotel/admin',
+                    children: [
+                      {
+                        path: 'add-property',
+                        element: <AddProperty />
+                      },
+                      {
+                        path: 'add-room',
+                        element: <AddRoom />
+                      },
+                      {
+                        path: 'room-listing',
+                        element: <RoomListing />
+                      },
+                      {
+                        path: 'search-room',
+                        element: <SearchRoom />
+                      }
+                    ]
                   },
                   {
-                    path: 'navs-and-tabs/navbar',
-                    element: <NavbarExample />
-                  },
-                  {
-                    path: 'pictures/lightbox',
-                    element: (
-                      <Suspense fallback={<PhoenixLoader />}>
-                        <LightboxExample />
-                      </Suspense>
-                    )
+                    path: 'file-manager',
+                    children: [
+                      {
+                        path: 'grid-view',
+                        element: (
+                          <FileManagerProvider>
+                            <Suspense fallback={<PhoenixLoader />}>
+                              <GridView />
+                            </Suspense>
+                          </FileManagerProvider>
+                        )
+                      },
+                      {
+                        path: 'list-view',
+                        element: (
+                          <FileManagerProvider>
+                            <Suspense fallback={<PhoenixLoader />}>
+                              <ListView />
+                            </Suspense>
+                          </FileManagerProvider>
+                        )
+                      }
+                    ]
                   }
                 ]
               },
               {
-                path: 'forms',
+                path: '/pages',
                 children: [
                   {
-                    path: 'form-control',
-                    element: <FormControlExample />
+                    path: 'starter',
+                    element: <Starter />
                   },
                   {
-                    path: 'input-group',
-                    element: <InputGroupExample />
+                    path: 'faq',
+                    children: [
+                      {
+                        path: 'faq-accordion',
+                        element: <FaqAccordion />
+                      },
+                      {
+                        path: 'faq-tab',
+                        element: <FaqTab />
+                      }
+                    ]
                   },
                   {
-                    path: 'select',
-                    element: <SelectExample />
+                    path: 'pricing',
+                    children: [
+                      {
+                        path: 'pricing-column',
+                        element: <PricingColumn />
+                      },
+                      {
+                        path: 'pricing-grid',
+                        element: <PricingGrid />
+                      }
+                    ]
                   },
                   {
-                    path: 'checks',
-                    element: <ChecksExample />
+                    path: 'notifications',
+                    element: <Notification />
                   },
                   {
-                    path: 'range',
-                    element: <RangeExample />
+                    path: 'members',
+                    element: <Members />
                   },
                   {
-                    path: 'floating-labels',
-                    element: <FloatingLabelExample />
+                    path: 'timeline',
+                    element: <Timeline />
                   },
                   {
-                    path: 'layout',
-                    element: <FormLayoutExample />
+                    path: 'coming-soon',
+                    element: <ComingSoon />
                   },
                   {
-                    path: 'editor',
-                    element: <EditorExample />
-                  },
-                  {
-                    path: 'advance-select',
-                    element: <AdvanceSelectExample />
-                  },
-                  {
-                    path: 'date-picker',
-                    element: <DatePickerExample />
-                  },
-                  {
-                    path: 'emoji-button',
-                    element: (
-                      <Suspense fallback={<PhoenixLoader />}>
-                        <EmojiButtonExample />
-                      </Suspense>
-                    )
-                  },
-                  {
-                    path: 'file-uploader',
-                    element: <FileUploaderExample />
-                  },
-                  {
-                    path: 'advance/range',
-                    element: (
-                      <Suspense fallback={<PhoenixLoader />}>
-                        <ReactRangeExample />
-                      </Suspense>
-                    )
-                  },
-                  {
-                    path: 'rating',
-                    element: <RatingExample />
-                  },
-                  {
-                    path: 'validation',
-                    element: <FormValidationExample />
-                  },
-                  {
-                    path: 'wizard',
-                    element: <WizardExample />
+                    path: 'demo',
+                    children: [
+                      {
+                        path: 'vertical-sidenav',
+                        element: <VerticalSidenav />
+                      },
+                      {
+                        path: 'dark-mode',
+                        element: <DarkModeDemo />
+                      },
+                      {
+                        path: 'sidenav-collapse',
+                        element: <SidenavCollapse />
+                      },
+                      {
+                        path: 'darknav',
+                        element: <Darknav />
+                      },
+                      {
+                        path: 'topnav-slim',
+                        element: <TopnavSlim />
+                      },
+                      {
+                        path: 'navbar-top-slim',
+                        element: <NavbarTopSlim />
+                      },
+                      {
+                        path: 'navbar-top',
+                        element: <NavbarTop />
+                      },
+                      {
+                        path: 'horizontal-slim',
+                        element: <NavbarHorizontalSlim />
+                      },
+                      {
+                        path: 'combo-nav',
+                        element: <ComboNav />
+                      },
+                      {
+                        path: 'combo-nav-slim',
+                        element: <ComboNavSlim />
+                      },
+                      {
+                        path: 'dual-nav',
+                        element: <DualNav />
+                      }
+                    ]
                   }
                 ]
               },
               {
-                path: 'utilities',
+                path: '/modules',
                 children: [
                   {
-                    path: 'background',
-                    element: <BackgroundExample />
+                    path: 'tables',
+                    children: [
+                      {
+                        path: 'basic-tables',
+                        element: <BasicTableExample />
+                      },
+                      {
+                        path: 'advance-tables',
+                        element: (
+                          <Suspense fallback={<PhoenixLoader />}>
+                            <AdvanceTableExample />
+                          </Suspense>
+                        )
+                      }
+                    ]
                   },
                   {
-                    path: 'borders',
-                    element: <BorderExample />
+                    path: 'charts',
+                    children: [
+                      {
+                        path: 'e-charts',
+                        element: (
+                          <Suspense fallback={<PhoenixLoader />}>
+                            <ECharts />
+                          </Suspense>
+                        )
+                      },
+                      {
+                        path: 'gantt-chart',
+                        element: (
+                          <Suspense fallback={<PhoenixLoader />}>
+                            <GanttChart />
+                          </Suspense>
+                        )
+                      }
+                    ]
                   },
                   {
-                    path: 'colors',
-                    element: <ColorsExample />
+                    path: 'icons',
+                    children: [
+                      {
+                        path: 'font-awesome',
+                        element: (
+                          <Suspense fallback={<PhoenixLoader />}>
+                            <FontAwesomeExample />
+                          </Suspense>
+                        )
+                      },
+                      {
+                        path: 'feather',
+                        element: (
+                          <Suspense fallback={<PhoenixLoader />}>
+                            <FeatherIconsExample />
+                          </Suspense>
+                        )
+                      },
+                      {
+                        path: 'unicons',
+                        element: (
+                          <Suspense fallback={<PhoenixLoader />}>
+                            <UniconsExample />
+                          </Suspense>
+                        )
+                      }
+                    ]
                   },
                   {
-                    path: 'display',
-                    element: <DisplayExample />
+                    path: 'components',
+                    children: [
+                      {
+                        path: 'accordion',
+                        element: <AccordionExample />
+                      },
+                      {
+                        path: 'avatar',
+                        element: <AvatarExample />
+                      },
+                      {
+                        path: 'alerts',
+                        element: <AlertsExample />
+                      },
+                      {
+                        path: 'button',
+                        element: <ButtonExample />
+                      },
+                      {
+                        path: 'badge',
+                        element: <BadgeExample />
+                      },
+                      {
+                        path: 'breadcrumb',
+                        element: <BreadcrumbExample />
+                      },
+                      {
+                        path: 'card',
+                        element: <CardExample />
+                      },
+                      {
+                        path: 'carousel/bootstrap',
+                        element: <BootstrapCarousel />
+                      },
+                      {
+                        path: 'carousel/swiper',
+                        element: <SwiperCarousel />
+                      },
+                      {
+                        path: 'collapse',
+                        element: <CollapseExample />
+                      },
+                      {
+                        path: 'dropdown',
+                        element: <DropdownExample />
+                      },
+                      {
+                        path: 'list-group',
+                        element: <ListGroupExample />
+                      },
+                      {
+                        path: 'countup',
+                        element: <CountupExample />
+                      },
+                      {
+                        path: 'draggable',
+                        element: <DraggableExample />
+                      },
+                      {
+                        path: 'modal',
+                        element: <ModalExample />
+                      },
+                      {
+                        path: 'offcanvas',
+                        element: <OffcanvasExample />
+                      },
+                      {
+                        path: 'progress-bar',
+                        element: <ProgressbarExample />
+                      },
+                      {
+                        path: 'placeholder',
+                        element: <PlaceholderExample />
+                      },
+                      {
+                        path: 'pagination',
+                        element: <PaginationExample />
+                      },
+                      {
+                        path: 'popovers',
+                        element: <PopoversExample />
+                      },
+                      {
+                        path: 'spinners',
+                        element: <SpinnerExample />
+                      },
+                      {
+                        path: 'toast',
+                        element: <ToastsExample />
+                      },
+                      {
+                        path: 'tooltips',
+                        element: <TooltipExample />
+                      },
+                      {
+                        path: 'calendar',
+                        element: (
+                          <Suspense fallback={<PhoenixLoader />}>
+                            <CalendarExample />
+                          </Suspense>
+                        )
+                      },
+                      {
+                        path: 'navs-and-tabs/navs',
+                        element: <NavsExample />
+                      },
+                      {
+                        path: 'navs-and-tabs/tabs',
+                        element: <TabsExample />
+                      },
+                      {
+                        path: 'navs-and-tabs/navbar',
+                        element: <NavbarExample />
+                      },
+                      {
+                        path: 'pictures/lightbox',
+                        element: (
+                          <Suspense fallback={<PhoenixLoader />}>
+                            <LightboxExample />
+                          </Suspense>
+                        )
+                      }
+                    ]
                   },
                   {
-                    path: 'grid',
-                    element: <GridExample />
+                    path: 'forms',
+                    children: [
+                      {
+                        path: 'form-control',
+                        element: <FormControlExample />
+                      },
+                      {
+                        path: 'input-group',
+                        element: <InputGroupExample />
+                      },
+                      {
+                        path: 'select',
+                        element: <SelectExample />
+                      },
+                      {
+                        path: 'checks',
+                        element: <ChecksExample />
+                      },
+                      {
+                        path: 'range',
+                        element: <RangeExample />
+                      },
+                      {
+                        path: 'floating-labels',
+                        element: <FloatingLabelExample />
+                      },
+                      {
+                        path: 'layout',
+                        element: <FormLayoutExample />
+                      },
+                      {
+                        path: 'editor',
+                        element: <EditorExample />
+                      },
+                      {
+                        path: 'advance-select',
+                        element: <AdvanceSelectExample />
+                      },
+                      {
+                        path: 'date-picker',
+                        element: <DatePickerExample />
+                      },
+                      {
+                        path: 'emoji-button',
+                        element: (
+                          <Suspense fallback={<PhoenixLoader />}>
+                            <EmojiButtonExample />
+                          </Suspense>
+                        )
+                      },
+                      {
+                        path: 'file-uploader',
+                        element: <FileUploaderExample />
+                      },
+                      {
+                        path: 'advance/range',
+                        element: (
+                          <Suspense fallback={<PhoenixLoader />}>
+                            <ReactRangeExample />
+                          </Suspense>
+                        )
+                      },
+                      {
+                        path: 'rating',
+                        element: <RatingExample />
+                      },
+                      {
+                        path: 'validation',
+                        element: <FormValidationExample />
+                      },
+                      {
+                        path: 'wizard',
+                        element: <WizardExample />
+                      }
+                    ]
                   },
                   {
-                    path: 'flex',
-                    element: <FlexExample />
-                  },
-                  {
-                    path: 'stack',
-                    element: <StackExample />
-                  },
-                  {
-                    path: 'float',
-                    element: <FloatExample />
-                  },
-                  {
-                    path: 'interactions',
-                    element: <InteractionsExample />
-                  },
-                  {
-                    path: 'opacity',
-                    element: <OpacityExample />
-                  },
-                  {
-                    path: 'overflow',
-                    element: <OverflowExample />
-                  },
-                  {
-                    path: 'position',
-                    element: <PositionExample />
-                  },
-                  {
-                    path: 'shadows',
-                    element: <ShadowsExample />
-                  },
-                  {
-                    path: 'sizing',
-                    element: <SizingExample />
-                  },
-                  {
-                    path: 'spacing',
-                    element: <SpacingExample />
-                  },
-                  {
-                    path: 'typography',
-                    element: <TypographyExample />
-                  },
-                  {
-                    path: 'vertical-align',
-                    element: <VerticalAlignExample />
-                  },
-                  {
-                    path: 'visibility',
-                    element: <VisibilityExample />
+                    path: 'utilities',
+                    children: [
+                      {
+                        path: 'background',
+                        element: <BackgroundExample />
+                      },
+                      {
+                        path: 'borders',
+                        element: <BorderExample />
+                      },
+                      {
+                        path: 'colors',
+                        element: <ColorsExample />
+                      },
+                      {
+                        path: 'display',
+                        element: <DisplayExample />
+                      },
+                      {
+                        path: 'grid',
+                        element: <GridExample />
+                      },
+                      {
+                        path: 'flex',
+                        element: <FlexExample />
+                      },
+                      {
+                        path: 'stack',
+                        element: <StackExample />
+                      },
+                      {
+                        path: 'float',
+                        element: <FloatExample />
+                      },
+                      {
+                        path: 'interactions',
+                        element: <InteractionsExample />
+                      },
+                      {
+                        path: 'opacity',
+                        element: <OpacityExample />
+                      },
+                      {
+                        path: 'overflow',
+                        element: <OverflowExample />
+                      },
+                      {
+                        path: 'position',
+                        element: <PositionExample />
+                      },
+                      {
+                        path: 'shadows',
+                        element: <ShadowsExample />
+                      },
+                      {
+                        path: 'sizing',
+                        element: <SizingExample />
+                      },
+                      {
+                        path: 'spacing',
+                        element: <SpacingExample />
+                      },
+                      {
+                        path: 'typography',
+                        element: <TypographyExample />
+                      },
+                      {
+                        path: 'vertical-align',
+                        element: <VerticalAlignExample />
+                      },
+                      {
+                        path: 'visibility',
+                        element: <VisibilityExample />
+                      }
+                    ]
                   }
                 ]
+              },
+              {
+                path: '/documentation',
+                children: [
+                  {
+                    path: 'getting-started',
+                    element: <GettingStarted />
+                  },
+                  {
+                    path: 'design-file',
+                    element: <DesignFile />
+                  },
+                  {
+                    path: 'customization',
+                    children: [
+                      {
+                        path: 'configuration',
+                        element: <Configuration />
+                      },
+                      {
+                        path: 'color',
+                        element: <Color />
+                      },
+                      {
+                        path: 'styling',
+                        element: <Styling />
+                      },
+                      {
+                        path: 'dark-mode',
+                        element: <DarkMode />
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                path: 'changelog',
+                element: <ChangeLog />
+              },
+              {
+                path: 'migrations',
+                element: <Migrations />
+              },
+              {
+                path: 'widgets',
+                element: <Widgets />
               }
             ]
           },
-          {
-            path: '/documentation',
-            children: [
-              {
-                path: 'getting-started',
-                element: <GettingStarted />
-              },
-              {
-                path: 'design-file',
-                element: <DesignFile />
-              },
-              {
-                path: 'customization',
-                children: [
-                  {
-                    path: 'configuration',
-                    element: <Configuration />
-                  },
-                  {
-                    path: 'color',
-                    element: <Color />
-                  },
-                  {
-                    path: 'styling',
-                    element: <Styling />
-                  },
-                  {
-                    path: 'dark-mode',
-                    element: <DarkMode />
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            path: 'changelog',
-            element: <ChangeLog />
-          },
-          {
-            path: 'migrations',
-            element: <Migrations />
-          },
-          {
-            path: 'widgets',
-            element: <Widgets />
-          }
-        ]
-      },
 
-      {
-        element: <EcommerceLayout />,
-        path: '/apps/e-commerce/customer/',
-        children: [
           {
-            path: 'homepage',
-            element: <Homepage />
-          },
-          {
-            path: 'product-details',
-            element: <ProductDetails />
-          },
-          {
-            path: 'cart',
-            element: <Cart />
-          },
-          {
-            path: 'checkout',
-            element: <Checkout />
-          },
-          {
-            path: 'shipping-info',
-            element: <ShippingInfo />
-          },
-          {
-            path: 'profile',
-            element: <Profile />
-          },
-          {
-            path: 'products-filter',
-            element: <ProductsFilter />
-          },
-          {
-            path: 'wishlist',
-            element: <Wishlist />
-          },
-          {
-            path: 'favorite-stores',
-            element: <FavoriteStores />
-          },
-          {
-            path: 'order-tracking',
-            element: <OrderTracking />
-          },
-          {
-            path: 'invoice',
-            element: <Invoice />
-          }
-        ]
-      },
-      {
-        path: 'pages/landing',
-        children: [
-          {
-            path: 'default',
-            element: (
-              <Suspense fallback={<PhoenixLoader fullPage />}>
-                <Default />
-              </Suspense>
-            )
-          },
-          {
-            path: 'alternate',
-            element: (
-              <Suspense fallback={<PhoenixLoader fullPage />}>
-                <Alternate />
-              </Suspense>
-            )
-          }
-        ]
-      },
-      {
-        element: <TravelLandingLayout />,
-        path: '/apps/travel-agency',
-        children: [
-          {
-            path: 'landing',
-            element: <TravelLanding />
-          }
-        ]
-      },
-      {
-        element: <TravelAgencyLayout />,
-        path: '/apps/travel-agency/hotel/customer',
-        children: [
-          {
+            element: <EcommerceLayout />,
+            path: '/apps/e-commerce/customer/',
             children: [
               {
                 path: 'homepage',
-                element: <HotelHomepage />
+                element: <Homepage />
               },
               {
-                path: 'hotel-details',
-                element: <HotelDetails />
+                path: 'product-details',
+                element: <ProductDetails />
               },
               {
-                path: 'hotel-compare',
-                element: <HotelCompare />
+                path: 'cart',
+                element: <Cart />
               },
               {
                 path: 'checkout',
-                element: <HotelCheckout />
+                element: <Checkout />
               },
               {
-                path: 'payment',
-                element: <HotelPayment />
+                path: 'shipping-info',
+                element: <ShippingInfo />
               },
               {
-                path: 'gallery',
-                element: <HotelGallery />
+                path: 'profile',
+                element: <Profile />
+              },
+              {
+                path: 'products-filter',
+                element: <ProductsFilter />
+              },
+              {
+                path: 'wishlist',
+                element: <Wishlist />
+              },
+              {
+                path: 'favorite-stores',
+                element: <FavoriteStores />
+              },
+              {
+                path: 'order-tracking',
+                element: <OrderTracking />
+              },
+              {
+                path: 'invoice',
+                element: <Invoice />
               }
             ]
-          }
-        ]
-      },
-      {
-        element: <TravelAgencyLayout />,
-        path: 'apps/travel-agency/flight',
-        children: [
+          },
           {
+            path: 'pages/landing',
             children: [
               {
-                path: 'homepage',
-                element: <FlightHomepage />
+                path: 'default',
+                element: (
+                  <Suspense fallback={<PhoenixLoader fullPage />}>
+                    <Default />
+                  </Suspense>
+                )
+              },
+              {
+                path: 'alternate',
+                element: (
+                  <Suspense fallback={<PhoenixLoader fullPage />}>
+                    <Alternate />
+                  </Suspense>
+                )
               }
             ]
-          }
-        ]
-      },
-      {
-        element: <FlightAlternateLayout />,
-        path: 'apps/travel-agency/flight',
-        children: [
+          },
           {
+            element: <TravelLandingLayout />,
+            path: '/apps/travel-agency',
             children: [
               {
-                path: 'booking',
-                element: <FlightBooking />
-              },
-              {
-                path: 'payment',
-                element: <FlightPayment />
+                path: 'landing',
+                element: <TravelLanding />
               }
             ]
-          }
-        ]
-      },
-      {
-        element: <TripLayout />,
-        path: 'apps/travel-agency/trip',
-        children: [
+          },
           {
+            element: <TravelAgencyLayout />,
+            path: '/apps/travel-agency/hotel/customer',
             children: [
               {
-                path: 'homepage',
-                element: <TripHomepage />
-              },
-              {
-                path: 'trip-details',
-                element: <TripDetails />
-              },
-              {
-                path: 'checkout',
-                element: <TripCheckout />
+                children: [
+                  {
+                    path: 'homepage',
+                    element: <HotelHomepage />
+                  },
+                  {
+                    path: 'hotel-details',
+                    element: <HotelDetails />
+                  },
+                  {
+                    path: 'hotel-compare',
+                    element: <HotelCompare />
+                  },
+                  {
+                    path: 'checkout',
+                    element: <HotelCheckout />
+                  },
+                  {
+                    path: 'payment',
+                    element: <HotelPayment />
+                  },
+                  {
+                    path: 'gallery',
+                    element: <HotelGallery />
+                  }
+                ]
               }
             ]
-          }
-        ]
-      },
-      {
-        path: '/pages/errors/',
-        children: [
+          },
           {
-            path: '404',
+            element: <TravelAgencyLayout />,
+            path: 'apps/travel-agency/flight',
+            children: [
+              {
+                children: [
+                  {
+                    path: 'homepage',
+                    element: <FlightHomepage />
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            element: <FlightAlternateLayout />,
+            path: 'apps/travel-agency/flight',
+            children: [
+              {
+                children: [
+                  {
+                    path: 'booking',
+                    element: <FlightBooking />
+                  },
+                  {
+                    path: 'payment',
+                    element: <FlightPayment />
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            element: <TripLayout />,
+            path: 'apps/travel-agency/trip',
+            children: [
+              {
+                children: [
+                  {
+                    path: 'homepage',
+                    element: <TripHomepage />
+                  },
+                  {
+                    path: 'trip-details',
+                    element: <TripDetails />
+                  },
+                  {
+                    path: 'checkout',
+                    element: <TripCheckout />
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            path: '/pages/errors/',
+            children: [
+              {
+                path: '404',
+                element: <Error404 />
+              },
+              {
+                path: '403',
+                element: <Error403 />
+              },
+              {
+                path: '500',
+                element: <Error500 />
+              }
+            ]
+          },
+          {
+            path: '/pages/authentication/simple/',
+            children: [
+              {
+                path: 'sign-in',
+                element: <SimpleSignIn />
+              },
+              {
+                path: 'sign-up',
+                element: <SimpleSignUp />
+              },
+              {
+                path: 'sign-out',
+                element: <SimpleSignOut />
+              },
+              {
+                path: 'forgot-password',
+                element: <SimpleForgotPassword />
+              },
+              {
+                path: 'reset-password',
+                element: <SimpleResetPassword />
+              },
+              {
+                path: 'lock-screen',
+                element: <SimpleLockScreen />
+              },
+              {
+                path: '2FA',
+                element: <SimpleTwoFA />
+              }
+            ]
+          },
+          {
+            path: '/pages/authentication/split/',
+            children: [
+              {
+                path: 'sign-in',
+                element: <SplitSignIn />
+              },
+              {
+                path: 'sign-up',
+                element: <SplitSignUp />
+              },
+              {
+                path: 'sign-out',
+                element: <SplitSignOut />
+              },
+              {
+                path: 'forgot-password',
+                element: <SplitForgotPassword />
+              },
+              {
+                path: 'reset-password',
+                element: <SplitResetPassword />
+              },
+              {
+                path: 'lock-screen',
+                element: <SplitLockScreen />
+              },
+              {
+                path: '2FA',
+                element: <SplitTwoFA />
+              }
+            ]
+          },
+          {
+            path: '/pages/authentication/card/',
+            children: [
+              {
+                path: 'sign-in',
+                element: <CardSignIn />
+              },
+              {
+                path: 'sign-up',
+                element: <CardSignUp />
+              },
+              {
+                path: 'sign-out',
+                element: <CardSignOut />
+              },
+              {
+                path: 'forgot-password',
+                element: <CardForgotPassword />
+              },
+              {
+                path: 'reset-password',
+                element: <CardResetPassword />
+              },
+              {
+                path: 'lock-screen',
+                element: <CardLockScreen />
+              },
+              {
+                path: '2FA',
+                element: <CardTwoFA />
+              }
+            ]
+          },
+          {
+            path: 'showcase',
+            element: <Showcase />
+          },
+          {
+            path: '*',
             element: <Error404 />
-          },
-          {
-            path: '403',
-            element: <Error403 />
-          },
-          {
-            path: '500',
-            element: <Error500 />
           }
         ]
-      },
-      {
-        path: '/pages/authentication/simple/',
-        children: [
-          {
-            path: 'sign-in',
-            element: <SimpleSignIn />
-          },
-          {
-            path: 'sign-up',
-            element: <SimpleSignUp />
-          },
-          {
-            path: 'sign-out',
-            element: <SimpleSignOut />
-          },
-          {
-            path: 'forgot-password',
-            element: <SimpleForgotPassword />
-          },
-          {
-            path: 'reset-password',
-            element: <SimpleResetPassword />
-          },
-          {
-            path: 'lock-screen',
-            element: <SimpleLockScreen />
-          },
-          {
-            path: '2FA',
-            element: <SimpleTwoFA />
-          }
-        ]
-      },
-      {
-        path: '/pages/authentication/split/',
-        children: [
-          {
-            path: 'sign-in',
-            element: <SplitSignIn />
-          },
-          {
-            path: 'sign-up',
-            element: <SplitSignUp />
-          },
-          {
-            path: 'sign-out',
-            element: <SplitSignOut />
-          },
-          {
-            path: 'forgot-password',
-            element: <SplitForgotPassword />
-          },
-          {
-            path: 'reset-password',
-            element: <SplitResetPassword />
-          },
-          {
-            path: 'lock-screen',
-            element: <SplitLockScreen />
-          },
-          {
-            path: '2FA',
-            element: <SplitTwoFA />
-          }
-        ]
-      },
-      {
-        path: '/pages/authentication/card/',
-        children: [
-          {
-            path: 'sign-in',
-            element: <CardSignIn />
-          },
-          {
-            path: 'sign-up',
-            element: <CardSignUp />
-          },
-          {
-            path: 'sign-out',
-            element: <CardSignOut />
-          },
-          {
-            path: 'forgot-password',
-            element: <CardForgotPassword />
-          },
-          {
-            path: 'reset-password',
-            element: <CardResetPassword />
-          },
-          {
-            path: 'lock-screen',
-            element: <CardLockScreen />
-          },
-          {
-            path: '2FA',
-            element: <CardTwoFA />
-          }
-        ]
-      },
-      {
-        path: 'showcase',
-        element: <Showcase />
-      },
-      {
-        path: '*',
-        element: <Error404 />
+
       }
+
     ]
   }
 ];

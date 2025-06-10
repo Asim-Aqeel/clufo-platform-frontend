@@ -4,10 +4,11 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import Button from 'components/base/Button';
 import AuthSocialButtons from 'components/common/AuthSocialButtons';
 import { Col, Form, Row } from 'react-bootstrap';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as yup from 'yup';
+import { apiCall } from 'helpers/api';
 
 const schema = yup.object().shape({
   email: yup.string().email('Invalid email format').required('Email is required'),
@@ -16,16 +17,33 @@ const schema = yup.object().shape({
 
 const SignInForm = ({ layout }: { layout: 'simple' | 'card' | 'split' }) => {
   const [showPassword, setShowPassword] = useState(false);
-
+    const navigate = useNavigate();
   const {
     register,
     handleSubmit,
     formState: { errors },
   } = useForm({ resolver: yupResolver(schema) });
 
-  const onSubmit = (data: any) => {
+  const onSubmit = async (data: any) => {
     console.log('Form Submitted:', data);
     // TODO: Handle actual login logic
+    try {
+      const result = await apiCall('/api/auth/login', {
+        method: 'POST',
+        body: data,
+      });
+
+      console.log('Success:', result);
+      if(result.token) {
+        localStorage.setItem('token', result.token); // Assuming the API returns a token
+        navigate('/pages/members')
+      }
+
+    } catch (error: any) {
+      console.log('Error submitting:', error);
+      //set popop
+      alert(error.message || 'Submission failed');
+    }
   };
 
   return (
@@ -38,9 +56,9 @@ const SignInForm = ({ layout }: { layout: 'simple' | 'card' | 'split' }) => {
       <AuthSocialButtons title="Sign in" />
 
       {/* Error Block */}
-      {(errors.email || errors.password) && (
+      {(errors.email || errors.password) &&(
         <div className="text-danger text-center mt-3 mb-1">
-          {`*The password is wrong associate with email you entered`}
+          {errors?.password ? errors?.password?.message : errors?.email?.message}
         </div>
       )}
 

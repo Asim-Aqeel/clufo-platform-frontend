@@ -22,7 +22,7 @@ export async function apiCall<TResponse = any, TRequest = any>(
         defaultHeaders['Authorization'] = `Bearer ${token}`;
     }
     // const fullUrl = `${process.env.BACKEND_URL}${endpoint}`;
-    const fullUrl = `${"http://localhost:8000"}${endpoint}`;
+    const fullUrl = `${"http://localhost:8001"}${endpoint}`;
     const response = await fetch(fullUrl , {
         method,
         headers: defaultHeaders,
@@ -35,7 +35,6 @@ export async function apiCall<TResponse = any, TRequest = any>(
     } catch (error) {
         console.log(error)
     }
-    data = response
 
     if (!response.ok) {
         throw new Error(data?.message || 'API error');
