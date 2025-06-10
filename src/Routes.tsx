@@ -160,7 +160,6 @@ import Timeline from 'pages/pages/Timeline';
 import DraggableExample from 'pages/modules/components/DraggableExample';
 import Widgets from 'pages/modules/Widgets';
 import ComingSoon from 'pages/ComingSoon';
-import ClubRegistrationForm from 'pages/clubRegistration/ClubRegistrationForm.tsx'
 
 const FontAwesomeExample = lazy(
   () => import('pages/modules/components/FontAwesomeExample')
@@ -227,13 +226,31 @@ import TripDetails from 'pages/apps/travel-agency/trip/TripDetails';
 import TripCheckout from 'pages/apps/travel-agency/trip/Checkout';
 import TripLayout from 'layouts/TripLayout';
 import FileManagerProvider from 'providers/FileManagerProvider';
+import ClubRegistrationForm from 'pages/clubRegistration/ClubRegistrationForm';
 
 const routes: RouteObject[] = [
   {
     element: <App />,
+    children:[{
+      path: '/',
+      element: <SplitSignIn />
+    },
+    {
+      path: 'club',
+      children: [
+        {
+          path: 'registration',
+          element: <ClubRegistrationForm/>
+        }
+      ]
+    },
+  ]
+  
+  },
+  {
+    element: <App />,
     children: [
       {
-        path: '/',
         element: (
           <MainLayoutProvider>
             <MainLayout />
@@ -241,16 +258,17 @@ const routes: RouteObject[] = [
         ),
         children: [
           {
-            index: true,
-            element: (
-              <Suspense fallback={<PhoenixLoader />}>
-                <Ecommerce />
-              </Suspense>
-            )
-          },
-          {
-            path: '/dashboard',
+            path: 'dashboard',
             children: [
+              {
+                index: true,
+                element: (
+                  <Suspense fallback={<PhoenixLoader />}>
+                    <Ecommerce />
+                  </Suspense>
+                )
+              },
+
               {
                 path: 'project-management',
                 element: (
@@ -1307,15 +1325,6 @@ const routes: RouteObject[] = [
           {
             path: '2FA',
             element: <CardTwoFA />
-          }
-        ]
-      },
-      {
-        path: 'club',
-        children: [
-          {
-            path: 'registration',
-            element: <ClubRegistrationForm/>
           }
         ]
       },

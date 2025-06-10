@@ -100,7 +100,7 @@ const SignInForm = ({ layout }: { layout: 'simple' | 'card' | 'split' }) => {
       </Form>
 
       <div className="text-center text-body">
-        <Link to={`/pages/authentication/${layout}/sign-up`} className="fs-9 fw-bold text-body">
+        <Link to={`/club/registration`} className="fs-9 fw-bold text-body">
           Don’t have an account? <strong>Sign Up</strong>
         </Link>
       </div>
