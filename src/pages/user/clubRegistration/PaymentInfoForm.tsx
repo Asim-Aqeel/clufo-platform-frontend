@@ -2,10 +2,10 @@ import { useWizardFormContext } from 'providers/WizardFormProvider';
 import { Col, Form, Row } from 'react-bootstrap';
 import { Card } from 'react-bootstrap';
 import WizardFormFooter from 'components/wizard/WizardFormFooter';
-import png3 from '../../assets/img/club/3.png'
-import png4 from '../../assets/img/club/4.png'
-import png5 from '../../assets/img/club/5.png'
-import png6 from '../../assets/img/club/6.png'
+import png3 from '../../../assets/img/club/3.png'
+import png4 from '../../../assets/img/club/4.png'
+import png5 from '../../../assets/img/club/5.png'
+import png6 from '../../../assets/img/club/6.png'
 import { apiCall } from 'helpers/api';
 import { useNavigate } from 'react-router-dom';
 

@@ -3,7 +3,7 @@ import { Col, Form, Row } from 'react-bootstrap';
 import { Card } from 'react-bootstrap';
 import WizardFormFooter from 'components/wizard/WizardFormFooter';
 import classNames from 'classnames';
-import png1 from '../../assets/img/club/1.png'
+import png1 from '../../../assets/img/club/1.png'
 
 const ClubDetailsForm = ({ form }: { form: any }) => {
 
