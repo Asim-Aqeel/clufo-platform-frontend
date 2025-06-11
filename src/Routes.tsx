@@ -1348,20 +1348,28 @@ const routes: RouteObject[] = [
     ]
   },
   {
-        element: <SuperAdminGuard />,
+    element: <SuperAdminGuard />,
+    children: [
+      {
+        element: <App />,
         children: [
           {
-            element: <App />,
-            children: [
+            element: (
+              <MainLayoutProvider>
+                <MainLayout />
+              </MainLayoutProvider>
+            ), children: [
               {
                 path: 'super-admin',
                 element: <div>welcome to super admin</div>
               }
             ]
-          }
 
+          }
         ]
       }
+    ]
+  }
 ];
 
 export const router = createBrowserRouter(routes, {

@@ -12,7 +12,7 @@ import { apiCall } from 'helpers/api';
 
 const schema = yup.object().shape({
   email: yup.string().email('Invalid email format').required('Email is required'),
-  password: yup.string().min(6, 'Password must be at least 6 characters').required('Password is required'),
+  password: yup.string().min(5, 'Password must be at least 5 characters').required('Password is required'),
 });
 
 const SignInForm = ({ layout }: { layout: 'simple' | 'card' | 'split' }) => {
@@ -36,7 +36,13 @@ const SignInForm = ({ layout }: { layout: 'simple' | 'card' | 'split' }) => {
       console.log('Success:', result);
       if(result.token) {
         localStorage.setItem('token', result.token); // Assuming the API returns a token
-        navigate('/pages/members')
+        localStorage.setItem('user', JSON.stringify(result.user)); // Assuming the API returns a token
+        if(!result.user.super_admin){
+          navigate('/pages/members')
+        }else{
+          navigate('/super-admin')
+        }
+        
       }
 
     } catch (error: any) {

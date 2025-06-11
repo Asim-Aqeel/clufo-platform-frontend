@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { Card, Dropdown, Form, Nav } from 'react-bootstrap';
 import avatar from 'assets/img/team/72x72/57.webp';
 import FeatherIcon from 'feather-icons-react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import Scrollbar from 'components/base/Scrollbar';
 import classNames from 'classnames';
 
@@ -34,6 +34,16 @@ const ProfileDropdownMenu = ({ className }: { className?: string }) => {
       icon: 'globe'
     }
   ]);
+
+    const navigate = useNavigate();
+
+  const handleLogout = () => {
+    // Clear user auth info
+    localStorage.removeItem('token');
+    localStorage.removeItem('user');
+
+    navigate('/');
+  };
   return (
     <Dropdown.Menu
       align="end"
@@ -89,13 +99,20 @@ const ProfileDropdownMenu = ({ className }: { className?: string }) => {
           </Nav>
           <hr />
           <div className="px-3">
-            <Link
-              to="#!"
+            <button
+              onClick={handleLogout}
               className="btn btn-phoenix-secondary d-flex flex-center w-100"
             >
               <FeatherIcon icon="log-out" className="me-2" size={16} />
               Sign out
-            </Link>
+            </button>
+            {/* <Link
+              to="/"
+              className="btn btn-phoenix-secondary d-flex flex-center w-100"
+            >
+              <FeatherIcon icon="log-out" className="me-2" size={16} />
+              Sign out
+            </Link> */}
           </div>
           <div className="my-2 text-center fw-bold fs-10 text-body-quaternary">
             <Link className="text-body-quaternary me-1" to="#!">

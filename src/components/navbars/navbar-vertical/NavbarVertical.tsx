@@ -1,5 +1,6 @@
 import { Nav, Navbar } from 'react-bootstrap';
-import { routes } from 'sitemap';
+import { userRoutes } from 'sitemap';
+import { superAdminRoutes } from 'sitemap';
 import { capitalize } from 'helpers/utils';
 import NavbarVerticalMenu from './NavbarVerticalMenu';
 import {
@@ -24,7 +25,16 @@ const NavbarVerical = () => {
   } = useAppContext();
 
   const { breakpoints } = useBreakpoints();
-
+  const userString = localStorage.getItem('user');
+  let user = null;
+  if (userString) {
+    try {
+      user = JSON.parse(userString);
+      console.log('UserGuard user:', user);
+    } catch (error) {
+      console.log(error)
+    }
+  }
   return (
     <NavbarVerticalCollapseProvider>
       <Navbar
@@ -46,7 +56,20 @@ const NavbarVerical = () => {
             />
           </div>
             <Nav className="flex-column" as="ul" id="navbarVerticalNav">
-              {routes.map(route => (
+              {user && user.super_admin && superAdminRoutes.map(route => (
+                <Nav.Item key={route.label}>
+                  {!route.labelDisabled && (
+                    <>
+                      <p className="navbar-vertical-label">
+                        {capitalize(route.label)}
+                      </p>
+                      <hr className="navbar-vertical-line" />
+                    </>
+                  )}
+                  <NavbarVerticalMenu level={1} routes={route.pages} />
+                </Nav.Item>
+              ))}
+              {user && !user.super_admin && userRoutes.map(route => (
                 <Nav.Item key={route.label}>
                   {!route.labelDisabled && (
                     <>

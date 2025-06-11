@@ -1,7 +1,7 @@
 import { capitalize } from 'helpers/utils';
 import { useEffect, useState } from 'react';
 import { Dropdown, Nav } from 'react-bootstrap';
-import { RouteItems, routes } from 'sitemap';
+import { RouteItems, userRoutes } from 'sitemap';
 import TopNavMegaMenu from './TopNavMegaMenu';
 import TopNavItem from './TopNavItem';
 import { useBreakpoints } from 'providers/BreakpointsProvider';
@@ -10,7 +10,7 @@ import { useLocation } from 'react-router-dom';
 const NavbarTopNav = () => {
   return (
     <Nav className="navbar-nav-top pb-4 pb-lg-0">
-      {routes.map(route => (
+      {userRoutes.map(route => (
         <NavbarTopNavItem route={route} key={route.label} />
       ))}
     </Nav>
