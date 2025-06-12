@@ -13,7 +13,7 @@ const UserGuard = () => {
       }
     }
 
-    const isAuthenticated = Boolean(localStorage.getItem('token') && !user.super_admin);
+    const isAuthenticated = Boolean(localStorage.getItem('token') && !user?.super_admin);
 
   if (!isAuthenticated) {
     return <Navigate to="/" replace />;

@@ -37,7 +37,7 @@ const SignInForm = ({ layout }: { layout: 'simple' | 'card' | 'split' }) => {
       if(result.token) {
         localStorage.setItem('token', result.token); // Assuming the API returns a token
         localStorage.setItem('user', JSON.stringify(result.user)); // Assuming the API returns a token
-        if(!result.user.super_admin){
+        if(!result.user?.super_admin){
           navigate('/pages/members')
         }else{
           navigate('/clubs')

@@ -230,6 +230,7 @@ import ClubRegistrationForm from 'pages/user/clubRegistration/ClubRegistrationFo
 import UserGuard from 'components/auth/userGuard';
 import SuperAdminGuard from 'components/auth/superAdminGuard';
 import ClubList from 'pages/admin/clubList';
+import CreateMember from 'pages/members/createMember';
 
 const routes: RouteObject[] = [
   {
@@ -1000,6 +1001,296 @@ const routes: RouteObject[] = [
                   }
                 ]
               },
+
+              {
+                path: '/modules',
+                children: [
+                  {
+                    path: 'tables',
+                    children: [
+                      {
+                        path: 'basic-tables',
+                        element: <BasicTableExample />
+                      },
+                      {
+                        path: 'advance-tables',
+                        element: (
+                          <Suspense fallback={<PhoenixLoader />}>
+                            <AdvanceTableExample />
+                          </Suspense>
+                        )
+                      }
+                    ]
+                  },
+                  {
+                    path: 'charts',
+                    children: [
+                      {
+                        path: 'e-charts',
+                        element: (
+                          <Suspense fallback={<PhoenixLoader />}>
+                            <ECharts />
+                          </Suspense>
+                        )
+                      },
+                      {
+                        path: 'gantt-chart',
+                        element: (
+                          <Suspense fallback={<PhoenixLoader />}>
+                            <GanttChart />
+                          </Suspense>
+                        )
+                      }
+                    ]
+                  },
+                  {
+                    path: 'icons',
+                    children: [
+                      {
+                        path: 'font-awesome',
+                        element: (
+                          <Suspense fallback={<PhoenixLoader />}>
+                            <FontAwesomeExample />
+                          </Suspense>
+                        )
+                      },
+                      {
+                        path: 'feather',
+                        element: (
+                          <Suspense fallback={<PhoenixLoader />}>
+                            <FeatherIconsExample />
+                          </Suspense>
+                        )
+                      },
+                      {
+                        path: 'unicons',
+                        element: (
+                          <Suspense fallback={<PhoenixLoader />}>
+                            <UniconsExample />
+                          </Suspense>
+                        )
+                      }
+                    ]
+                  },
+                  {
+                    path: 'components',
+                    children: [
+                      {
+                        path: 'accordion',
+                        element: <AccordionExample />
+                      },
+                      {
+                        path: 'avatar',
+                        element: <AvatarExample />
+                      },
+                      {
+                        path: 'alerts',
+                        element: <AlertsExample />
+                      },
+                      {
+                        path: 'button',
+                        element: <ButtonExample />
+                      },
+                      {
+                        path: 'badge',
+                        element: <BadgeExample />
+                      },
+                      {
+                        path: 'breadcrumb',
+                        element: <BreadcrumbExample />
+                      },
+                      {
+                        path: 'card',
+                        element: <CardExample />
+                      },
+                      {
+                        path: 'carousel/bootstrap',
+                        element: <BootstrapCarousel />
+                      },
+                      {
+                        path: 'carousel/swiper',
+                        element: <SwiperCarousel />
+                      },
+                      {
+                        path: 'collapse',
+                        element: <CollapseExample />
+                      },
+                      {
+                        path: 'dropdown',
+                        element: <DropdownExample />
+                      },
+                      {
+                        path: 'list-group',
+                        element: <ListGroupExample />
+                      },
+                      {
+                        path: 'countup',
+                        element: <CountupExample />
+                      },
+                      {
+                        path: 'draggable',
+                        element: <DraggableExample />
+                      },
+                      {
+                        path: 'modal',
+                        element: <ModalExample />
+                      },
+                      {
+                        path: 'offcanvas',
+                        element: <OffcanvasExample />
+                      },
+                      {
+                        path: 'progress-bar',
+                        element: <ProgressbarExample />
+                      },
+                      {
+                        path: 'placeholder',
+                        element: <PlaceholderExample />
+                      },
+                      {
+                        path: 'pagination',
+                        element: <PaginationExample />
+                      },
+                      {
+                        path: 'popovers',
+                        element: <PopoversExample />
+                      },
+                      {
+                        path: 'spinners',
+                        element: <SpinnerExample />
+                      },
+                      {
+                        path: 'toast',
+                        element: <ToastsExample />
+                      },
+                      {
+                        path: 'tooltips',
+                        element: <TooltipExample />
+                      },
+                      {
+                        path: 'calendar',
+                        element: (
+                          <Suspense fallback={<PhoenixLoader />}>
+                            <CalendarExample />
+                          </Suspense>
+                        )
+                      },
+                      {
+                        path: 'navs-and-tabs/navs',
+                        element: <NavsExample />
+                      },
+                      {
+                        path: 'navs-and-tabs/tabs',
+                        element: <TabsExample />
+                      },
+                      {
+                        path: 'navs-and-tabs/navbar',
+                        element: <NavbarExample />
+                      },
+                      {
+                        path: 'pictures/lightbox',
+                        element: (
+                          <Suspense fallback={<PhoenixLoader />}>
+                            <LightboxExample />
+                          </Suspense>
+                        )
+                      }
+                    ]
+                  },
+                  {
+                    path: 'forms',
+                    children: [
+                      {
+                        path: 'form-control',
+                        element: <FormControlExample />
+                      },
+                      {
+                        path: 'input-group',
+                        element: <InputGroupExample />
+                      },
+                      {
+                        path: 'select',
+                        element: <SelectExample />
+                      },
+                      {
+                        path: 'checks',
+                        element: <ChecksExample />
+                      },
+                      {
+                        path: 'range',
+                        element: <RangeExample />
+                      },
+                      {
+                        path: 'floating-labels',
+                        element: <FloatingLabelExample />
+                      },
+                      {
+                        path: 'layout',
+                        element: <FormLayoutExample />
+                      },
+                      {
+                        path: 'editor',
+                        element: <EditorExample />
+                      },
+                      {
+                        path: 'advance-select',
+                        element: <AdvanceSelectExample />
+                      },
+                      {
+                        path: 'date-picker',
+                        element: <DatePickerExample />
+                      },
+                      {
+                        path: 'emoji-button',
+                        element: (
+                          <Suspense fallback={<PhoenixLoader />}>
+                            <EmojiButtonExample />
+                          </Suspense>
+                        )
+                      },
+                      {
+                        path: 'file-uploader',
+                        element: <FileUploaderExample />
+                      },
+                      {
+                        path: 'advance/range',
+                        element: (
+                          <Suspense fallback={<PhoenixLoader />}>
+                            <ReactRangeExample />
+                          </Suspense>
+                        )
+                      },
+                      {
+                        path: 'rating',
+                        element: <RatingExample />
+                      },
+                      {
+                        path: 'validation',
+                        element: <FormValidationExample />
+                      },
+                      {
+                        path: 'wizard',
+                        element: <WizardExample />
+                      }
+                    ]
+                  },
+                 
+                ]
+              },
+              {
+                path: '/members',
+                children: [
+                  {
+                    path: 'create-member',
+                    element: <CreateMember />
+                  },
+                  {
+                    path: 'wizard',
+                    element: <WizardExample />
+                  }
+                ]
+              },
+              
               {
                 path: '/documentation',
                 children: [
