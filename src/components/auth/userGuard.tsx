@@ -8,7 +8,6 @@ const UserGuard = () => {
     if (userString) {
       try {
         user = JSON.parse(userString);
-        console.log('UserGuard user:', user);
       } catch (error) {
         console.log(error)
       }

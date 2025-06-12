@@ -229,6 +229,7 @@ import FileManagerProvider from 'providers/FileManagerProvider';
 import ClubRegistrationForm from 'pages/user/clubRegistration/ClubRegistrationForm';
 import UserGuard from 'components/auth/userGuard';
 import SuperAdminGuard from 'components/auth/superAdminGuard';
+import ClubList from 'pages/admin/clubList';
 
 const routes: RouteObject[] = [
   {
@@ -1359,10 +1360,10 @@ const routes: RouteObject[] = [
                 <MainLayout />
               </MainLayoutProvider>
             ), children: [
-              {
-                path: 'super-admin',
-                element: <div>welcome to super admin</div>
-              }
+                  {
+                    path: 'clubs',
+                    element: <ClubList />
+                  },
             ]
 
           }

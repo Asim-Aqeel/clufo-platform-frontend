@@ -40,7 +40,7 @@ const SignInForm = ({ layout }: { layout: 'simple' | 'card' | 'split' }) => {
         if(!result.user.super_admin){
           navigate('/pages/members')
         }else{
-          navigate('/super-admin')
+          navigate('/clubs')
         }
         
       }

@@ -17,9 +17,9 @@ export async function apiCall<TResponse = any, TRequest = any>(
         'Content-Type': 'application/json',
         ...headers,
     };
-
-    if (token) {
-        defaultHeaders['Authorization'] = `Bearer ${token}`;
+    let authtoken = localStorage.getItem('token') || undefined;
+    if (authtoken) {
+        defaultHeaders['Authorization'] = `Bearer ${authtoken}`;
     }
     // const fullUrl = `${process.env.BACKEND_URL}${endpoint}`;
     const fullUrl = `${"http://localhost:8001"}${endpoint}`;
