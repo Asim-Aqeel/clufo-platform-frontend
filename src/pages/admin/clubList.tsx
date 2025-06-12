@@ -7,39 +7,58 @@ import AdvanceTableProvider from 'providers/AdvanceTableProvider';
 import { apiCall } from 'helpers/api';
 import GenericTable, { GenericTablecolumns } from 'components/tables/genericTable';
 
+export type ClubList = {
+  name: string;
+  email: string;
+  status: string;
+  city: string;
+  country: string;
+  createdAt: string;
+};
+
+const clubHeaders = {
+  name: 'Club Name',
+  email: 'Email',
+  status: 'Status',
+  city: 'City',
+  country: 'Country',
+  createdAt: 'Created At',
+};
 
 const ClubList = () => {
-  const clubHeaders = {
-    name: 'Club Name',
-    email: 'Email',
-    status: 'Status',
-    city: 'City',
-    country: 'Country',
-    createdAt: 'Created At',
-  };
-
+  const actions = [
+    {
+      label: 'Approve',
+      onClick: (row: any) => updateClubStatus('approve', row),
+      className: 'btn-outline-primary',
+    },
+    {
+      label: 'Reject',
+      onClick: (row: any) => updateClubStatus('reject', row),
+      className: 'btn-outline-warning',
+    },
+  ];
   const [clubData, setClubData] = useState([]);
 
   // Fetch club list from API
   useEffect(() => {
-    const fetchClubs = async () => {
-      try {
-        const result = await apiCall('/api/admin/clubs', {
-          method: 'GET',
-        });
-        console.log(result)
-        setClubData(result || []);
-      } catch (error: any) {
-        console.error('Failed to fetch clubs:', error);
-      }
-    };
-
     fetchClubs();
   }, []);
 
+  const fetchClubs = async () => {
+    try {
+      const result = await apiCall('/api/admin/clubs', {
+        method: 'GET',
+      });
+      setClubData(result || []);
+    } catch (error: any) {
+      console.error('Failed to fetch clubs:', error);
+    }
+  };
+
   const table = useAdvanceTable({
     data: clubData,
-    columns: GenericTablecolumns(clubHeaders),
+    columns: GenericTablecolumns(clubHeaders, actions),
     pageSize: 10,
     pagination: true,
     sortable: true,
@@ -49,6 +68,17 @@ const ClubList = () => {
   const handleSearchInputChange = (e: ChangeEvent<HTMLInputElement>) => {
     table.setGlobalFilter(e.target.value || undefined);
   };
+
+  const updateClubStatus = async (status: string, row: any) => {
+    try {
+      await apiCall(`/api/admin/clubs/${row._id}/${status}`, {
+        method: 'PUT',
+      });
+      fetchClubs()
+    } catch (error: any) {
+      console.error('Failed to fetch clubs:', error);
+    }
+  }
 
   return (
     <div>
