@@ -63,7 +63,27 @@ export const userRoutes: RouteItems[] = [
         },
       ]
     },
-    ]},
+    {
+      name: 'My Teams',
+      active: true,
+      icon: 'user',
+      pages: [
+        {
+          name: 'Team List',
+          active: true,
+          path: 'apps/teams/list',
+          pathName: 'e-commerce-add-product',
+        },
+        {
+          name: 'Add New Team',
+          active: true,
+          path: '/apps/e-commerce/admin/add-product',
+          pathName: 'e-commerce-add-product',
+        },
+      ]
+    },
+    ]
+  },
   // {
   //   label: 'dashboard',
   //   horizontalNavLabel: 'home',
@@ -1158,12 +1178,12 @@ export const superAdminRoutes: RouteItems[] = [
         active: true,
         flat: true,
         pages: [
-                {
-        name: 'club List',
-        path: '/clubs',
-        pathName: 'clubs',
-        active: true
-      }
+          {
+            name: 'club List',
+            path: '/clubs',
+            pathName: 'clubs',
+            active: true
+          }
         ]
       }
     ]

@@ -231,6 +231,7 @@ import UserGuard from 'components/auth/userGuard';
 import SuperAdminGuard from 'components/auth/superAdminGuard';
 import ClubList from 'pages/admin/clubList';
 import CreateMember from 'pages/members/createMember';
+import TeamList from 'pages/user/teams/teamList';
 
 const routes: RouteObject[] = [
   {
@@ -305,7 +306,20 @@ const routes: RouteObject[] = [
               {
                 path: '/apps',
                 children: [
+                   {
+                path: 'teams',
+                children: [
                   {
+                    path: 'list',
+                    element: <TeamList />
+                  },
+                  {
+                    path: 'add',
+                    element: <Products />
+                  },
+                ]
+              },
+              {
                     path: 'e-commerce/admin',
                     children: [
                       {
