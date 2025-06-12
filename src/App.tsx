@@ -5,7 +5,7 @@ import { useAppContext } from 'providers/AppProvider';
 import { useSettingsPanelContext } from 'providers/SettingsPanelProvider';
 import { useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
-
+import toast, { Toaster } from "react-hot-toast";
 const App = () => {
   const { isStylesheetLoaded } = useToggleStyle();
   const { pathname } = useLocation();
@@ -45,6 +45,14 @@ const App = () => {
         />
       ) : (
         <>
+        <Toaster
+          position="top-right"
+          reverseOrder={false}
+          toastOptions={{
+            duration: 3000,
+            className: "text-sm font-medium w-[350px] min-h-[70px] p-4",
+          }}
+        />
           <Outlet />
           {showSettingPanelButton && (
             <>

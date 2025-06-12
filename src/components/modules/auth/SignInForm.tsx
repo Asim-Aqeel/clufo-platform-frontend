@@ -9,6 +9,7 @@ import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as yup from 'yup';
 import { apiCall } from 'helpers/api';
+import toast from "react-hot-toast";
 
 const schema = yup.object().shape({
   email: yup.string().email('Invalid email format').required('Email is required'),
@@ -37,18 +38,17 @@ const SignInForm = ({ layout }: { layout: 'simple' | 'card' | 'split' }) => {
       if(result.token) {
         localStorage.setItem('token', result.token); // Assuming the API returns a token
         localStorage.setItem('user', JSON.stringify(result.user)); // Assuming the API returns a token
+
         if(!result.user?.super_admin){
           navigate('/pages/members')
         }else{
           navigate('/clubs')
         }
-        
+        toast.success("Successfully logged in");
       }
-
     } catch (error: any) {
       console.log('Error submitting:', error);
-      //set popop
-      alert(error.message || 'Submission failed');
+      toast.error(error?.message || 'An error occurred during login');
     }
   };
 

@@ -6,6 +6,7 @@ import useAdvanceTable from 'hooks/useAdvanceTable';
 import AdvanceTableProvider from 'providers/AdvanceTableProvider';
 import { apiCall } from 'helpers/api';
 import GenericTable, { GenericTablecolumns } from 'components/tables/genericTable';
+import toast from 'react-hot-toast';
 
 export type ClubList = {
   name: string;
@@ -76,7 +77,7 @@ const ClubList = () => {
       });
       fetchClubs()
     } catch (error: any) {
-      console.error('Failed to fetch clubs:', error);
+      toast.error(`Failed to ${status} club: ${error.message}`);
     }
   }
 
