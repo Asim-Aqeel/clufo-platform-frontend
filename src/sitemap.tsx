@@ -3,6 +3,7 @@ import { faHourglassHalf } from '@fortawesome/free-regular-svg-icons';
 import {
   Icon,
   UilChartPie,
+  UilClub,
   UilCube,
   UilDocumentLayoutRight,
   UilFilesLandscapesAlt,
@@ -1148,67 +1149,23 @@ export const superAdminRoutes: RouteItems[] = [
     label: 'dashboard',
     horizontalNavLabel: 'home',
     active: true,
-    icon: UilChartPie,
+    icon: UilClub,
     labelDisabled: true,
     pages: [
       {
-        name: 'home',
-        icon: 'pie-chart',
+        name: 'Clubs',
+        icon: 'play',
         active: true,
         flat: true,
         pages: [
-          {
-            name: 'e-commerce',
-            path: '/',
-            pathName: 'default-dashboard',
-            topNavIcon: 'shopping-cart',
-            active: true
-          },
-          {
-            name: 'project-management',
-            path: '/dashboard/project-management',
-            pathName: 'project-management-dashbaord',
-            topNavIcon: 'clipboard',
-            active: true
-          },
-          {
-            name: 'CRM',
-            path: '/dashboard/crm',
-            pathName: 'crm',
-            topNavIcon: 'phone',
-            active: true
-          },
-          {
-            name: 'Travel Agency',
-            path: '/dashboard/travel-agency',
-            pathName: 'travel-agency',
-            topNavIcon: 'briefcase',
-            active: true
-          },
-          {
-            name: 'social-feed',
-            path: '/apps/social/feed',
-            pathName: 'social-feed',
-            topNavIcon: 'share-2',
-            active: true
-          }
-        ]
-      }
-    ]
-  },
-  {
-    label: 'pages',
-    icon: UilFilesLandscapesAlt,
-    pages: [
-      {
-        name: 'clubs',
-        icon: 'users',
+                {
+        name: 'club List',
         path: '/clubs',
         pathName: 'clubs',
         active: true
       }
+        ]
+      }
     ]
-  }
-  
-  
+  },
 ];
