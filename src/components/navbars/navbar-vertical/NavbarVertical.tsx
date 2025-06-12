@@ -56,7 +56,7 @@ const NavbarVerical = () => {
             />
           </div>
             <Nav className="flex-column" as="ul" id="navbarVerticalNav">
-              {superAdminRoutes.map(route => (
+              {user && user.super_admin && superAdminRoutes.map(route => (
                 <Nav.Item key={route.label}>
                   {!route.labelDisabled && (
                     <>
@@ -69,7 +69,7 @@ const NavbarVerical = () => {
                   <NavbarVerticalMenu level={1} routes={route.pages} />
                 </Nav.Item>
               ))}
-              { userRoutes.map(route => (
+              {user && !user.super_admin && userRoutes.map(route => (
                 <Nav.Item key={route.label}>
                   {!route.labelDisabled && (
                     <>
