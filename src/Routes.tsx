@@ -230,8 +230,9 @@ import ClubRegistrationForm from 'pages/user/clubRegistration/ClubRegistrationFo
 import UserGuard from 'components/auth/userGuard';
 import SuperAdminGuard from 'components/auth/superAdminGuard';
 import ClubList from 'pages/admin/clubList';
-import CreateMember from 'pages/members/createMember';
+import CreateMember from 'pages/user/members/createMember';
 import TeamList from 'pages/user/teams/teamList';
+import MemberList from 'pages/user/members/memberList';
 
 const routes: RouteObject[] = [
   {
@@ -1294,6 +1295,10 @@ const routes: RouteObject[] = [
               {
                 path: '/members',
                 children: [
+                  {
+                    path: '',
+                    element: <MemberList />
+                  },
                   {
                     path: 'create-member',
                     element: <CreateMember />

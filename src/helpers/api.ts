@@ -13,10 +13,13 @@ export async function apiCall<TResponse = any, TRequest = any>(
 ): Promise<TResponse> {
     const { method = 'GET', body, token, headers = {} } = options;
 
+    const isFormData = typeof FormData !== 'undefined' && body instanceof FormData;
     const defaultHeaders: Record<string, string> = {
-        'Content-Type': 'application/json',
         ...headers,
     };
+    if(!isFormData) {
+        defaultHeaders['Content-Type'] = 'application/json';
+    }
     let authtoken = localStorage.getItem('token') || undefined;
     if (authtoken) {
         defaultHeaders['Authorization'] = `Bearer ${authtoken}`;
@@ -26,7 +29,7 @@ export async function apiCall<TResponse = any, TRequest = any>(
     const response = await fetch(fullUrl , {
         method,
         headers: defaultHeaders,
-        body: body ? JSON.stringify(body) : undefined,
+        body: isFormData ? body : body ? JSON.stringify(body) : undefined,
     });
 
     let data = {} as any

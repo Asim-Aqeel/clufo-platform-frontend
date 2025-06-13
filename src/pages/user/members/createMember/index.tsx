@@ -2,6 +2,8 @@ import React, { useState, ChangeEvent, FormEvent } from 'react';
 import { Form, Row, Col, Button, Card, Modal } from 'react-bootstrap';
 import './index.css';
 import CountryDropdown from './CountryDropdown';
+import { apiCall } from 'helpers/api';
+import toast from 'react-hot-toast';
 
 // Field label mapping
 const fieldLabels: { [key: string]: string } = {
@@ -259,7 +261,7 @@ const CreateMember: React.FC = () => {
     setForm(prev => ({ ...prev, [field]: value }));
   };
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     const newErrors: ErrorState = {};
     requiredFields.forEach(f => {
@@ -281,8 +283,19 @@ const CreateMember: React.FC = () => {
         }
       });
       // API call here
-      console.warn("form", form);
-      alert('FormData ready for API call!');
+        try {
+            const result = await apiCall(`/api/club/member`, {
+                method: 'POST',
+                body: data,
+            });
+
+            if(result?.clubId){
+                // reset form and errors
+                toast.success("Member created successfully!");
+            }
+        } catch (error: any) {
+            toast.error(error.message);
+        }
     }
   };
 

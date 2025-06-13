@@ -1,7 +1,9 @@
 import { ColumnDef } from '@tanstack/react-table';
 import AdvanceTable from 'components/base/AdvanceTable';
 import AdvanceTableFooter from 'components/base/AdvanceTableFooter';
+import Avatar from 'components/base/Avatar';
 import { ClubList } from 'pages/admin/clubList';
+import { Link } from 'react-router-dom';
 
 export type ActionButton<T> = {
     label: string;
@@ -11,8 +13,8 @@ export type ActionButton<T> = {
 
 export const GenericTablecolumns = (
     headers: any,
-    actions?: ActionButton<ClubList>[]
-): ColumnDef<ClubList>[] => {
+    actions?: ActionButton<any>[]
+): ColumnDef<any>[] => {
     const dynamicColumns = Object.keys(headers).map((key) => {
         if (key === 'email') {
             return {
@@ -57,6 +59,55 @@ export const GenericTablecolumns = (
                     cellProps: { className: 'text-center' }
                 }
             };
+        } else if (headers[key] === 'Member') {
+            return {
+                accessorKey: key,
+                header: headers[key],
+                cell: (info: any) => {
+                    const { data } = info.row.original;
+                    return (
+                        <Link to="#!" className=" d-flex align-items-center text-body">
+                            <Avatar src={data.imageUrl} size="m" />
+                            <p className="mb-0 ms-3 text-body-emphasis fw-semibold">{data.firstName}</p>
+                        </Link>
+                    );
+                },
+                meta: {
+                    headerProps: {
+                        style: { width: '15%', minWidth: '200px' },
+                        className: 'px-1'
+                    },
+                    cellProps: { className: 'align-middle white-space-nowrap py-2' }
+                }
+            }
+
+        } else if (key === 'data.paymentStatus') {
+            return {
+                accessorKey: key,
+                header: headers[key],
+                cell: (info: any) => {
+                    const status = info.row.original.data.paymentStatus;
+
+                    const statusMap: Record<'paid' | 'Overdue' | 'pending' , string> = {
+                        paid: 'success',
+                        Overdue: 'danger',
+                        pending: 'warning',
+                    };
+
+                    const key = status?.toLowerCase() as keyof typeof statusMap;
+                    const badgeClass = statusMap[key] || 'info';
+
+                    return (
+                        <span className={`badge bg-${badgeClass} text-capitalize`}>
+                            {status || 'Unknown'}
+                        </span>
+                    );
+                },
+                meta: {
+                    headerProps: { style: { width: '10%', minWidth: '120px' } },
+                    cellProps: { className: 'text-center' }
+                }
+            };
         } else {
             return {
                 accessorKey: key,
@@ -69,7 +120,7 @@ export const GenericTablecolumns = (
     });
 
     if (actions && actions.length > 0) {
-        const actionColumn: ColumnDef<ClubList> = {
+        const actionColumn: ColumnDef<any> = {
             id: 'actions',
             header: 'Actions',
             cell: ({ row: { original } }) => (
