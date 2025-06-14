@@ -233,6 +233,9 @@ import ClubList from 'pages/admin/clubList';
 import CreateMember from 'pages/user/members/createMember';
 import TeamList from 'pages/user/teams/teamList';
 import MemberList from 'pages/user/members/memberList';
+import AddTeam from 'pages/user/teams/AddTeam';
+import AddSubTeam from 'pages/user/teams/AddSybTeam';
+import TeamAssignment from 'pages/user/teams/TeamAssignment';
 
 const routes: RouteObject[] = [
   {
@@ -316,7 +319,9 @@ const routes: RouteObject[] = [
                   },
                   {
                     path: 'add',
-                    element: <Products />
+                    // element: <AddTeam />
+                    // element: <AddSubTeam />
+                    element: <TeamAssignment />
                   },
                 ]
               },

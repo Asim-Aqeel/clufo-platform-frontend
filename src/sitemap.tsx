@@ -72,13 +72,13 @@ export const userRoutes: RouteItems[] = [
           name: 'Team List',
           active: true,
           path: 'apps/teams/list',
-          pathName: 'e-commerce-add-product',
+          pathName: '',
         },
         {
           name: 'Add New Team',
           active: true,
-          path: '/apps/e-commerce/admin/add-product',
-          pathName: 'e-commerce-add-product',
+          path: 'apps/teams/add',
+          pathName: '',
         },
       ]
     },
