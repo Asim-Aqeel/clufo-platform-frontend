@@ -7,6 +7,7 @@ interface ApiOptions<T> {
     headers?: Record<string, string>;
 }
 
+let isTokenExpiredHandled = false;
 export async function apiCall<TResponse = any, TRequest = any>(
     endpoint: string,
     options: ApiOptions<TRequest> = {}
@@ -40,8 +41,14 @@ export async function apiCall<TResponse = any, TRequest = any>(
     }
 
     if (!response.ok) {
-        throw new Error(data?.message || 'API error');
-    }
+            if (response.status === 401 && !isTokenExpiredHandled) {
+                isTokenExpiredHandled = true;
+                localStorage.removeItem('token');
+                localStorage.removeItem('user');
+                window.location.href = '/login';
+            }
+            throw new Error(data?.message || 'API error');
+        }
 
     return data;
 }

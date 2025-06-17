@@ -8,6 +8,7 @@ import png5 from '../../../assets/img/club/5.png'
 import png6 from '../../../assets/img/club/6.png'
 import { apiCall } from 'helpers/api';
 import { useNavigate } from 'react-router-dom';
+import toast from 'react-hot-toast';
 
 const PaymentInfoForm = ({ form }: { form: any }) => {
     const navigate = useNavigate();
@@ -29,19 +30,17 @@ const PaymentInfoForm = ({ form }: { form: any }) => {
             return; 
         } 
         try {
-            const result = await apiCall('/api/club/signup', {
+            await apiCall('/api/club/signup', {
                 method: 'POST',
                 body: formData,
                 // token: yourAuthToken, // optional
             });
-
-            console.log('Success:', result);
-
+            toast.success("Successfully Submitted");
             navigate('/')
 
         } catch (error: any) {
             console.log('Error submitting:', error);
-            alert(error.message || 'Submission failed');
+            toast.error(error?.message || 'An error occurred during submission');
         }
     };
 

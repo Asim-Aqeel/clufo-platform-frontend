@@ -75,6 +75,7 @@ const ClubList = () => {
       await apiCall(`/api/admin/clubs/${row._id}/${status}`, {
         method: 'PUT',
       });
+      toast.success(`Club ${status} successfully`);
       fetchClubs()
     } catch (error: any) {
       toast.error(`Failed to ${status} club: ${error.message}`);
