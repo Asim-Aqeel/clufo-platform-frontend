@@ -1,7 +1,9 @@
 import { UilSearch, UilPlus, UilApps, UilListUl } from '@iconscout/react-unicons';
 import { Button, Form, InputGroup } from 'react-bootstrap';
+import { useNavigate } from 'react-router-dom';
 
 const TeamListToolBar = () => {
+    const navigate = useNavigate();
     return (
         <div
             className="p-2 px-3 mb-4 d-flex align-items-center justify-content-between"
@@ -43,6 +45,7 @@ const TeamListToolBar = () => {
                     }}
                     className="d-flex align-items-center outline-primary"
                     variant="outline-primary"
+                    onClick={()=> navigate('/apps/teams/add-sub-team')}
                 >
                     <UilPlus size="16" className="me-1" />
                     Add New Sub Team
@@ -57,6 +60,7 @@ const TeamListToolBar = () => {
                     }}
                     className="d-flex align-items-center "
                     variant="primary"
+                    onClick={()=> navigate('/apps/teams/add')}
                 >
                     <UilPlus size="16" className="me-1" />
                     Add New Team
