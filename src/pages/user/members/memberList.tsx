@@ -1,12 +1,11 @@
-import { useEffect, useState, ChangeEvent } from 'react';
+import { ChangeEvent } from 'react';
 import { Col, Row } from 'react-bootstrap';
 import PageBreadcrumb from 'components/common/PageBreadcrumb';
 import SearchBox from 'components/common/SearchBox';
-import useAdvanceTable from 'hooks/useAdvanceTable';
 import AdvanceTableProvider from 'providers/AdvanceTableProvider';
 import { apiCall } from 'helpers/api';
 import GenericTable, { GenericTablecolumns } from 'components/tables/genericTable';
-import toast from 'react-hot-toast';
+import usePaginatedTable from 'hooks/usePaginatedTable';
 
 export type ClubList = {
   firstName: string;
@@ -27,59 +26,25 @@ const memberHeaders = {
 };
 
 const MemberList = () => {
-  const actions = [
-    {
-      label: 'Approve',
-      onClick: (row: any) => updateClubStatus('approve', row),
-      className: 'btn-outline-primary',
-    },
-    {
-      label: 'Reject',
-      onClick: (row: any) => updateClubStatus('reject', row),
-      className: 'btn-outline-warning',
-    },
-  ];
-  const [memberData, setMmeberData] = useState([]);
+  const perPage = 10;
 
-  // Fetch club list from API
-  useEffect(() => {
-    fetchmembers();
-  }, []);
-
-  const fetchmembers = async () => {
-    try {
-      const result = await apiCall('/api/club/member', {
-        method: 'GET',
-      });
-      setMmeberData(result);
-    } catch (error: any) {
-      console.error('Failed to fetch members:', error);
-    }
+  const fetchMembers = async (page: number, perPage: number) => {
+    const result = await apiCall(`/api/club/member?page=${page}&perPage=${perPage}`, {
+      method: 'GET',
+    });
+    const total = Number(result.headers.get('X-Total-Count')) || 0;
+    return { data: result.data, total };
   };
 
-  const table = useAdvanceTable({
-    data: memberData,
+  const { table } = usePaginatedTable({
+    fetchApi: fetchMembers,
     columns: GenericTablecolumns(memberHeaders),
-    pageSize: 10,
-    pagination: true,
-    sortable: true,
-    selection: true
+    pageSize: perPage,
   });
 
   const handleSearchInputChange = (e: ChangeEvent<HTMLInputElement>) => {
     table.setGlobalFilter(e.target.value || undefined);
   };
-
-  const updateClubStatus = async (status: string, row: any) => {
-    try {
-      await apiCall(`/api/admin/clubs/${row._id}/${status}`, {
-        method: 'PUT',
-      });
-      fetchmembers()
-    } catch (error: any) {
-      toast.error(`Failed to ${status} club: ${error.message}`);
-    }
-  }
 
   return (
     <div>

@@ -1,12 +1,12 @@
-import { useEffect, useState, ChangeEvent } from 'react';
+import { ChangeEvent } from 'react';
 import { Col, Row } from 'react-bootstrap';
 import PageBreadcrumb from 'components/common/PageBreadcrumb';
 import SearchBox from 'components/common/SearchBox';
-import useAdvanceTable from 'hooks/useAdvanceTable';
 import AdvanceTableProvider from 'providers/AdvanceTableProvider';
 import { apiCall } from 'helpers/api';
 import GenericTable, { GenericTablecolumns } from 'components/tables/genericTable';
 import toast from 'react-hot-toast';
+import usePaginatedTable from 'hooks/usePaginatedTable';
 
 export type ClubList = {
   name: string;
@@ -27,6 +27,7 @@ const clubHeaders = {
 };
 
 const ClubList = () => {
+  const perPage = 10;
   const actions = [
     {
       label: 'Approve',
@@ -39,32 +40,21 @@ const ClubList = () => {
       className: 'btn-outline-warning',
     },
   ];
-  const [clubData, setClubData] = useState([]);
 
-  // Fetch club list from API
-  useEffect(() => {
-    fetchClubs();
-  }, []);
-
-  const fetchClubs = async () => {
-    try {
-      const result = await apiCall('/api/admin/clubs', {
-        method: 'GET',
-      });
-      setClubData(result || []);
-    } catch (error: any) {
-      console.error('Failed to fetch clubs:', error);
-    }
+  const fetchClubs = async (page: number, perPage: number) => {
+    const result = await apiCall(`/api/admin/clubs?page=${page}&perPage=${perPage}`, {
+      method: 'GET',
+    });
+    const total = Number(result.headers.get('X-Total-Count')) || 0;
+    return { data: result.data, total };
   };
 
-  const table = useAdvanceTable({
-    data: clubData,
+    const { table } = usePaginatedTable({
+    fetchApi: fetchClubs,
     columns: GenericTablecolumns(clubHeaders, actions),
-    pageSize: 10,
-    pagination: true,
-    sortable: true,
-    selection: true
+    pageSize: perPage,
   });
+
 
   const handleSearchInputChange = (e: ChangeEvent<HTMLInputElement>) => {
     table.setGlobalFilter(e.target.value || undefined);
@@ -76,7 +66,7 @@ const ClubList = () => {
         method: 'PUT',
       });
       toast.success(`Club ${status} successfully`);
-      fetchClubs()
+      fetchClubs
     } catch (error: any) {
       toast.error(`Failed to ${status} club: ${error.message}`);
     }

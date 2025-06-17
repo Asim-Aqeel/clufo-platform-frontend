@@ -7,18 +7,24 @@ interface ApiOptions<T> {
     headers?: Record<string, string>;
 }
 
+type ApiResponse<T> = {
+    data: T;
+    headers: Headers;
+    status: number;
+};
+
 let isTokenExpiredHandled = false;
 export async function apiCall<TResponse = any, TRequest = any>(
     endpoint: string,
     options: ApiOptions<TRequest> = {}
-): Promise<TResponse> {
+): Promise<ApiResponse<TResponse>> {
     const { method = 'GET', body, token, headers = {} } = options;
 
     const isFormData = typeof FormData !== 'undefined' && body instanceof FormData;
     const defaultHeaders: Record<string, string> = {
         ...headers,
     };
-    if(!isFormData) {
+    if (!isFormData) {
         defaultHeaders['Content-Type'] = 'application/json';
     }
     let authtoken = localStorage.getItem('token') || undefined;
@@ -27,7 +33,7 @@ export async function apiCall<TResponse = any, TRequest = any>(
     }
     // const fullUrl = `${process.env.BACKEND_URL}${endpoint}`;
     const fullUrl = `${"http://localhost:8001"}${endpoint}`;
-    const response = await fetch(fullUrl , {
+    const response = await fetch(fullUrl, {
         method,
         headers: defaultHeaders,
         body: isFormData ? body : body ? JSON.stringify(body) : undefined,
@@ -41,14 +47,17 @@ export async function apiCall<TResponse = any, TRequest = any>(
     }
 
     if (!response.ok) {
-            if (response.status === 401 && !isTokenExpiredHandled) {
-                isTokenExpiredHandled = true;
-                localStorage.removeItem('token');
-                localStorage.removeItem('user');
-                window.location.href = '/login';
-            }
-            throw new Error(data?.message || 'API error');
+        if (response.status === 401 && !isTokenExpiredHandled) {
+            isTokenExpiredHandled = true;
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            window.location.href = '/login';
         }
-
-    return data;
+        throw new Error(data?.message || 'API error');
+    }
+    return {
+        data,
+        headers: response.headers,
+        status: response.status,
+    };
 }

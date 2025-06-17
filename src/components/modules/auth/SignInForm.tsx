@@ -33,11 +33,11 @@ const SignInForm = ({ layout }: { layout: 'simple' | 'card' | 'split' }) => {
         body: data,
       });
 
-      if(result.token) {
-        localStorage.setItem('token', result.token); // Assuming the API returns a token
-        localStorage.setItem('user', JSON.stringify(result.user)); // Assuming the API returns a token
+      if(result.data.token) {
+        localStorage.setItem('token', result.data.token); // Assuming the API returns a token
+        localStorage.setItem('user', JSON.stringify(result.data.user)); // Assuming the API returns a token
 
-        if(!result.user?.super_admin){
+        if(!result.data.user?.super_admin){
           navigate('/members')
         }else{
           navigate('/clubs')
