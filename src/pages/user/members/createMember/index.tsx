@@ -4,6 +4,7 @@ import './index.css';
 import CountryDropdown from './CountryDropdown';
 import { apiCall } from 'helpers/api';
 import toast from 'react-hot-toast';
+import { useLocation } from 'react-router-dom';
 
 // Field label mapping
 const fieldLabels: { [key: string]: string } = {
@@ -40,6 +41,7 @@ const genderOptions = ['Male', 'Female', 'Other'];
 const memberTypes = ['Standard', 'Premium', 'VIP'];
 const teamOptions = ['Team A', 'Team B', 'Team C'];
 const paymentStatusOptions = ['Paid', 'Pending', 'Overdue'];
+
 const countryList = [
   { label: 'Germany', value: 'DE' },
   { label: 'Switzerland', value: 'CH' },
@@ -159,6 +161,8 @@ const initialState: FormState = {
 };
 
 const CreateMember: React.FC = () => {
+    let {state} = useLocation()
+    console.warn("state",state)
   const [customFieldUI, setCustomFieldUI] = useState<boolean>(false);
   const [customField, setCustomField] = useState<CustomField>({
     name: '',

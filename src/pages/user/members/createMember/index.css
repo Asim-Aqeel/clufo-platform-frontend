@@ -49,3 +49,19 @@
     font-weight: 800;
     font-size: 24px;
   }
+
+  .custom-select-trigger {
+    min-width: 210px;
+    background-color: #7641D8 !important;  /* Only the closed box */
+    color: white !important;
+    font-size: 20px;
+    border-radius: 10px;
+    border: 2px solid #a68cff;
+    font-weight: 500;
+  }
+  
+  /* Reset dropdown option styles */
+  .custom-select-trigger option {
+    background-color: #fff !important;   /* White background for options */
+    color: #222 !important;              /* Dark text for options */
+  }
