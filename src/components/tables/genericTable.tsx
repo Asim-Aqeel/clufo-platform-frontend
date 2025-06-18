@@ -2,7 +2,6 @@ import { ColumnDef } from '@tanstack/react-table';
 import AdvanceTable from 'components/base/AdvanceTable';
 import AdvanceTableFooter from 'components/base/AdvanceTableFooter';
 import Avatar from 'components/base/Avatar';
-import { ClubList } from 'pages/admin/clubList';
 import { Link } from 'react-router-dom';
 
 export type ActionButton<T> = {
