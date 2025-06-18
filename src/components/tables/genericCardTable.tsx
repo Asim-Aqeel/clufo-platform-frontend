@@ -1,0 +1,162 @@
+import { ColumnDef } from '@tanstack/react-table';
+import AdvanceCardTable from 'components/base/AdvanceCardTable';
+import AdvanceTable from 'components/base/AdvanceTable';
+import AdvanceTableFooter from 'components/base/AdvanceTableFooter';
+import Avatar from 'components/base/Avatar';
+import { Link } from 'react-router-dom';
+
+export type ActionButton<T> = {
+    label: string;
+    onClick: (row: T) => void;
+    className?: string;
+};
+
+export const GenericTablecolumns = (
+    headers: any,
+    actions?: ActionButton<any>[]
+): ColumnDef<any>[] => {
+    const dynamicColumns = Object.keys(headers).map((key) => {
+        if (key === 'email') {
+            return {
+                accessorKey: key,
+                header: headers[key],
+                cell: (info: any) => {
+                    const email = info.row.original.email;
+                    return <a href={`mailto:${email}`}>{email}</a>;
+                },
+                meta: {
+                    headerProps: { style: { width: '15%', minWidth: '200px' } },
+                    cellProps: { className: 'white-space-nowrap' }
+                }
+            };
+        } else if (key === 'status') {
+            return {
+                accessorKey: key,
+                header: headers[key],
+                cell: (info: any) => {
+                    const status = info.row.original.status;
+
+                    const statusMap: Record<'active' | 'inactive' | 'pending' | 'banned' | 'approved' | 'rejected', string> = {
+                        active: 'success',
+                        inactive: 'secondary',
+                        pending: 'warning',
+                        banned: 'danger',
+                        approved: 'primary',
+                        rejected: 'danger'
+                    };
+
+                    const key = status?.toLowerCase() as keyof typeof statusMap;
+                    const badgeClass = statusMap[key] || 'info';
+
+                    return (
+                        <span className={`badge bg-${badgeClass} text-capitalize`}>
+                            {status || 'Unknown'}
+                        </span>
+                    );
+                },
+                meta: {
+                    headerProps: { style: { width: '10%', minWidth: '120px' } },
+                    cellProps: { className: 'text-center' }
+                }
+            };
+        } else if (headers[key] === 'Member') {
+            return {
+                accessorKey: key,
+                header: headers[key],
+                cell: (info: any) => {
+                    const { data } = info.row.original;
+                    return (
+                        <Link to="#!" className=" d-flex align-items-center text-body">
+                            <Avatar src={data.imageUrl} size="m" />
+                            <p className="mb-0 ms-3 text-body-emphasis fw-semibold">{data.firstName}</p>
+                        </Link>
+                    );
+                },
+                meta: {
+                    headerProps: {
+                        style: { width: '15%', minWidth: '200px' },
+                        className: 'px-1'
+                    },
+                    cellProps: { className: 'align-middle white-space-nowrap py-2' }
+                }
+            }
+
+        } else if (key === 'data.paymentStatus') {
+            return {
+                accessorKey: key,
+                header: headers[key],
+                cell: (info: any) => {
+                    const status = info.row.original.data.paymentStatus;
+
+                    const statusMap: Record<'paid' | 'Overdue' | 'pending' , string> = {
+                        paid: 'success',
+                        Overdue: 'danger',
+                        pending: 'warning',
+                    };
+
+                    const key = status?.toLowerCase() as keyof typeof statusMap;
+                    const badgeClass = statusMap[key] || 'info';
+
+                    return (
+                        <span className={`badge bg-${badgeClass} text-capitalize`}>
+                            {status || 'Unknown'}
+                        </span>
+                    );
+                },
+                meta: {
+                    headerProps: { style: { width: '10%', minWidth: '120px' } },
+                    cellProps: { className: 'text-center' }
+                }
+            };
+        } else {
+            return {
+                accessorKey: key,
+                header: headers[key],
+                meta: {
+                    cellProps: { className: 'text-body' }
+                }
+            };
+        }
+    });
+
+    if (actions && actions.length > 0) {
+        const actionColumn: ColumnDef<any> = {
+            id: 'actions',
+            header: 'Actions',
+            cell: ({ row: { original } }) => (
+                <div className="d-flex gap-2 justify-content-center">
+                    {actions.map(({ label, onClick, className }, index) => (
+                        <button
+                            key={index}
+                            className={`btn btn-sm ${className || 'btn-outline-primary'}`}
+                            onClick={() => onClick(original)}
+                            disabled={original.status === 'approved' || original.status === 'rejected'}
+                            type="button"
+                        >
+                            {label}
+                        </button>
+                    ))}
+                </div>
+            ),
+            meta: {
+                headerProps: { style: { width: '160px' } },
+                cellProps: { className: 'text-center' },
+            },
+        };
+
+        return [...dynamicColumns, actionColumn];
+    }
+    return [...dynamicColumns];
+};
+
+
+const GenericTable = () => {
+    return (
+        <div>
+            <AdvanceCardTable tableProps={{ className: 'phoenix-table fs-9' }} />
+            <AdvanceTableFooter pagination />
+        </div>
+    );
+};
+
+export default GenericTable;
