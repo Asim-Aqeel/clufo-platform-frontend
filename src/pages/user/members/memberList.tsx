@@ -28,8 +28,9 @@ const memberHeaders = {
 const MemberList = () => {
   const perPage = 10;
 
-  const fetchMembers = async (page: number, perPage: number) => {
-    const result = await apiCall(`/api/club/member?page=${page}&perPage=${perPage}`, {
+  const fetchMembers = async (page: number, perPage: number, sortBy?: string, order?: string) => {
+    const sortParam = sortBy ? `&sort=${order === 'desc' ? '-' : ''}${sortBy}` : '';
+    const result = await apiCall(`/api/club/member?page=${page}&perPage=${perPage}${sortParam}`, {
       method: 'GET',
     });
     const total = Number(result.headers.get('X-Total-Count')) || 0;

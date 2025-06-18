@@ -24,6 +24,8 @@ interface UseAdvanceTableProps<T> {
   manualPagination?: boolean;
   rowCount?: number;
   pageCount?: number;
+  manualSorting?: boolean;
+  onSortingChange?: any;
 }
 
 const selectionColumn = {
@@ -63,27 +65,35 @@ const useAdvanceTable = <T,>({
   pagination,
   pageSize,
   initialState,
+  manualSorting,
+  onSortingChange,
+  state: controlledState,
   ...rest
 }: PropsWithChildren<UseAdvanceTableProps<T>>) => {
-  const state = {
-    pagination: pagination
-      ? { pageSize: pagination ? pageSize : data.length }
-      : undefined,
-    ...initialState
-  };
+  const initialPaginationState = pagination
+    ? { pageSize: pageSize ?? data.length }
+    : undefined;
+
   const table = useReactTable<T>({
     data,
     columns: selection ? [selectionColumn, ...columns] : columns,
     enableSorting: sortable,
+    manualSorting, // ✅ important for server-side
+    onSortingChange, // ✅ hook to trigger when sort changes
     getCoreRowModel: getCoreRowModel(),
     getSortedRowModel: getSortedRowModel(),
     getFilteredRowModel: getFilteredRowModel(),
     getPaginationRowModel: getPaginationRowModel(),
-    initialState: state,
-    ...rest
+    initialState: {
+      ...initialState,
+      pagination: initialPaginationState,
+    },
+    state: controlledState, // ✅ enables controlled sorting state
+    ...rest,
   });
 
   return table;
 };
+;
 
 export default useAdvanceTable;
