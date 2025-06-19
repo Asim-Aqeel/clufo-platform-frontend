@@ -6,7 +6,7 @@ import AdvanceTableProvider from 'providers/AdvanceTableProvider';
 import { apiCall } from 'helpers/api';
 import GenericTable, { GenericTablecolumns } from 'components/tables/genericTable';
 import usePaginatedTable from 'hooks/usePaginatedTable';
-import { UilApps, UilFilter, UilListUl, UilUser } from '@iconscout/react-unicons';
+import { UilApps, UilEdit, UilEye, UilFilter, UilListUl, UilPen, UilPercentage, UilTrash, UilUser } from '@iconscout/react-unicons';
 import { Button } from 'react-bootstrap';
 import { useNavigate } from 'react-router-dom';
 
@@ -49,11 +49,44 @@ const MemberList = () => {
     const total = Number(result.headers.get('X-Total-Count')) || 0;
     return { data: result.data, total };
   };
+  const memberProfile=(a,row)=>{
+    console.warn(row,"testing")
+   navigate('/members/profile', {
+      state: { selectedMember : row.data },
+    });
+  }
+
+    const updateClubStatus=(a,b)=>{
+
+  }
+
+  const actions = [
+    {
+      label: 'Approve',
+      icon:UilEye,
+      onClick: (row: any) => memberProfile('approve', row),
+      className: 'btn-outline-primary',
+      
+    },
+    {
+      label: 'Reject',
+      icon:UilEdit,
+      onClick: (row: any) => updateClubStatus('reject', row),
+      className: 'btn-outline-warning',
+    },
+    {
+      label: 'Reject',
+      icon:UilTrash,
+      onClick: (row: any) => updateClubStatus('reject', row),
+      className: 'btn-outline-danger',
+    },
+  ];
 
   const { table } = usePaginatedTable({
     fetchApi: fetchMembers,
-    columns: GenericTablecolumns(memberHeaders),
+    columns: GenericTablecolumns(memberHeaders,actions),
     pageSize: perPage,
+    
   });
 
   // 🔁 Call refresh when filters change

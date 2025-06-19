@@ -8,6 +8,7 @@ export type ActionButton<T> = {
     label: string;
     onClick: (row: T) => void;
     className?: string;
+    icon:any
 };
 
 export const GenericTablecolumns = (
@@ -117,34 +118,48 @@ export const GenericTablecolumns = (
             };
         }
     });
+if (actions && actions.length > 0) {
+  const actionColumn: ColumnDef<any> = {
+    id: 'actions',
+    header: 'Actions',
+    cell: ({ row: { original } }) => (
+      <div className="d-flex gap-2 justify-content-center">
+        {actions.map(({ label, onClick, className, icon: Icon }, index) => {
+          const isDisabled = original.status === 'approved' || original.status === 'rejected';
 
-    if (actions && actions.length > 0) {
-        const actionColumn: ColumnDef<any> = {
-            id: 'actions',
-            header: 'Actions',
-            cell: ({ row: { original } }) => (
-                <div className="d-flex gap-2 justify-content-center">
-                    {actions.map(({ label, onClick, className }, index) => (
-                        <button
-                            key={index}
-                            className={`btn btn-sm ${className || 'btn-outline-primary'}`}
-                            onClick={() => onClick(original)}
-                            disabled={original.status === 'approved' || original.status === 'rejected'}
-                            type="button"
-                        >
-                            {label}
-                        </button>
-                    ))}
-                </div>
-            ),
-            meta: {
-                headerProps: { style: { width: '160px' } },
-                cellProps: { className: 'text-center' },
-            },
-        };
+          return Icon ? (
+            <button
+              key={index}
+              className={`btn btn-sm ${className || 'btn-outline-primary'}`}
+              onClick={() => onClick(original)}
+              disabled={isDisabled}
+              type="button"
+            >
+              <Icon size="16" />
+            </button>
+          ) : (
+            <button
+              key={index}
+              className={`btn btn-sm ${className || 'btn-outline-primary'}`}
+              onClick={() => onClick(original)}
+              disabled={isDisabled}
+              type="button"
+            >
+              {label}
+            </button>
+          );
+        })}
+      </div>
+    ),
+    meta: {
+      headerProps: { style: { width: '160px' } },
+      cellProps: { className: 'text-center' },
+    },
+  };
 
-        return [...dynamicColumns, actionColumn];
-    }
+  return [...dynamicColumns, actionColumn];
+}
+
     return [...dynamicColumns];
 };
 

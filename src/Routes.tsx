@@ -236,6 +236,7 @@ import MemberList from 'pages/user/members/memberList';
 import AddTeam from 'pages/user/teams/AddTeam';
 import AddSubTeam from 'pages/user/teams/AddSubTeam';
 import TeamAssignment from 'pages/user/teams/TeamAssignment';
+import MemberProfile from 'pages/user/members/memberProfile';
 
 const routes: RouteObject[] = [
   {
@@ -1313,6 +1314,10 @@ const routes: RouteObject[] = [
                   {
                     path: 'create-member',
                     element: <CreateMember />
+                  },
+                  {
+                    path: 'profile',
+                    element: <MemberProfile />
                   },
                   {
                     path: 'wizard',
