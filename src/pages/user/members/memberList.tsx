@@ -1,4 +1,4 @@
-import { ChangeEvent, useState, useEffect } from 'react';
+import { ChangeEvent, useState, useEffect, useCallback } from 'react';
 import { Card, Col, Form, Row } from 'react-bootstrap';
 import PageBreadcrumb from 'components/common/PageBreadcrumb';
 import SearchBox from 'components/common/SearchBox';
@@ -37,7 +37,7 @@ const MemberList = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [showFilters, setShowFilters] = useState(true);
 
-  const fetchMembers = async (page: number, perPage: number, sortBy?: string, order?: string) => {
+  const fetchMembers = useCallback( async (page: number, perPage: number, sortBy?: string, order?: string) => {
     let query = `/api/club/member?page=${page}&perPage=${perPage}`;
 
     if (sortBy) query += `&sort=${order === 'desc' ? '-' : ''}${sortBy}`;
@@ -48,15 +48,16 @@ const MemberList = () => {
     const result = await apiCall(query, { method: 'GET' });
     const total = Number(result.headers.get('X-Total-Count')) || 0;
     return { data: result.data, total };
-  };
-  const memberProfile=(a,row)=>{
+  }, [searchTerm, teamCategory, selectedMember] );
+
+  const memberProfile=(a:any,row:any)=>{
     console.warn(row,"testing")
    navigate('/members/profile', {
       state: { selectedMember : row.data },
     });
   }
 
-    const updateClubStatus=(a,b)=>{
+    const updateClubStatus=(a:any,b:any)=>{
 
   }
 
@@ -82,7 +83,7 @@ const MemberList = () => {
     },
   ];
 
-  const { table } = usePaginatedTable({
+  const { table, refresh  } = usePaginatedTable({
     fetchApi: fetchMembers,
     columns: GenericTablecolumns(memberHeaders,actions),
     pageSize: perPage,
@@ -91,6 +92,7 @@ const MemberList = () => {
 
   // 🔁 Call refresh when filters change
   useEffect(() => {
+    refresh(); // this triggers the API call with new filters
   }, [teamCategory, selectedMember]);
 
   const handleSearchInputChange = (e: ChangeEvent<HTMLInputElement>) => {

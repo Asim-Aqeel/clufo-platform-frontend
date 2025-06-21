@@ -10,7 +10,7 @@ const TeamsCard = ({ team, expandedCardIds, toggleCard }: { team: any, expandedC
         <Card className="p-3 shadow-sm cursor-pointer d-flex justify-center" style={{ borderRadius: '0.5rem' }} onClick={() => toggleCard(team.id)}>
             <Row className="align-items-center justify-content-between">
                 <Col xs="auto" className="flex-grow-1 d-flex align-items-center">
-                    <h4 className="mb-0 text-dark fw-normal me-2">{team.title}</h4>
+                    <h4 className="mb-0 text-dark fw-normal me-2">{team.data.publicDisplayName}</h4>
                     <Button
                         variant="link"
                         // onClick={() => toggleCard(report.id)}

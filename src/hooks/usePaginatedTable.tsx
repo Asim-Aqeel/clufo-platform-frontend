@@ -1,5 +1,4 @@
-// hooks/usePaginatedTable.ts
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import useAdvanceTable from './useAdvanceTable';
 import { SortingState } from '@tanstack/react-table';
 
@@ -23,9 +22,9 @@ const usePaginatedTable = <T,>({
   const [data, setData] = useState<T[]>([]);
   const [currentPage, setCurrentPage] = useState(1);
   const [totalCount, setTotalCount] = useState(0);
-const [sorting, setSorting] = useState<SortingState>([]);
-useEffect(() => {
-  const loadData = async () => {
+  const [sorting, setSorting] = useState<SortingState>([]);
+
+  const loadData = useCallback(async () => {
     let sortBy: string | undefined;
     let order: 'asc' | 'desc' | undefined;
 
@@ -37,10 +36,16 @@ useEffect(() => {
     const result = await fetchApi(currentPage, pageSize, sortBy, order);
     setData(result.data);
     setTotalCount(result.total);
+  }, [currentPage, pageSize, sorting, fetchApi]);
+
+  useEffect(() => {
+    loadData();
+  }, [loadData]);
+
+  const refresh = () => {
+    // loadData(); // ✅ directly call it
   };
 
-  loadData();
-}, [currentPage, pageSize, sorting]); // 🔁 include sorting here
   const table = useAdvanceTable({
     data,
     columns,
@@ -57,7 +62,7 @@ useEffect(() => {
         pageIndex: currentPage - 1,
         pageSize: pageSize,
       },
-       sorting,
+      sorting,
     },
     onPaginationChange: (updater: any) => {
       let newPagination;
@@ -79,6 +84,7 @@ useEffect(() => {
     totalCount,
     data,
     setCurrentPage,
+    refresh,
   };
 };
 

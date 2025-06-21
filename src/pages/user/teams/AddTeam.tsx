@@ -35,7 +35,7 @@ const AddTeam = () => {
             event.stopPropagation();
         } else {
             try {
-                const result = await apiCall('/api/team/add', {
+                const result = await apiCall('/api/club/team', {
                     method: 'POST',
                     body: { ...formData, ...values },
                     // token: yourAuthToken, // optional

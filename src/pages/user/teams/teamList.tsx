@@ -1,12 +1,13 @@
 
 import { ColumnDef } from '@tanstack/react-table';
 import AdvanceTableFooter from 'components/base/AdvanceTableFooter';
-import useAdvanceTable from 'hooks/useAdvanceTable';
 import AdvanceTableProvider from 'providers/AdvanceTableProvider';
 import { Row } from 'react-bootstrap';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import TeamListToolBar from './TeamListToolBar';
 import TeamsCard from './TeamCard';
+import { apiCall } from 'helpers/api';
+import usePaginatedTable from 'hooks/usePaginatedTable';
 
 
 interface Team {
@@ -91,6 +92,7 @@ const teams: Team[] = [
 
 
 const TeamList = () => {
+    const perPage = 10;
     const [expandedCardIds, setExpandedCardIds] = useState([]);
 
     const toggleCard = (id: any) => {
@@ -99,14 +101,20 @@ const TeamList = () => {
         );
     };
 
-    const table = useAdvanceTable<Team>({
-        data: teams,
-        columns,
-        pageSize: 5,
-        pagination: true,
-        sortable: true
+  const fetchTeams = async (page: number, perPage: number, sortBy?: string, order?: string) => {
+    const sortParam = sortBy ? `&sort=${order === 'desc' ? '-' : ''}${sortBy}` : '';
+    const result = await apiCall(`/api/club/team?page=${page}&perPage=${perPage}${sortParam}`, {
+      method: 'GET',
     });
+    const total = Number(result.headers.get('X-Total-Count')) || 0;
+    return { data: result.data, total };
+  };
 
+      const { table } = usePaginatedTable({
+        fetchApi: fetchTeams,
+        columns,
+        pageSize: perPage,
+      });
 
     return (
         <AdvanceTableProvider {...table}>
