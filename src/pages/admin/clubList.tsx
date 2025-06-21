@@ -1,4 +1,4 @@
-import { ChangeEvent } from 'react';
+import { ChangeEvent, useCallback, useEffect } from 'react';
 import { Col, Row } from 'react-bootstrap';
 import PageBreadcrumb from 'components/common/PageBreadcrumb';
 import SearchBox from 'components/common/SearchBox';
@@ -7,6 +7,7 @@ import { apiCall } from 'helpers/api';
 import GenericTable, { GenericTablecolumns } from 'components/tables/genericTable';
 import toast from 'react-hot-toast';
 import usePaginatedTable from 'hooks/usePaginatedTable';
+import { icon } from 'leaflet';
 
 export type ClubList = {
   name: string;
@@ -33,27 +34,33 @@ const ClubList = () => {
       label: 'Approve',
       onClick: (row: any) => updateClubStatus('approve', row),
       className: 'btn-outline-primary',
+      icon: ""
     },
     {
       label: 'Reject',
       onClick: (row: any) => updateClubStatus('reject', row),
       className: 'btn-outline-warning',
+      icon: ""
     },
   ];
 
-  const fetchClubs = async (page: number, perPage: number) => {
+  const fetchClubs = useCallback(async (page: number, perPage: number) => {
     const result = await apiCall(`/api/admin/clubs?page=${page}&perPage=${perPage}`, {
       method: 'GET',
     });
     const total = Number(result.headers.get('X-Total-Count')) || 0;
     return { data: result.data, total };
-  };
+  }, []);
 
-    const { table } = usePaginatedTable({
+  const { table, refresh } = usePaginatedTable({
     fetchApi: fetchClubs,
     columns: GenericTablecolumns(clubHeaders, actions),
     pageSize: perPage,
   });
+
+  useEffect(() => {
+    refresh(); // this triggers the API call with new filters
+  }, []);
 
 
   const handleSearchInputChange = (e: ChangeEvent<HTMLInputElement>) => {
