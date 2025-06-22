@@ -1,6 +1,6 @@
 import Button from "components/base/Button";
 import PhoenixReactRange from "components/forms/PhoenixReactRange";
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Form, Row, Col } from "react-bootstrap";
 import { UilPlusCircle } from '@iconscout/react-unicons'
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -18,13 +18,26 @@ const AddSubTeam = () => {
 
   const [formData, setFormData] = useState({
     teamName: "",
-    mainTeam: "",
+    teamId: "",
     publicDisplayName: "",
     assignRole: "",
     selectStaff: "",
   });
 
   const [validated, setValidated] = useState(false);
+  const [mainTeams, setMainTeams] = useState([]);
+
+  useEffect(() => {
+    fetchTeams()
+  }, [])
+
+    const fetchTeams = useCallback(async () => {
+        const result = await apiCall(`/api/club/team`, {
+            method: 'GET',
+        });
+        console.log(result)
+        setMainTeams(result.data)
+    }, []);
 
   const onChange = (e:any) => {
     setFormData({
@@ -41,7 +54,7 @@ const AddSubTeam = () => {
       event.stopPropagation();
     } else {
       try {
-        const result = await apiCall('/api/team/add-sub-team', {
+        const result = await apiCall('/api/club/sub-team', {
           method: 'POST',
           body: { ...formData, ...values },
           // token: yourAuthToken, // optional
@@ -86,15 +99,18 @@ const AddSubTeam = () => {
                   <Form.Group controlId="mainTeam">
                     {/* <Form.Label className="fw-normal">Select Main Team</Form.Label> */}
                     <Form.Select
-                      name="mainTeam"
-                      value={formData.mainTeam}
-                      onChange={onChange}
-                      required
+                    name="teamId"
+                    value={formData.teamId}
+                    onChange={onChange}
+                    required
                     >
-                      <option value="">Select Main Team</option>
-                      <option value="teamA">Team A</option>
-                      <option value="teamB">Team B</option>
-                    </Form.Select>
+                    <option value="">Select Main Team</option>
+                    {mainTeams.map((team: any) => (
+                      <option key={team._id} value={team._id}>
+                        {team.data.teamName}
+                      </option>
+                    ))}
+                  </Form.Select>
                     <Form.Control.Feedback type="invalid">
                       Please select a main team.
                     </Form.Control.Feedback>
