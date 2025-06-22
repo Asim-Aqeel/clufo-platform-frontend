@@ -67,8 +67,8 @@ export const GenericTablecolumns = (
                     const { data } = info.row.original;
                     return (
                         <Link to="#!" className=" d-flex align-items-center text-body">
-                            <Avatar src={data.imageUrl} size="m" />
-                            <p className="mb-0 ms-3 text-body-emphasis fw-semibold">{data.firstName}</p>
+                            <Avatar src={data?.imageUrl} size="m" />
+                            <p className="mb-0 ms-3 text-body-emphasis fw-semibold">{data?.firstName}</p>
                         </Link>
                     );
                 },
