@@ -170,7 +170,7 @@ import EmptyState from 'components/base/genericNoRecords';
        <GenericLoader message="Fetching Memers "/>
       )
     }
-    
+
     return (
       <div>
         <PageBreadcrumb items={[{ label: 'Member List', url: '/members' }]} />
@@ -214,6 +214,7 @@ import EmptyState from 'components/base/genericNoRecords';
                             <option value="">Create Member</option>
                         <option value="honorer">Honorer player</option>
                         <option value="active">Active</option>
+                        <option value="staff">staff</option>
                         <option value="sponsor">Sponsor</option>
                         </Form.Select>
                       </Col>

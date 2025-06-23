@@ -17,6 +17,8 @@ import CountryDropdown from './CountryDropdown';
 import { apiCall } from 'helpers/api';
 import toast from 'react-hot-toast';
 import './index.css';
+import GenericLoader from 'components/base/GenericLoader';
+import { getYearsPassed } from 'assets/helpers/helperFunctions';
 
 // --- Types & Initial State --------------------------------
 
@@ -78,6 +80,7 @@ interface FormState {
   membershipExpire: string;
   paymentStatus: string;
   customFields: CustomField[];
+  memberStatus:string,
 }
 
 const initialState: FormState = {
@@ -93,7 +96,7 @@ const initialState: FormState = {
   ssn: '',
   iban: '',
   email: '',
-  memberType: '',
+  memberType:'',
   fatherName: '',
   fatherContactCountry: '',
   fatherContact: '',
@@ -122,6 +125,7 @@ const initialState: FormState = {
   membershipType: '',
   membershipExpire: '',
   paymentStatus: '',
+  memberStatus:'onBoarding',
   customFields: [],
 };
 
@@ -132,7 +136,6 @@ interface ErrorState {
 // --- Static Options ---------------------------------------
 
 const genderOptions = ['Male', 'Female', 'Other'];
-const memberTypes = ['Standard', 'Premium', 'VIP'];
 const teamOptions = ['Team A', 'Team B', 'Team C'];
 const paymentStatusOptions = ['Paid', 'Pending', 'Overdue'];
 const countryList = [
@@ -182,6 +185,9 @@ const fieldLabels: { [key: string]: string } = {
   paymentStatus: 'Payment Status',
 };
 
+
+
+
 function calculateAge(birthday: string): number | null {
   if (!birthday) return null;
   const birth = new Date(birthday);
@@ -199,7 +205,7 @@ function calculateAge(birthday: string): number | null {
 const CreateMember: React.FC = () => {
   const navigate = useNavigate();
   const { state } = useLocation<{ _id?: string; data?: Partial<FormState> }>();
-  console.warn(state,"statestate")
+  let selectedMemberType =  state?.memberType
   const isEditing = Boolean(state && state._id);
 
   // Component state
@@ -208,6 +214,8 @@ const CreateMember: React.FC = () => {
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [showModal, setShowModal] = useState(false);
   const [customFieldUI, setCustomFieldUI] = useState(false);
+  const [loader,setLoader ] = useState(false);
+  
   const [customField, setCustomField] = useState<CustomField>({
     name: '',
     value: '',
@@ -239,6 +247,9 @@ const CreateMember: React.FC = () => {
     }
   }, [state]);
 
+
+
+
   // Validation setup
   const age = calculateAge(form.birthday);
   const showParents = typeof age === 'number' && age < 16;
@@ -252,7 +263,6 @@ const CreateMember: React.FC = () => {
     'ssn',
     'iban',
     'email',
-    'memberType',
     'corrAddr1',
     'corrCity',
     'corrZip',
@@ -359,9 +369,10 @@ const CreateMember: React.FC = () => {
   };
 
   // Generic change handlers
-  const handleChange = (
-    e: ChangeEvent<HTMLInputElement | HTMLSelectElement>
-  ) => setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+ const handleChange = (
+  e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
+) => setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+  
 
   const handleCountryChange = (field: keyof FormState, value: string) =>
     setForm((prev) => ({ ...prev, [field]: value }));
@@ -386,7 +397,9 @@ const CreateMember: React.FC = () => {
     setErrors(newErrors);
     if (Object.keys(newErrors).length) return;
 
-    const data = new FormData();
+    form.memberType = selectedMemberType
+
+    let data = new FormData();
     Object.entries(form).forEach(([key, val]) => {
       if (key === 'customFields') {
         data.append(key, JSON.stringify(val));
@@ -396,6 +409,9 @@ const CreateMember: React.FC = () => {
         data.append(key, String(val));
       }
     });
+
+    
+
 
     const url = isEditing
       ? `/api/club/member/${state!._id}`
@@ -416,10 +432,28 @@ const CreateMember: React.FC = () => {
     }
   };
 
+
+    const validateSubTeams =async(age:any)=>{
+        let ageYears = getYearsPassed(age)
+        console.warn(ageYears,"age")
+      setLoader(true)
+    const url = `/api/club/sub-team`
+          
+        const method = 'GET'
+     
+        try {
+          let result = await apiCall(url, { method });
+          console.warn(result,"*****************")
+          setLoader(false)
+        } catch (err: any) {
+          toast.error(err.message);
+        }
+      };
+
  return (
     <div className="member-form-wrapper">
       <div className="container-fluid">
-        <Row className="justify-content-center">
+        {loader?<GenericLoader message="loading teams"/>: <Row className="justify-content-center">
           <Col lg={10} md={12}>
             <Row>
               <div className="section-main mb-4">
@@ -595,9 +629,11 @@ const CreateMember: React.FC = () => {
                             <Form.Control
                               type="date"
                               name="birthday"
-                              value={form.birthday}
-                              onChange={handleChange}
-                              isInvalid={!!errors.birthday}
+                              value={form.birthday} onChange={e => {
+                                handleChange(e);
+                                validateSubTeams(e.target.value);    // ← your second function
+                            }}
+                            isInvalid={!!errors.birthday}
                             />
                             {renderError('birthday')}
                           </Col>
@@ -706,9 +742,17 @@ const CreateMember: React.FC = () => {
                         {renderError('email')}
                       </Col>
                       <Col md={6} className="mb-4">
-                        <Form.Select
+                      <Form.Control
                           name="memberType"
-                          value={form.memberType}
+                          disabled={true}
+                          placeholder="memberType"
+                          value={form.memberType||selectedMemberType}
+                          onChange={handleChange}
+                        //   isInvalid={!!errors.memberType}
+                        />
+                        {/* <Form.Select
+                          name="memberType"
+                          value={form.memberType||selectedMemberType}
                           onChange={handleChange}
                           isInvalid={!!errors.memberType}
                         >
@@ -718,7 +762,8 @@ const CreateMember: React.FC = () => {
                               {type}
                             </option>
                           ))}
-                        </Form.Select>
+                        </Form.Select> */}
+                        
                         {renderError('memberType')}
                       </Col>
                     </Row>
@@ -1002,7 +1047,7 @@ const CreateMember: React.FC = () => {
                     </Row>
 
                     {/* Player & Membership Info */}
-                    <div className="section-title mt-4 mb-2 mb-4 d-flex align-items-center">
+                    {selectedMemberType=='active'&&<><div className="section-title mt-4 mb-2 mb-4 d-flex align-items-center">
                       <span>Player Information</span>
                       <div
                         className="flex-grow-1 ms-3 me-2"
@@ -1412,7 +1457,8 @@ const CreateMember: React.FC = () => {
                             : 'Create Member'}
                         </Button>
                       </Col>
-                    </Row>
+                    </Row></>}
+                    
                   </Form>
                 </Card>
               </Col>
@@ -1437,7 +1483,8 @@ const CreateMember: React.FC = () => {
               </Col>
             </Row>
           </Col>
-        </Row>
+        </Row>}
+       
       </div>
     </div>
   );
