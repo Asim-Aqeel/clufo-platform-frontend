@@ -10,7 +10,7 @@
   import { Button } from 'react-bootstrap';
   import { useNavigate } from 'react-router-dom';
   import { useModal } from 'hooks/useModal';
-  import { GenericModal } from 'hooks/GenericModal';
+  import { GenericModal } from 'hooks/genericModal';
   import toast from 'react-hot-toast';
 import Loader from 'components/base/GenericLoader';
 import GenericLoader from 'components/base/GenericLoader';
