@@ -204,7 +204,7 @@ function calculateAge(birthday: string): number | null {
 
 const CreateMember: React.FC = () => {
   const navigate = useNavigate();
-  const { state } = useLocation<{ _id?: string; data?: Partial<FormState> }>();
+  const { state } = useLocation();
   let selectedMemberType =  state?.memberType
   const isEditing = Boolean(state && state._id);
 
@@ -254,31 +254,31 @@ const CreateMember: React.FC = () => {
   const age = calculateAge(form.birthday);
   const showParents = typeof age === 'number' && age < 16;
   const requiredFields: (keyof FormState)[] = [
-    'firstName',
-    'lastName',
-    'birthday',
-    'nationality',
-    'gender',
-    'phone',
-    'ssn',
-    'iban',
-    'email',
-    'corrAddr1',
-    'corrCity',
-    'corrZip',
-    'corrCountry',
-    'billAddr1',
-    'billCity',
-    'billZip',
-    'billCountry',
-    'playerPosition',
-    'playerTeam',
-    'membershipType',
-    'membershipExpire',
-    'paymentStatus',
-    ...(showParents
-      ? (['fatherName', 'fatherContact', 'motherName', 'motherContact'] as any)
-      : []),
+    // 'firstName',
+    // 'lastName',
+    // 'birthday',
+    // 'nationality',
+    // 'gender',
+    // 'phone',
+    // 'ssn',
+    // 'iban',
+    // 'email',
+    // 'corrAddr1',
+    // 'corrCity',
+    // 'corrZip',
+    // 'corrCountry',
+    // 'billAddr1',
+    // 'billCity',
+    // 'billZip',
+    // 'billCountry',
+    // 'playerPosition',
+    // 'playerTeam',
+    // 'membershipType',
+    // 'membershipExpire',
+    // 'paymentStatus',
+    // ...(showParents
+    //   ? (['fatherName', 'fatherContact', 'motherName', 'motherContact'] as any)
+    //   : []),
   ];
 
   const renderError = (field: string) =>
@@ -1047,7 +1047,8 @@ const CreateMember: React.FC = () => {
                     </Row>
 
                     {/* Player & Membership Info */}
-                    {selectedMemberType=='active'&&<><div className="section-title mt-4 mb-2 mb-4 d-flex align-items-center">
+                    {selectedMemberType=='active'&&<>
+                    <div className="section-title mt-4 mb-2 mb-4 d-flex align-items-center">
                       <span>Player Information</span>
                       <div
                         className="flex-grow-1 ms-3 me-2"
@@ -1127,8 +1128,12 @@ const CreateMember: React.FC = () => {
                         </Form.Select>
                         {renderError('paymentStatus')}
                       </Col>
+                      </Row>
+                    </>}
+                    
 
                       {/* Custom Fields UI */}
+                      <Row>
                       <Col md={12} className="mb-3">
                         {!customFieldUI && (
                           <Button
@@ -1457,8 +1462,7 @@ const CreateMember: React.FC = () => {
                             : 'Create Member'}
                         </Button>
                       </Col>
-                    </Row></>}
-                    
+                    </Row>
                   </Form>
                 </Card>
               </Col>
