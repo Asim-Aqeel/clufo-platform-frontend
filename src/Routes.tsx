@@ -237,6 +237,7 @@ import AddTeam from 'pages/user/teams/AddTeam';
 import AddSubTeam from 'pages/user/teams/AddSubTeam';
 import TeamAssignment from 'pages/user/teams/TeamAssignment';
 import MemberProfile from 'pages/user/members/memberProfile';
+import EventCalendar from 'pages/user/events/calendar/Calendar';
 
 const routes: RouteObject[] = [
   {
@@ -1325,7 +1326,15 @@ const routes: RouteObject[] = [
                   }
                 ]
               },
-              
+              {
+                path: '/events',
+                children: [
+                  {
+                    path: 'eventCalendar',
+                    element: <EventCalendar />
+                  }
+                ]
+              },
               {
                 path: '/documentation',
                 children: [

@@ -3,9 +3,28 @@ import RevealDropdown, { RevealDropdownTrigger } from 'components/base/RevealDro
 import ActionDropdownItems from 'components/common/ActionDropdownItems';
 import { Button, Collapse, Form, Row, Card, Col } from 'react-bootstrap';
 import TeamDetailExpand from './TeamDetailExpand';
+import { useCallback, useEffect, useState } from 'react';
+import { apiCall } from 'helpers/api';
 
 const TeamsCard = ({ team, expandedCardIds, toggleCard }: { team: any, expandedCardIds: any, toggleCard: any }) => {
     const isExpanded = expandedCardIds.includes(team.id);
+    const [subTeams, setSubTeams] = useState([]);
+    const [selectedSubTeam, setSelectedSubTeam] = useState<any>(null);
+
+        const fetchSubTeams = async () => {
+            const result = await apiCall(`/api/club/sub-team?reference=memberId`, {
+                method: 'GET',
+            });
+            setSubTeams(result?.data)
+            setSelectedSubTeam(result.data[0])
+        };
+    
+        // 🔁 Call refresh when filters change
+        useEffect(() => {
+            fetchSubTeams(); // this triggers the API call with new filters
+        }, []);
+
+        
     return (
         <Card className="p-3 shadow-sm cursor-pointer d-flex justify-center" style={{ borderRadius: '0.5rem' }} onClick={() => toggleCard(team.id)}>
             <Row className="align-items-center justify-content-between">
@@ -21,17 +40,23 @@ const TeamsCard = ({ team, expandedCardIds, toggleCard }: { team: any, expandedC
                 </Col>
 
                 <Col xs="auto" className="d-flex align-items-center">
-                    <Form.Select
-                        aria-label="Select sub team"
-                        className="me-2"
-                        style={{ minWidth: '150px' }}
-                        onClick={(e) => e.stopPropagation()}
-                    >
-                        <option>Select sub team</option>
-                        <option value="1">Sub Team A</option>
-                        <option value="2">Sub Team B</option>
-                        <option value="3">Sub Team C</option>
-                    </Form.Select>
+                <Form.Select
+                aria-label="Select sub team"
+                className="me-2"
+                style={{ minWidth: '150px' }}
+                onClick={(e) => e.stopPropagation()}
+                value={selectedSubTeam?._id || ''}
+                onChange={(e) => {
+                    const selected = subTeams.find((team:any) => team._id === e.target.value);
+                    setSelectedSubTeam(selected || null);
+                }}
+                >
+                {subTeams.map((team: any) => (
+                    <option key={team._id} value={team._id}>
+                    {team.data?.publicDisplayName || team.data?.teamName || 'Unnamed Team'}
+                    </option>
+                ))}
+                </Form.Select>
 
                     <RevealDropdownTrigger onClick={(e) => e.stopPropagation()}>
                         <RevealDropdown>
@@ -41,11 +66,13 @@ const TeamsCard = ({ team, expandedCardIds, toggleCard }: { team: any, expandedC
                 </Col>
             </Row>
 
+            {isExpanded && (
             <Collapse in={isExpanded}>
                 <div className='px-5 py-2 cursor-default' onClick={(e) => e.stopPropagation()}>
-                    <TeamDetailExpand />
+                <TeamDetailExpand subTeam={selectedSubTeam} />
                 </div>
             </Collapse>
+            )}
 
         </Card>
     );

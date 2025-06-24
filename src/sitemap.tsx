@@ -46,7 +46,7 @@ export const userRoutes: RouteItems[] = [
       name: 'Members',
       active: true,
       icon: 'users',
-      pages:[
+      pages: [
         {
           name: 'Member-list',
           icon: '',
@@ -82,63 +82,21 @@ export const userRoutes: RouteItems[] = [
         },
       ]
     },
+    {
+      name: 'Events',
+      active: true,
+      icon: 'user',
+      pages: [
+        {
+          name: 'Event Calendar',
+          active: true,
+          path: '/events/eventCalendar',
+          pathName: 'Event Calendar',
+        }
+      ]
+    },
     ]
   },
-  // {
-  //   label: 'dashboard',
-  //   horizontalNavLabel: 'home',
-  //   active: true,
-  //   icon: UilChartPie,
-  //   labelDisabled: true,
-  //   pages: [
-  //     {
-  //       name: 'home',
-  //       icon: 'pie-chart',
-  //       active: true,
-  //       flat: true,
-  //       pages: [
-  //         {
-  //           name: 'e-commerce',
-  //           path: '/',
-  //           pathName: 'default-dashboard',
-  //           topNavIcon: 'shopping-cart',
-  //           active: true
-  //         },
-  //         {
-  //           name: 'project-management',
-  //           path: '/dashboard/project-management',
-  //           pathName: 'project-management-dashbaord',
-  //           topNavIcon: 'clipboard',
-  //           active: true
-  //         },
-  //         {
-  //           name: 'CRM',
-  //           path: '/dashboard/crm',
-  //           pathName: 'crm',
-  //           topNavIcon: 'phone',
-  //           active: true
-  //         },
-  //         {
-  //           name: 'Travel Agency',
-  //           path: '/dashboard/travel-agency',
-  //           pathName: 'travel-agency',
-  //           topNavIcon: 'briefcase',
-  //           active: true
-  //         },
-  //         {
-  //           name: 'social-feed',
-  //           path: '/apps/social/feed',
-  //           pathName: 'social-feed',
-  //           topNavIcon: 'share-2',
-  //           active: true
-  //         }
-  //       ]
-  //     }
-  //   ]
-  // },
-
-  
-
   {
     label: 'pages',
     icon: UilFilesLandscapesAlt,

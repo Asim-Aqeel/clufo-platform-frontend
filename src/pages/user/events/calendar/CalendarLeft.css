@@ -1,0 +1,61 @@
+/* Wrapper cleanup */
+.calendar-left-wrapper {
+  padding: 0;
+  max-width: 20px;  /* narrower width */
+  margin: 0 auto;    /* center if needed */
+}
+
+/* Remove borders and background */
+.react-calendar,
+.mini-calendar {
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  width: 100% !important; /* full container width */
+  font-size: 0.875rem;    /* slightly smaller text */
+}
+
+/* Disable tile interaction and remove background */
+.react-calendar__tile {
+  pointer-events: none;
+  background: transparent;
+  border: none;
+  padding: 6px 0;
+  line-height: 1.5;
+  border-radius: 0; /* no rounding by default */
+}
+
+/* Remove navigation (prev/next) */
+.react-calendar__navigation {
+  display: none !important;
+}
+
+/* Highlight today's date as a perfect circle */
+.react-calendar__tile--now {
+  background-color: #007bff !important;
+  color: white !important;
+  border-radius: 50% !important;
+  width: 32px;
+  height: 32px;
+  line-height: 32px !important;
+  margin: 4px auto !important;  /* center horizontally */
+  display: block;
+  text-align: center;
+  font-weight: 600;
+}
+
+/* Short weekday headers styling */
+.react-calendar__month-view__weekdays__weekday abbr {
+  font-weight: 700;
+  color: #333;
+  font-size: 0.9rem;
+}
+
+/* Remove hover and focus effects */
+.react-calendar__tile:enabled:hover,
+.react-calendar__tile:enabled:focus {
+  background: transparent !important;
+  color: inherit !important;
+  box-shadow: none !important;
+  outline: none !important;
+}

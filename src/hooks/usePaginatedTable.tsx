@@ -34,7 +34,6 @@ const usePaginatedTable = <T,>({
     }
 
     const result = await fetchApi(currentPage, pageSize, sortBy, order);
-    console.warn(result,"&&&&&&&&&&&&&&&&&&&77")
     setData(result.data);
     setTotalCount(result.total);
   }, [currentPage, pageSize, sorting, fetchApi]);

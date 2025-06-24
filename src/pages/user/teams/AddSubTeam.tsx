@@ -1,5 +1,4 @@
 import Button from "components/base/Button";
-import PhoenixReactRange from "components/forms/PhoenixReactRange";
 import { useCallback, useEffect, useState } from "react";
 import { Form, Row, Col } from "react-bootstrap";
 import { UilPlusCircle } from '@iconscout/react-unicons'
@@ -12,32 +11,37 @@ import { useNavigate } from "react-router-dom";
 
 const AddSubTeam = () => {
   const navigate = useNavigate();
-  const [values, setValues] = useState({
-    ageRange: [10, 18],
-  });
 
   const [formData, setFormData] = useState({
     teamName: "",
     teamId: "",
     publicDisplayName: "",
     assignRole: "",
-    selectStaff: "",
+    memberId: "",
   });
 
   const [validated, setValidated] = useState(false);
   const [mainTeams, setMainTeams] = useState([]);
+  const [staffMembers, setStaffMmembers] = useState([]);
 
   useEffect(() => {
     fetchTeams()
+    fetchMmebers()
   }, [])
 
-    const fetchTeams = useCallback(async () => {
-        const result = await apiCall(`/api/club/team`, {
-            method: 'GET',
-        });
-        console.log(result)
-        setMainTeams(result.data)
-    }, []);
+  const fetchTeams = useCallback(async () => {
+    const result = await apiCall(`/api/club/team`, {
+      method: 'GET',
+    });
+    setMainTeams(result.data)
+  }, []);
+
+  const fetchMmebers = useCallback(async () => {
+    const result = await apiCall(`/api/club/member?filters=memberType:staff`, {
+      method: 'GET',
+    });
+    setStaffMmembers(result.data)
+  }, []);
 
   const onChange = (e:any) => {
     setFormData({
@@ -56,10 +60,10 @@ const AddSubTeam = () => {
       try {
         const result = await apiCall('/api/club/sub-team', {
           method: 'POST',
-          body: { ...formData, ...values },
+          body: { ...formData },
           // token: yourAuthToken, // optional
         });
-        console.log("Submitted data:", { ...formData, ...values });
+        console.log("Submitted data:", { ...formData });
         console.log('Success:', result);
         navigate('/apps/teams/list')
       } catch (error: any) {
@@ -107,7 +111,7 @@ const AddSubTeam = () => {
                     <option value="">Select Main Team</option>
                     {mainTeams.map((team: any) => (
                       <option key={team._id} value={team._id}>
-                        {team.data.teamName}
+                        {team.data.publicDisplayName}
                       </option>
                     ))}
                   </Form.Select>
@@ -117,30 +121,6 @@ const AddSubTeam = () => {
                   </Form.Group>
                 </Col>
               </Row>
-
-              <Form.Group className="mb-4">
-                <Form.Label className="d-block fw-normal">Age Range</Form.Label>
-                <p className="text-muted fs-9 mb-2">
-                  This age range is locked due to the main team's settings.
-                  <a href="#!" className="ms-1 text-decoration-underline">click here</a>
-                </p>
-                <PhoenixReactRange
-                  values={values["ageRange"]}
-                  variant="primary-lighter"
-                  min={0}
-                  max={20}
-                  trackHeight={'2px'}
-                  onChange={(val) => setValues({ ...values, ageRange: val })}
-                  classNames={'phoenix-react-range-slim mb-4'}
-                  // tooltips={false}
-                  // className="mt-3"
-                  disabled={true}
-                />
-                <div className="d-flex justify-content-between mt-2">
-                  <span className="text-800">{values.ageRange[0]}</span>
-                  <span className="text-800">{values.ageRange[1]}</span>
-                </div>
-              </Form.Group>
 
               <Form.Group className="mb-4" controlId="publicDisplayName">
                 {/* <Form.Label className="fw-normal">Public Display Name</Form.Label> */}
@@ -178,17 +158,20 @@ const AddSubTeam = () => {
                     </Form.Group>
                   </Col>
                   <Col sm={5}>
-                    <Form.Group controlId="selectStaff">
+                    <Form.Group controlId="memberId">
                       {/* <Form.Label className="fw-normal">Select Staff</Form.Label> */}
                       <Form.Select
-                        name="selectStaff"
-                        value={formData.selectStaff}
+                        name="memberId"
+                        value={formData.memberId}
                         onChange={onChange}
                         required
                       >
                         <option value="">Select Staff</option>
-                        <option value="staff1">Staff 1</option>
-                        <option value="staff2">Staff 2</option>
+                        {staffMembers.map((staff:any) => (
+                          <option key={staff._id} value={staff._id}>
+                            {staff.data.firstName}
+                          </option>
+                        ))}
                       </Form.Select>
                       <Form.Control.Feedback type="invalid">
                         Please select a staff member.

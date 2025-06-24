@@ -108,6 +108,24 @@ export const GenericTablecolumns = (
                     cellProps: { className: 'text-center' }
                 }
             };
+        } else if (key === 'data.birthday') {
+            return {
+                accessorKey: key,
+                header: headers[key],
+                cell: (info: any) => {
+                    const birthday = info.row.original.data.birthday;
+                    const age = calculateAge(birthday)
+                return (
+                        <span className="text-body">
+                        {age !== null ? `${age}Y` : '-'}
+                        </span>
+                    );
+                },
+                meta: {
+                    headerProps: { style: { width: '5%', minWidth: '60px' } },
+                    cellProps: { className: 'text-center' }
+                }
+            };
         } else {
             return {
                 accessorKey: key,
@@ -161,6 +179,18 @@ if (actions && actions.length > 0) {
 }
 
     return [...dynamicColumns];
+
+    function calculateAge(birthday: string): number | null {
+        if (!birthday) return null;
+        const birth = new Date(birthday);
+        const today = new Date();
+        let age = today.getFullYear() - birth.getFullYear();
+        const m = today.getMonth() - birth.getMonth();
+        if (m < 0 || (m === 0 && today.getDate() < birth.getDate())) {
+            age--;
+        }
+        return age;
+    }
 };
 
 
