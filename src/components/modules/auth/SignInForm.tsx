@@ -57,7 +57,7 @@ const SignInForm = ({ layout }: { layout: 'simple' | 'card' | 'split' }) => {
         <h2 className="text-body-highlight w-75">Stay signed in and, get special benefits.</h2>
       </div>
 
-      <AuthSocialButtons title="Sign in" />
+      {/* <AuthSocialButtons title="Sign in" /> */}
 
       {/* Error Block */}
       {(errors.email || errors.password) &&(
