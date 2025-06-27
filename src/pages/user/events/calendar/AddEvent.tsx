@@ -1,240 +1,503 @@
-import { faAngleRight, faPlus } from '@fortawesome/free-solid-svg-icons';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import Button from 'components/base/Button';
-import DatePicker from 'components/base/DatePicker';
-import { FormEvent } from 'react';
-import { FloatingLabel, Form, Modal } from 'react-bootstrap';
-import { Link } from 'react-router-dom';
-import { useEffect } from 'react';
-import { getRandomNumber } from 'helpers/utils';
-import { useCalendarContext } from 'providers/CalendarProvider';
-import { ADD_NEW_EVENT, SET_CALENDAR_STATE } from 'reducers/CalendarReducer';
-import { CalendarEvent } from 'data/calendarEvents';
-import usePhoenixForm from 'hooks/usePhoenixForm';
+import { faLightbulb } from "@fortawesome/free-regular-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { useNavigate } from "react-router-dom";
+import { apiCall } from "helpers/api";
+import { useState } from "react";
+import toast from "react-hot-toast";
+import { useLocation } from 'react-router-dom';
+import { Button, Form, Row, Col, Card } from "react-bootstrap";
 
-const CalendarAddNewEventModal = () => {
-  const {
-    openNewEventModal,
-    selectedStartDate,
-    selectedEndDate,
-    calendarDispatch
-  } = useCalendarContext();
-
-  const { formData, setFormData, onChange } = usePhoenixForm<CalendarEvent>({
-    id: String(getRandomNumber(2000, 3000)),
-    start: selectedStartDate,
-    end: selectedEndDate
+const AddEvent = () => {
+  const location = useLocation();
+  const isEdit = location.state?.mode === 'edit';
+  const navigate = useNavigate();
+  const [form, setForm] = useState({
+    eventName: location.state?.form?.eventName || "",
+    eventDate: location.state?.form?.eventDate || "",
+    eventTime: location.state?.form?.eventTime || "",
+    eventLocation: location.state?.form?.eventLocation || "",
+    eventType: location.state?.form?.eventType || "awayMatch",
+    eventImageA: null as File | null,
+    eventImageB: null as File | null,
+    previewImageA: location.state?.form?.eventImageA || null,
+    previewImageB: location.state?.form?.eventImageB || null,
+    eventDescription: location.state?.form?.eventDescription || "",
   });
 
-  const handleSubmit = (e: FormEvent) => {
+  const [errors, setErrors] = useState<Record<string, string>>({});
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setForm({
+      ...form,
+      [e.target.name]: e.target.value
+    });
+  };
+
+  const handleSelectChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    setForm({
+      ...form,
+      [e.target.name]: e.target.value
+    });
+  };
+  
+  const handleFileChange = (
+    e: React.ChangeEvent<HTMLInputElement>,
+    type: 'A' | 'B'
+  ) => {
+    if (e.target.files?.[0]) {
+      const file = e.target.files[0];
+      setForm((prev) => ({
+        ...prev,
+        [`eventImage${type}`]: file,
+        [`previewImage${type}`]: URL.createObjectURL(file)
+      }));
+
+      setErrors(prev => {
+        const newErrors = { ...prev };
+        delete newErrors[`eventImage${type}`];
+        return newErrors;
+      });
+    }
+  };
+
+  const handleRemoveImage = (type: 'A' | 'B') => {
+    if (type === 'A') {
+      setForm(prev => ({
+        ...prev,
+        eventImageA: null,
+        previewImageA: null
+      }));
+      const el = document.getElementById('event-imageA') as HTMLInputElement | null;
+      if (el) el.value = '';
+    } else {
+      setForm(prev => ({
+        ...prev,
+        eventImageB: null,
+        previewImageB: null
+      }));
+      const el = document.getElementById('event-imageB') as HTMLInputElement | null;
+      if (el) el.value = '';
+    }
+
+    setErrors(prev => ({
+      ...prev,
+      [`eventImage${type}`]: `Image is required`
+    }));
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    calendarDispatch({
-      type: ADD_NEW_EVENT,
-      payload: formData
-    });
-  };
+    const newErrors: Record<string, string> = {};
 
-  const handleClose = () => {
-    calendarDispatch({
-      type: SET_CALENDAR_STATE,
-      payload: {
-        openNewEventModal: false
+    if (!form.eventName) newErrors.eventName = "Event name is required";
+    if (!form.eventDate) newErrors.eventDate = "Event date is required";
+    if (!form.eventTime) newErrors.eventTime = "Event time is required";
+    if (!form.eventLocation) newErrors.eventLocation = "Event location is required";
+    if (!form.eventType) newErrors.eventType = "Event type is required";
+    if (!form.eventDescription) newErrors.eventDescription = "Event description is required";
+    if (!form.previewImageA && !form.eventImageA) newErrors.eventImageA = "Image is required";
+    if (!form.previewImageB && !form.eventImageB) newErrors.eventImageB = "Image is required";
+
+
+    setErrors(newErrors);
+    if (Object.keys(newErrors).length > 0) return;
+
+    try {
+      if (isEdit) {
+        const payload = {
+          data: {
+            eventName: form.eventName,
+            eventDate: form.eventDate,
+            eventTime: form.eventTime,
+            eventLocation: form.eventLocation,
+            eventType: form.eventType,
+            eventDescription: form.eventDescription,
+
+            // Only include image URLs if the images weren't removed
+            ...(form.eventImageA === null && form.previewImageA === null ? {} : {
+              imageUrlA: form.previewImageA
+            }),
+            ...(form.eventImageB === null && form.previewImageB === null ? {} : {
+              imageUrlB: form.previewImageB
+            })
+          }
+        };
+
+        const formData = new FormData();
+        formData.append('data', JSON.stringify(payload.data));
+        if (form.eventImageA) formData.append('eventImageA', form.eventImageA);
+        if (form.eventImageB) formData.append('eventImageB', form.eventImageB);
+
+        if (form.eventImageA === null && form.previewImageA === null) {
+          formData.append('removeImageA', 'true');
+        }
+        if (form.eventImageB === null && form.previewImageB === null) {
+          formData.append('removeImageB', 'true');
+        }
+
+        await apiCall(`/api/club/event/${location.state?.eventId}`, {
+          method: 'PUT',
+          body: formData
+        });
       }
-    });
+      else {
+        const formData = new FormData();
+        formData.append('eventName', form.eventName);
+        formData.append('eventDate', form.eventDate);
+        formData.append('eventTime', form.eventTime);
+        formData.append('eventLocation', form.eventLocation);
+        formData.append('eventType', form.eventType);
+        formData.append('eventDescription', form.eventDescription);
+
+        if (form.eventImageA) formData.append('eventImageA', form.eventImageA);
+        if (form.eventImageB) formData.append('eventImageB', form.eventImageB);
+
+        await apiCall('/api/club/event', {
+          method: 'POST',
+          body: formData
+        });
+      }
+      toast.success(isEdit ? 'Event updated successfully!' : 'Event created successfully!');
+      navigate('/events/eventCalendar', { state: { refresh: true } });
+    }
+    catch (err: any) {
+      toast.error(err.message || 'Something went wrong');
+    }
   };
 
-  useEffect(() => {
-    setFormData({
-      ...formData,
-      start: selectedStartDate,
-      end: selectedEndDate
-    });
-  }, [selectedEndDate, selectedStartDate]);
+
+  const renderError = (field: string) => (
+    errors[field] && (
+      <div className="text-danger mt-1" style={{ fontSize: 13 }}>
+        {errors[field]}
+      </div>
+    )
+  );
 
   return (
-    <Modal
-      show={openNewEventModal}
-      contentClassName="border-translucent"
-      onHide={handleClose}
-    >
-      <Form onSubmit={handleSubmit}>
-        <Modal.Header className="px-card border-0">
-          <div className="w-100 d-flex justify-content-between align-items-start">
-            <div>
-              <h5 className="mb-0 lh-sm text-body-highlight">Add new</h5>
-              <div className="mt-2">
-                <Form.Check
-                  type="radio"
-                  id="event"
-                  className="form-check-inline"
-                >
-                  <Form.Check.Input
-                    type="radio"
-                    name="pricingRadio"
-                    defaultChecked
-                  />
-                  <Form.Check.Label htmlFor="event">Event</Form.Check.Label>
-                </Form.Check>
-                <Form.Check
-                  type="radio"
-                  id="task"
-                  className="form-check-inline"
-                >
-                  <Form.Check.Input type="radio" name="pricingRadio" />
-                  <Form.Check.Label htmlFor="task">Task</Form.Check.Label>
-                </Form.Check>
+    <div className="member-form-wrapper">
+      <div className="container-fluid">
+
+        <Row className="justify-content-center">
+          <Col lg={10} md={12}>
+            <Row>
+              <div className="section-main mb-4">
+                {isEdit ? 'Edit Event' : 'Add New Event'}
               </div>
-            </div>
-            <Button className="p-1 fs-10 text-body" onClick={handleClose}>
-              DISCARD
-            </Button>
-          </div>
-        </Modal.Header>
-        <Modal.Body className="p-card py-0">
-          <FloatingLabel controlId="event-title" label="Title" className="mb-3">
-            <input
-              className="form-control"
-              onChange={onChange}
-              name="title"
-              type="text"
-              placeholder="Title"
-            />
-          </FloatingLabel>
-          <FloatingLabel controlId="eventLabel" label="Label" className="mb-5">
-            <Form.Select onChange={onChange} name="className">
-              <option>Select</option>
-              <option value="text-primary">Business</option>
-              <option value="text-secondary">Personal</option>
-              <option value="text-success">Meeting</option>
-              <option value="text-danger">Birthday</option>
-              <option value="text-info">Report</option>
-              <option value="text-warning">Must attend</option>
-            </Form.Select>
-          </FloatingLabel>
-          <DatePicker
-            options={{
-              enableTime: true,
-              dateFormat: 'Y-m-d H:i',
-              defaultDate: selectedStartDate
-            }}
-            onChange={([date]) => {
-              setFormData({
-                ...formData,
-                start: date
-              });
-            }}
-            render={(_, ref) => {
-              return (
-                <Form.Floating className="mb-3">
-                  <Form.Control
-                    type="text"
-                    placeholder="Starts at"
-                    ref={ref}
-                    id="startDatepicker"
-                  />
-                  <label htmlFor="startDatepicker" className="ps-6">
-                    Starts at
-                  </label>
-                </Form.Floating>
-              );
-            }}
-          />
-          <DatePicker
-            value={selectedEndDate}
-            options={{ enableTime: true, dateFormat: 'Y-m-d H:i' }}
-            onChange={([date]) => {
-              setFormData({
-                ...formData,
-                end: date
-              });
-            }}
-            render={(_, ref) => {
-              return (
-                <Form.Floating className="mb-3">
-                  <Form.Control
-                    type="text"
-                    placeholder="Ends at"
-                    ref={ref}
-                    id="endDatepicker"
-                  />
-                  <label htmlFor="endDatepicker" className="ps-6">
-                    Ends at
-                  </label>
-                </Form.Floating>
-              );
-            }}
-          />
-          <Form.Check>
-            <Form.Check.Input
-              onChange={onChange}
-              name="allDay"
-              type="checkbox"
-              id="all-day"
-              checked={formData.allDay === true}
-            />
-            <Form.Check.Label htmlFor="all-day">All day event</Form.Check.Label>
-          </Form.Check>
-          <div className="py-5">
-            <FloatingLabel controlId="description" label="Description">
-              <textarea
-                className="form-control"
-                onChange={onChange}
-                placeholder="Description"
-                name="description"
-                style={{ height: '128px' }}
-              />
-            </FloatingLabel>
-          </div>
-          <FloatingLabel
-            controlId="repetition"
-            label="Repetition"
-            className="mb-3"
-          >
-            <Form.Select onChange={onChange} name="repetition">
-              <option>Select</option>
-              <option value="noRepeat">No Repeat</option>
-              <option value="daily">Daily</option>
-              <option value="weekly">Weekly</option>
-              <option value="monthly">Monthly</option>
-              <option value="DailyExceptHolidays">
-                Daily (except holidays)
-              </option>
-              <option value="custom">Custom</option>
-            </Form.Select>
-          </FloatingLabel>
-          <FloatingLabel controlId="reminder" label="Reminder" className="mb-3">
-            <Form.Select onChange={onChange} name="reminder">
-              <option>Select</option>
-              <option value="1">30 minutes earlier</option>
-              <option value="2">8 am on the day</option>
-              <option value="3">8 am on the day before</option>
-              <option value="4">2 days earlier</option>
-              <option value="5">a week earlier</option>
-            </Form.Select>
-          </FloatingLabel>
-          <Button
-            variant="link"
-            className="p-0 mb-3"
-            startIcon={<FontAwesomeIcon icon={faPlus} className="me-2" />}
-          >
-            Add Reminder
-          </Button>
-        </Modal.Body>
-        <Modal.Footer className="d-flex justify-content-between align-items-center border-0">
-          <Link
-            to="/apps/events/create-an-event"
-            className="me-3 fs-9 text-body"
-          >
-            More options
-            <FontAwesomeIcon icon={faAngleRight} className="ms-1 fs-10" />
-          </Link>
-          <Button variant="primary" type="submit" className="px-4">
-            Save
-          </Button>
-        </Modal.Footer>
-      </Form>
-    </Modal>
+              <Col lg={8} md={12}>
+                <Card className="p-4 mb-4">
+                  <Form onSubmit={handleSubmit} noValidate>
+                    {/* Event Information Section */}
+                    <div className="section-title mb-4">
+                      Event Informations
+                    </div>
+
+                    <Row className="mb-4">
+                      <Col md={12}>
+                        <Form.Control
+                          name="eventName"
+                          placeholder="Event Name"
+                          value={form.eventName}
+                          onChange={handleChange}
+                          isInvalid={!!errors.eventName}
+                        />
+                        {renderError('eventName')}
+                      </Col>
+                    </Row>
+
+                    <Row className="mb-4">
+                      <Col md={6}>
+                        <Form.Control
+                          type="date"
+                          name="eventDate"
+                          value={form.eventDate}
+                          onChange={handleChange}
+                          isInvalid={!!errors.eventDate}
+                        />
+                        {renderError('eventDate')}
+                      </Col>
+                      <Col md={6}>
+                        <Form.Control
+                          type="time"
+                          name="eventTime"
+                          placeholder="Event Time"
+                          value={form.eventTime}
+                          onChange={handleChange}
+                          isInvalid={!!errors.eventTime}
+                        />
+                        {renderError('eventTime')}
+                      </Col>
+                    </Row>
+                    <Row classTime="mb-4">
+                      <Col md={12}>
+                        <Form.Control
+                          name="eventLocation"
+                          placeholder="Event Location"
+                          value={form.eventLocation}
+                          onChange={handleChange}
+                          isInvalid={!!errors.eventLocation}
+                        />
+                        {renderError('eventLocation')}
+                      </Col>
+                    </Row>
+
+                    {/* Event Type Section */}
+                    <div className="mt-6 section-title mb-4">
+                      Event Type
+                    </div>
+
+                    <Row className="mb-4">
+                      <Col md={12}>
+                        <Form.Select
+                          name="eventType"
+                          value={form.eventType}
+                          onChange={handleSelectChange}
+                          isInvalid={!!errors.eventType}
+                        >
+                          <option value="awayMatch">Away Match</option>
+                          <option value="homeMatch">Home Match</option>
+                          <option value="training">Training</option>
+                        </Form.Select>
+                        {renderError('eventType')}
+
+                      </Col>
+                    </Row>
+
+                    {/* Image Upload Section */}
+                    <Row className="mb-4 align-items-center text-center text-md-start">
+                      {/* Image A */}
+                      <Col xs={12} md={5} className="mb-3 mb-md-0">
+                        <div className="mb-4">
+                          <div
+                            className={`image-upload-box p-4 border rounded h-100 ${errors.eventImageA ? 'border-danger' : ''}`}
+                            style={{ position: "relative", cursor: "pointer" }}
+                          >
+                            <label
+                              className="upload-icon"
+                              htmlFor="event-imageA"
+                              style={{
+                                cursor: "pointer",
+                                display: form.previewImageA ? "none" : undefined,
+                              }}
+                            >
+                              <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                                <path
+                                  d="M20 28V12M20 12L13 19M20 12L27 19"
+                                  stroke="#8A8A8A"
+                                  strokeWidth="2"
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                />
+                              </svg>
+                            </label>
+                            <input
+                              type="file"
+                              id="event-imageA"
+                              style={{ display: "none" }}
+                              onChange={(e) => handleFileChange(e, "A")}
+                              accept="image/*"
+                            />
+                            {!form.previewImageA && (
+                              <p>
+                                Drop file here or{" "}
+                                <span
+                                  className="upload-link"
+                                  onClick={() =>
+                                    document.getElementById("event-imageA")?.click()
+                                  }
+                                >
+                                  Upload
+                                </span>{" "}
+                                your image
+                              </p>
+                            )}
+
+                            {form.previewImageA && (
+                              <div style={{
+                                marginTop: 10,
+                                position: 'relative',
+                                width: '100%',
+                                maxHeight: 200,
+                                overflow: 'hidden'
+                              }}>
+                                <img
+                                  src={form.previewImageA}
+                                  alt="Preview A"
+                                  style={{
+                                    width: "100%",
+                                    height: "100%",
+                                    objectFit: "cover",
+                                  }}
+                                />
+                                <Button
+                                  variant="danger"
+                                  size="sm"
+                                  style={{
+                                    position: 'absolute',
+                                    top: 5,
+                                    right: 5,
+                                    padding: '0 6px',
+                                    fontSize: 12,
+                                  }}
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    handleRemoveImage('A');
+                                  }}
+                                  title="Remove"
+                                >
+                                  ×
+                                </Button>
+                              </div>
+                            )}
+
+                          </div>
+                          {renderError('eventImageA')}
+                        </div>
+                      </Col>
+
+                      {/* VS label */}
+                      <Col
+                        xs={12}
+                        md={2}
+                        className="d-flex justify-content-center align-items-center mb-3 mb-md-0"
+                      >
+                        <span className="fw-bold text-secondary fs-5">VS</span>
+                      </Col>
+
+                      {/* Image B */}
+                      <Col xs={12} md={5}>
+                        <div className="mb-4">
+                          <div
+                            className={`image-upload-box p-4 border rounded h-100 ${errors.eventImageB ? 'border-danger' : ''}`}
+                            style={{ position: "relative", cursor: "pointer" }}
+                          >
+                            <label
+                              className="upload-icon"
+                              htmlFor="event-imageB"
+                              style={{
+                                cursor: "pointer",
+                                display: form.previewImageB ? "none" : undefined,
+                              }}
+                            >
+                              <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                                <path
+                                  d="M20 28V12M20 12L13 19M20 12L27 19"
+                                  stroke="#8A8A8A"
+                                  strokeWidth="2"
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                />
+                              </svg>
+                            </label>
+                            <input
+                              type="file"
+                              id="event-imageB"
+                              style={{ display: "none" }}
+                              onChange={(e) => handleFileChange(e, "B")}
+                              accept="image/*"
+                            />
+                            {!form.previewImageB && (
+                              <p>
+                                Drop file here or{" "}
+                                <span
+                                  className="upload-link"
+                                  onClick={() =>
+                                    document.getElementById("event-imageB")?.click()
+                                  }
+                                >
+                                  Upload
+                                </span>{" "}
+                                your image
+                              </p>
+                            )}
+
+                            {form.previewImageB && (
+                              <div style={{
+                                marginTop: 10,
+                                position: 'relative',
+                                width: '100%',
+                                maxHeight: 200,
+                                overflow: 'hidden'
+                              }}>
+                                <img
+                                  src={form.previewImageB}
+                                  alt="Preview B"
+                                  style={{
+                                    width: "100%",
+                                    height: "100%",
+                                    objectFit: "cover",
+                                  }}
+                                />
+                                <Button
+                                  variant="danger"
+                                  size="sm"
+                                  style={{
+                                    position: 'absolute',
+                                    top: 5,
+                                    right: 5,
+                                    padding: '0 6px',
+                                    fontSize: 12,
+                                  }}
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    handleRemoveImage('B');
+                                  }}
+                                  title="Remove"
+                                >
+                                  ×
+                                </Button>
+                              </div>
+                            )}
+                          </div>
+                          {renderError('eventImageB')}
+                        </div>
+                      </Col>
+                    </Row>
+                    <Row>
+                      <Col md={12}>
+                        <Form.Control
+                          as="textarea"
+                          rows={4}
+                          name="eventDescription"
+                          placeholder="Event Description"
+                          value={form.eventDescription}
+                          onChange={handleChange}
+                          isInvalid={!!errors.eventDescription}
+                        />
+                        {renderError('eventDescription')}
+                      </Col>
+                    </Row>
+
+                    <div className="text-end mt-4">
+                      <Button type="submit" variant="primary" className="w-26">
+                        {isEdit ? 'Update Event' : 'Add Event'}
+                      </Button>
+                    </div>
+                  </Form>
+                </Card>
+              </Col>
+
+              {/* Tips Sidebar */}
+              <Col lg={4} md={12} className="tips-sidebar">
+                <div className="tips-box">
+                  <div className="tips-header">
+                    <span className="tips-icon">💡</span>
+                    <span className="tips-title">User Experience</span>
+                  </div>
+                  <ul className="tips-list">
+                    <li>Let us take a look at what is connected and once off.</li>
+                    <li>Send as an exit with another breakout on call kit.</li>
+                    <li>Write down this video from cookies through email to chat agent.</li>
+                    <li>Extend out all other solution insights.</li>
+                  </ul>
+                </div>
+              </Col>
+            </Row>
+          </Col>
+        </Row>
+      </div>
+    </div>
   );
 };
 
-export default CalendarAddNewEventModal;
+export default AddEvent;

@@ -34,11 +34,11 @@
 .react-calendar__tile--now {
   background-color: #007bff !important;
   color: white !important;
-  border-radius: 50% !important;
-  width: 32px;
-  height: 32px;
-  line-height: 32px !important;
-  margin: 4px auto !important;  /* center horizontally */
+  border-radius: 60% !important;
+  width: 40px;
+  height: 40px;
+  line-height: 0px !important;
+  margin: auto !important;  /* center horizontally */
   display: block;
   text-align: center;
   font-weight: 600;

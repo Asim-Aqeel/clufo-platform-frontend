@@ -92,6 +92,12 @@ export const userRoutes: RouteItems[] = [
           active: true,
           path: '/events/eventCalendar',
           pathName: 'Event Calendar',
+        },
+          {
+          name: 'Add Event',
+          active: true,
+          path: '/events/add-event',
+          pathName: 'Add Event',
         }
       ]
     },

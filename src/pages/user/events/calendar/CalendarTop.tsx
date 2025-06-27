@@ -1,8 +1,15 @@
 import SearchBox from 'components/common/SearchBox';
 import dayjs from 'dayjs';
-import { Col, Row } from 'react-bootstrap';
+import { Col, Row, Form } from 'react-bootstrap';
 
-const CalendarTop = () => {
+interface CalendarTopProps {
+  selectedMonth: number;
+  setSelectedMonth: (month: number) => void;
+}
+
+const CalendarTop = ({ selectedMonth, setSelectedMonth }: CalendarTopProps) => {
+  const months = dayjs.months();
+
   return (
     <Row className="mb-4 align-items-start flex-column flex-md-row gap-2 gap-md-0 pt-2">
       {/* Left: Title and date */}
@@ -19,14 +26,26 @@ const CalendarTop = () => {
         </p>
       </Col>
 
-      {/* Right: Search box */}
-      <Col className="w-100 w-md-50 d-flex justify-content-md-end">
+      {/* Right: Search and Month Dropdown */}
+      <Col className="w-100 w-md-50 d-flex justify-content-md-end gap-2">
         <SearchBox
-          style={{ width: '100%', maxWidth: 250 }}
+          style={{ width: '100%', maxWidth: 200 }}
           size="sm"
           placeholder="Search events"
-          // onChange={handleSearchInputChange}
         />
+
+        <Form.Select
+          size="sm"
+          style={{ width: 120 }}
+          value={selectedMonth}
+          onChange={(e) => setSelectedMonth(parseInt(e.target.value))}
+        >
+          {months.map((month, idx) => (
+            <option key={idx} value={idx}>
+              {month}
+            </option>
+          ))}
+        </Form.Select>
       </Col>
     </Row>
   );

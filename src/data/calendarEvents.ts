@@ -57,7 +57,6 @@ export const events: CalendarEvent[] = [
     description:
       'The Milken Institute Global Conference gathered the best minds in the world to tackle some of its most stubborn challenges. It was a unique experience in which individuals with the power to enact change connected with experts who are reinventing health, technology, philanthropy, industry, and media.',
     className: 'text-success',
-    // allDay: true,
     schedules: [
       {
         id: '31',

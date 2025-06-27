@@ -1,13 +1,8 @@
-import {
-  faAngleRight,
-  faPencilAlt,
-  faTimes,
-  faTrash
-} from '@fortawesome/free-solid-svg-icons';
+import { faAngleRight, faPencilAlt, faTimes, faTrash } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import classNames from 'classnames';
 import Button from 'components/base/Button';
-import { Schedule } from 'data/calendarEvents';
+// import { Schedule } from 'data/calendarEvents';
 import dayjs from 'dayjs';
 import { useCalendarContext } from 'providers/CalendarProvider';
 import { Modal } from 'react-bootstrap';
@@ -76,11 +71,10 @@ const CalendarEventModal = () => {
           <p className="mb-1 mt-2">
             {dayjs(selectedEvent?.start).format('dddd, MMMM D, YYYY, h:mm A')}
             {selectedEvent?.end &&
-              ` – ${
-                dayjs &&
-                dayjs(selectedEvent?.end)
-                  .subtract(1, 'day')
-                  .format('dddd, MMMM D, YYYY, h:mm A')
+              ` – ${dayjs &&
+              dayjs(selectedEvent?.end)
+                .subtract(1, 'day')
+                .format('dddd, MMMM D, YYYY, h:mm A')
               }`}
           </p>
         </div>
@@ -100,9 +94,6 @@ const CalendarEventModal = () => {
             <h5 className="mb-0 text-body-secondary">Schedule</h5>
             <ul className="list-unstyled timeline mt-2 mb-0">
               {selectedEvent.extendedProps.schedules.map(
-                (schedule: Schedule) => (
-                  <li key={schedule.title}>{schedule.title}</li>
-                )
               )}
             </ul>
           </div>
