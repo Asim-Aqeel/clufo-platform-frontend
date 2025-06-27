@@ -209,11 +209,11 @@ import EmptyState from 'components/base/genericNoRecords';
                           onChange={(e) => setTeamCategory(e.target.value)}
                         >
                           <option value="">Team category</option>
-                          {subTeams.map((team: any) => (
+                          {subTeams.length?subTeams?.map((team: any) => (
                             <option key={team._id} value={team._id}>
                               {team.data.publicDisplayName}
                             </option>
-                          ))}
+                          )):<option value="">No Data</option>}
 
                         </Form.Select>
                       </Col>
@@ -225,7 +225,6 @@ import EmptyState from 'components/base/genericNoRecords';
                           onChange={(e) => setSelectedMember(e.target.value)}
                         >
                           <option value="">Select Member</option>
-                            <option value="">Create Member</option>
                         <option value="honorer">Honorer player</option>
                         <option value="active">Active</option>
                         <option value="staff">staff</option>
