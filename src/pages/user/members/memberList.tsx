@@ -47,19 +47,19 @@ import EmptyState from 'components/base/genericNoRecords';
     const [selectedRow, setSelectedRow] = useState(null);
     const [hasNoRecord,setHasNoRecord] = useState(false)
     const [represhPage,setRefreshPage] = useState(false)
+    const [subTeams, setSubTeams] = useState([]);
+
 
     const fetchMembers = useCallback( async (page: number, perPage: number, sortBy?: string, order?: string) => {
       let query = `/api/club/member?page=${page}&perPage=${perPage}`;
 
       if (sortBy) query += `&sort=${order === 'desc' ? '-' : ''}${sortBy}`;
-      if (searchTerm) query += `&search=${searchTerm}`;
-      if (teamCategory) query += `&teamCategory=${teamCategory}`;
-      if (selectedMember) query += `&member=${selectedMember}`;
+      if (teamCategory) query += `&outer_FILTERS=subTeamId:${teamCategory}`;
+      if (selectedMember) query += `&filters=memberType:${selectedMember}`;
 
       const result = await apiCall(query, { method: 'GET' });
       setLoader(false)
       const total = Number(result.headers.get('X-Total-Count')) || 0;
-      console.log(result?.data,"result***************888")
       setHasNoRecord(result&&result.data.length==0)
       const updatedData = Array.isArray(result?.data)
     ? result.data.map(record => ({
@@ -96,7 +96,18 @@ import EmptyState from 'components/base/genericNoRecords';
       open();
     }
 
+    useEffect(() => {
+      getSubTeams()
+    }, [])
     
+    const getSubTeams = async () => {
+      try{
+        const result = await apiCall(`/api/club/sub-team`,{ method: 'GET' });
+        setSubTeams(result.data)
+      }catch(err){
+        console.error(err)
+      }
+    }
   const handleDelete = async()=>{
   setLoader(true)
     const url = `/api/club/member/${selectedRow?._id}`
@@ -198,9 +209,12 @@ import EmptyState from 'components/base/genericNoRecords';
                           onChange={(e) => setTeamCategory(e.target.value)}
                         >
                           <option value="">Team category</option>
-                          <option value="Sub Team A">Sub Team A</option>
-                          <option value="Sub Team B">Sub Team B</option>
-                          <option value="Sub Team C">Sub Team C</option>
+                          {subTeams.map((team: any) => (
+                            <option key={team._id} value={team._id}>
+                              {team.data.publicDisplayName}
+                            </option>
+                          ))}
+
                         </Form.Select>
                       </Col>
 
