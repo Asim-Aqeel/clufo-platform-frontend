@@ -1,18 +1,45 @@
 import Button from "components/base/Button";
 import { useCallback, useEffect, useState } from "react";
 import { Form, Row, Col } from "react-bootstrap";
-import { UilPlusCircle } from '@iconscout/react-unicons'
+import { UilPlusCircle } from '@iconscout/react-unicons';
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {
-  faLightbulb
-} from '@fortawesome/free-regular-svg-icons';
+import { faLightbulb } from '@fortawesome/free-regular-svg-icons';
 import { apiCall } from "helpers/api";
 import { useNavigate } from "react-router-dom";
+import MemberSelectModal from "./MemberSelectModal";
+
+interface Team {
+  _id: string;
+  data: {
+    publicDisplayName: string;
+  };
+}
+
+interface Member {
+  _id: string;
+  data: {
+    firstName: string;
+    lastName: string;
+    [key: string]: any;
+  };
+}
+
+interface FormData {
+  teamName: string;
+  teamId: string;
+  publicDisplayName: string;
+  assignRole: string;
+  memberId: string;
+}
 
 const AddSubTeam = () => {
   const navigate = useNavigate();
-
-  const [formData, setFormData] = useState({
+  const [showMemberModal, setShowMemberModal] = useState<boolean>(false);
+  const [selectedMembers, setSelectedMembers] = useState<Member[]>([]);
+  const [validated, setValidated] = useState<boolean>(false);
+  const [mainTeams, setMainTeams] = useState<Team[]>([]);
+  const [staffMembers, setStaffMembers] = useState<Member[]>([]);
+  const [formData, setFormData] = useState<FormData>({
     teamName: "",
     teamId: "",
     publicDisplayName: "",
@@ -20,59 +47,66 @@ const AddSubTeam = () => {
     memberId: "",
   });
 
-  const [validated, setValidated] = useState(false);
-  const [mainTeams, setMainTeams] = useState([]);
-  const [staffMembers, setStaffMmembers] = useState([]);
-
   useEffect(() => {
-    fetchTeams()
-    fetchMmebers()
-  }, [])
+    fetchTeams();
+    fetchMembers();
+  }, []);
 
   const fetchTeams = useCallback(async () => {
     const result = await apiCall(`/api/club/team`, {
       method: 'GET',
     });
-    setMainTeams(result.data)
+    setMainTeams(result.data);
   }, []);
 
-  const fetchMmebers = useCallback(async () => {
+  const fetchMembers = useCallback(async () => {
     const result = await apiCall(`/api/club/member?filters=memberType:staff`, {
       method: 'GET',
     });
-    setStaffMmembers(result.data)
+    setStaffMembers(result.data);
   }, []);
 
-  const onChange = (e:any) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
+  const onChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({
+      ...prev,
+      [name]: value,
+    }));
   };
 
-  const handleSubmit = async (event:any) => {
-    const form = event.currentTarget;
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    const form = event.currentTarget;
 
     if (form.checkValidity() === false) {
       event.stopPropagation();
     } else {
       try {
-        const result = await apiCall('/api/club/sub-team', {
+        await apiCall('/api/club/sub-team', {
           method: 'POST',
-          body: { ...formData },
-          // token: yourAuthToken, // optional
+          body: { ...formData, selectedMembers },
         });
-        console.log("Submitted data:", { ...formData });
-        console.log('Success:', result);
-        navigate('/apps/teams/list')
+        navigate('/apps/teams/list');
       } catch (error: any) {
-        console.log('Error submitting:', error);
+        console.error('Error submitting:', error);
         alert(error.message || 'Submission failed');
       }
     }
 
     setValidated(true);
+  };
+
+  const handleAddTeamMember = () => {
+    setShowMemberModal(true);
+  };
+
+  const handleMemberSelect = (members: Member[]) => {
+    setSelectedMembers(members);
+    setShowMemberModal(false);
+  };
+
+  const removeSelectedMember = (memberId: string) => {
+    setSelectedMembers(prev => prev.filter(m => m._id !== memberId));
   };
 
   return (
@@ -85,13 +119,12 @@ const AddSubTeam = () => {
               <Row className="g-3 mb-4">
                 <Col sm={6}>
                   <Form.Group controlId="teamName">
-                    {/* <Form.Label className="fw-normal">Team Name</Form.Label> */}
                     <Form.Control
                       type="text"
                       name="teamName"
                       placeholder="Team Name"
                       value={formData.teamName}
-                      onChange={onChange}
+                      onChange={onChange as React.ChangeEventHandler<HTMLInputElement>}
                       required
                     />
                     <Form.Control.Feedback type="invalid">
@@ -101,20 +134,19 @@ const AddSubTeam = () => {
                 </Col>
                 <Col sm={6}>
                   <Form.Group controlId="mainTeam">
-                    {/* <Form.Label className="fw-normal">Select Main Team</Form.Label> */}
                     <Form.Select
-                    name="teamId"
-                    value={formData.teamId}
-                    onChange={onChange}
-                    required
+                      name="teamId"
+                      value={formData.teamId}
+                      onChange={onChange}
+                      required
                     >
-                    <option value="">Select Main Team</option>
-                    {mainTeams.map((team: any) => (
-                      <option key={team._id} value={team._id}>
-                        {team.data.publicDisplayName}
-                      </option>
-                    ))}
-                  </Form.Select>
+                      <option value="">Select Main Team</option>
+                      {mainTeams.map((team) => (
+                        <option key={team._id} value={team._id}>
+                          {team.data.publicDisplayName}
+                        </option>
+                      ))}
+                    </Form.Select>
                     <Form.Control.Feedback type="invalid">
                       Please select a main team.
                     </Form.Control.Feedback>
@@ -123,13 +155,12 @@ const AddSubTeam = () => {
               </Row>
 
               <Form.Group className="mb-4" controlId="publicDisplayName">
-                {/* <Form.Label className="fw-normal">Public Display Name</Form.Label> */}
                 <Form.Control
                   type="text"
                   name="publicDisplayName"
                   placeholder="Public Display Name"
                   value={formData.publicDisplayName}
-                  onChange={onChange}
+                  onChange={onChange as React.ChangeEventHandler<HTMLInputElement>}
                   required
                 />
                 <Form.Control.Feedback type="invalid">
@@ -141,7 +172,6 @@ const AddSubTeam = () => {
                 <Row className="g-3 align-items-end">
                   <Col sm={6}>
                     <Form.Group controlId="assignRole">
-                      {/* <Form.Label className="fw-normal">Assign Role</Form.Label> */}
                       <Form.Select
                         name="assignRole"
                         value={formData.assignRole}
@@ -159,7 +189,6 @@ const AddSubTeam = () => {
                   </Col>
                   <Col sm={5}>
                     <Form.Group controlId="memberId">
-                      {/* <Form.Label className="fw-normal">Select Staff</Form.Label> */}
                       <Form.Select
                         name="memberId"
                         value={formData.memberId}
@@ -167,7 +196,7 @@ const AddSubTeam = () => {
                         required
                       >
                         <option value="">Select Staff</option>
-                        {staffMembers.map((staff:any) => (
+                        {staffMembers.map((staff) => (
                           <option key={staff._id} value={staff._id}>
                             {staff.data.firstName}
                           </option>
@@ -187,14 +216,43 @@ const AddSubTeam = () => {
               </Form.Group>
 
               <Form.Group className="mb-5">
-                {/* <Form.Label className="fw-bold">Team Members</Form.Label> */}
                 <div
-                  className="d-flex flex-column justify-content-center align-items-center border border-dashed rounded-3 p-5  "
+                  className="d-flex flex-column justify-content-center align-items-center border border-dashed rounded-3 p-5"
                   style={{ minHeight: '200px', width: "150px", background: "#E4EAF0", color: "#B2C3D3", cursor: 'pointer' }}
+                  onClick={handleAddTeamMember}
                 >
                   <UilPlusCircle size={50} />
                   <span className="fw-bold text-uppercase text-center">Add Team Member</span>
                 </div>
+
+                {selectedMembers.length > 0 && (
+                  <div className="mt-4">
+                    <h6 className="mb-3">Selected Team Members:</h6>
+                    <div className="d-flex flex-wrap gap-2">
+                      {selectedMembers.map(member => (
+                        <div
+                          key={member._id}
+                          className="badge bg-primary d-flex align-items-center"
+                          style={{ padding: '0.5rem 1rem' }}
+                        >
+                          <span className="me-2">
+                            {member.data.firstName} {member.data.lastName}
+                          </span>
+                          <button
+                            type="button"
+                            className="btn-close btn-close-white"
+                            aria-label="Close"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              removeSelectedMember(member._id);
+                            }}
+                            style={{ fontSize: '0.5rem' }}
+                          />
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </Form.Group>
 
               <div className="d-flex justify-content-end mt-5">
@@ -212,7 +270,6 @@ const AddSubTeam = () => {
           <div className="bg-soft-primary p-4 rounded-3 h-100">
             <div className="d-flex align-items-center mb-3">
               <span className="icon-wrapper me-2 fs-5 ">
-                {/* <i className="fas fa-lightbulb text-primary"></i> */}
                 <FontAwesomeIcon icon={faLightbulb} />
               </span>
               <h5 className="mb-0 text-primary fw-bold">Tips adding team</h5>
@@ -226,6 +283,12 @@ const AddSubTeam = () => {
           </div>
         </Col>
       </Row>
+
+      <MemberSelectModal
+        show={showMemberModal}
+        onClose={() => setShowMemberModal(false)}
+        onSelect={handleMemberSelect}
+      />
     </div>
   );
 };
