@@ -244,6 +244,10 @@ const CreateMember: React.FC = () => {
         cf = state.data.customFields || [];
       }
       setForm({ ...initialState, ...state.data, customFields: cf });
+      console.warn("^^^^^^^^^^^^^^^^^^state",state)
+      if (state.data.imageUrl) {
+      setImagePreview(state.data.imageUrl);
+    }
     }
   }, [state]);
 
@@ -427,6 +431,8 @@ const CreateMember: React.FC = () => {
       );
       
       // optionally navigate or reset
+      setTimeout(()=>{navigate('/members')},2000)
+      
     } catch (err: any) {
       toast.error(err.message);
     }
