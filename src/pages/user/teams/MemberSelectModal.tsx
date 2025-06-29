@@ -25,9 +25,12 @@ interface MemberSelectModalProps {
   show: boolean;
   onClose: () => void;
   onSelect: (members: Member[]) => void;
+  teamId: string,
+  lowerBD: string,
+  upperBD: string
 }
 
-const MemberSelectModal = ({ show, onClose, onSelect }: MemberSelectModalProps) => {
+const MemberSelectModal = ({ show, onClose, onSelect, teamId, lowerBD, upperBD }: MemberSelectModalProps) => {
   const perPage = 3;
   const [loader, setLoader] = useState(true);
   const [teamCategory, setTeamCategory] = useState('');
@@ -44,25 +47,32 @@ const MemberSelectModal = ({ show, onClose, onSelect }: MemberSelectModalProps) 
 
   const fetchMembers = useCallback(async (page: number, perPage: number, sortBy?: string, order?: string) => {
     let query = `/api/club/member?page=${page}&perPage=${perPage}`;
-
+    query += `&filters=memberType:active`
+    if(lowerBD && upperBD){
+      query += `&filters_RANGE=birthday:[${lowerBD},${upperBD}]`
+    }
     if (sortBy) query += `&sort=${order === 'desc' ? '-' : ''}${sortBy}`;
 
+    if(teamId){
     const result = await apiCall(query, { method: 'GET' });
-    setLoader(false)
-    const total = Number(result.headers.get('X-Total-Count')) || 0;
-    setHasNoRecord(result && result.data.length == 0)
-    const updatedData = Array.isArray(result?.data)
-      ? result.data.map(record => ({
-        ...record,
-        data: {
-          ...record.data,
-          memberParentId: record.memberParentId ?? null,
-        },
-      }))
-      : [];
+        setLoader(false)
+        const total = Number(result.headers.get('X-Total-Count')) || 0;
+        setHasNoRecord(result && result.data.length == 0)
+        const updatedData = Array.isArray(result?.data)
+          ? result.data.map(record => ({
+            ...record,
+            data: {
+              ...record.data,
+              memberParentId: record.memberParentId ?? null,
+            },
+          }))
+          : [];
 
     return { data: updatedData, total };
-  }, [searchTerm, teamCategory]);
+    }
+    return { data: [], total: 0 };
+    
+  }, [teamId]);
 
   const { table, refresh } = usePaginatedTable({
     fetchApi: fetchMembers,
@@ -72,7 +82,7 @@ const MemberSelectModal = ({ show, onClose, onSelect }: MemberSelectModalProps) 
 
   useEffect(() => {
     refresh();
-  }, [refresh]);
+  }, [teamId]);
 
   const handleSearchInputChange = (e: ChangeEvent<HTMLInputElement>) => {
     setSearchTerm(e.target.value);

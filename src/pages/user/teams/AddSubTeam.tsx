@@ -39,6 +39,9 @@ const AddSubTeam = () => {
   const [validated, setValidated] = useState<boolean>(false);
   const [mainTeams, setMainTeams] = useState<Team[]>([]);
   const [staffMembers, setStaffMembers] = useState<Member[]>([]);
+  const [lowerBirthday, setLowerBirthday] = useState("");
+  const [upperBirthday, setUpperBirthday] = useState("");
+
   const [formData, setFormData] = useState<FormData>({
     teamName: "",
     teamId: "",
@@ -109,6 +112,27 @@ const AddSubTeam = () => {
     setSelectedMembers(prev => prev.filter(m => m._id !== memberId));
   };
 
+  const handleTeamChange = (e: any) => {
+    const value = e.target.value;
+    const selectedTeam = mainTeams.find(team => team._id == value) as any
+    console.log(selectedTeam)
+    onChange(e);
+    if(selectedTeam){
+      // Example: calculate birthdate for age 10
+      const birthdateHigher = getBirthdateFromAge(selectedTeam.data.ageRange[0]);
+      const birthdateLower = getBirthdateFromAge(selectedTeam.data.ageRange[1]);
+      setLowerBirthday(birthdateLower)
+      setUpperBirthday(birthdateHigher)
+    }
+    setLowerBirthday("")
+    setUpperBirthday("")
+  };
+
+  const getBirthdateFromAge = (age: any) => {
+    const today = new Date();
+    const birthdate = new Date(today.setFullYear(today.getFullYear() - age));
+    return birthdate.toISOString().split("T")[0]; // format as YYYY-MM-DD
+  };
   return (
     <div className="mb-9">
       <h2 className="mb-4">Add New Sub Team</h2>
@@ -137,7 +161,7 @@ const AddSubTeam = () => {
                     <Form.Select
                       name="teamId"
                       value={formData.teamId}
-                      onChange={onChange}
+                      onChange={handleTeamChange}
                       required
                     >
                       <option value="">Select Main Team</option>
@@ -288,6 +312,9 @@ const AddSubTeam = () => {
         show={showMemberModal}
         onClose={() => setShowMemberModal(false)}
         onSelect={handleMemberSelect}
+        teamId={formData.teamId}
+        lowerBD= {lowerBirthday}
+        upperBD= {upperBirthday}
       />
     </div>
   );

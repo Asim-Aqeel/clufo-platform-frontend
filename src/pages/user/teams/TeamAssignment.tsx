@@ -33,7 +33,7 @@ const TeamAssignment = () => {
         const updated = rules.map(rule => {
             const isValid = rule.type1 && rule.value && rule.type2;
             if (!isValid) allValid = false;
-            return { ...rule, valid: isValid };
+            return { ...rule, valid: isValid } as any
         });
         setRules(updated);
         return allValid;
