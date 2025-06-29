@@ -238,6 +238,10 @@ import AddSubTeam from 'pages/user/teams/AddSubTeam';
 import TeamAssignment from 'pages/user/teams/TeamAssignment';
 import MemberProfile from 'pages/user/members/memberProfile';
 import EventCalendar from 'pages/user/events/calendar/Calendar';
+import InventoryList from 'pages/user/inventory/InventoryList';
+import AddInventory from 'pages/user/inventory/AddInventory';
+import InventoryDetails from 'pages/user/inventory/InventoryDetails';
+import InventoryReporting from 'pages/user/inventory/InventoryReporting';
 import AddEvent from 'pages/user/events/calendar/AddEvent';
 
 const routes: RouteObject[] = [
@@ -331,6 +335,31 @@ const routes: RouteObject[] = [
                   {
                     path: 'assignment',
                     element: <TeamAssignment />
+                  },
+                ]
+              },
+               {
+                path: 'inventory',
+                children: [
+                  {
+                    path: 'list',
+                    element: <InventoryList />
+                  },
+                  {
+                    path: 'add',
+                    element: <AddInventory />
+                  },
+                  {
+                    path: 'edit',
+                    element: <AddInventory />
+                  },
+                  {
+                    path: 'details',
+                    element: <InventoryDetails />
+                  },
+                  {
+                    path: 'reporting',
+                    element: <InventoryReporting />
                   },
                 ]
               },

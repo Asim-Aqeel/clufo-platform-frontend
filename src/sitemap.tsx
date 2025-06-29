@@ -82,6 +82,31 @@ export const userRoutes: RouteItems[] = [
         },
       ]
     },
+     {
+      name: 'Inventory',
+      active: true,
+      icon: 'layers',
+      pages: [
+        {
+          name: 'Inventory List',
+          active: true,
+          path: 'apps/inventory/list',
+          pathName: '',
+        },
+        {
+          name: 'Add Item',
+          active: true,
+          path: 'apps/inventory/add',
+          pathName: '',
+        },
+        {
+          name: 'Reporting',
+          active: true,
+          path: 'apps/inventory/reporting',
+          pathName: '',
+        },
+      ]
+    },
     {
       name: 'Events',
       active: true,

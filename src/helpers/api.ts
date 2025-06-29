@@ -33,6 +33,7 @@ export async function apiCall<TResponse = any, TRequest = any>(
     }
     // const fullUrl = `${process.env.BACKEND_URL}${endpoint}`;
     const fullUrl = `${"http://localhost:8001"}${endpoint}`;
+    // const fullUrl = `${"http://52.91.162.103:3000"}${endpoint}`;
     const response = await fetch(fullUrl, {
         method,
         headers: defaultHeaders,
