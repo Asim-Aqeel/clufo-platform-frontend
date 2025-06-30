@@ -51,7 +51,8 @@ const ClubRegistrationForm = () => {
   useEffect(() => {
     if (form.openOtpModal) {
       //call backend API
-      generateOTP()
+      const otpToken = localStorage.getItem('otpToken')
+      if(!otpToken) generateOTP()
       setShowOtpModal(true)
     }
   }, [form.openOtpModal]);

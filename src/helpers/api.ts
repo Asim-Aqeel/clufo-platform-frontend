@@ -54,7 +54,12 @@ export async function apiCall<TResponse = any, TRequest = any>(
             localStorage.removeItem('user');
             window.location.href = '/login';
         }
-        throw new Error(data?.message || 'API error');
+
+        return {
+        data,
+        headers: response.headers,
+        status: response.status,
+    };
     }
     return {
         data,
