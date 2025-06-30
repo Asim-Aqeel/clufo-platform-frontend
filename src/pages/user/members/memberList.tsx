@@ -44,7 +44,7 @@ import EmptyState from 'components/base/genericNoRecords';
     const [searchTerm, setSearchTerm] = useState('');
     const [showFilters, setShowFilters] = useState(true);
     const { isOpen, open, close } = useModal();
-    const [selectedRow, setSelectedRow] = useState(null);
+    const [selectedRow, setSelectedRow] = useState({} as any);
     const [hasNoRecord,setHasNoRecord] = useState(false)
     const [represhPage,setRefreshPage] = useState(false)
     const [subTeams, setSubTeams] = useState([]);

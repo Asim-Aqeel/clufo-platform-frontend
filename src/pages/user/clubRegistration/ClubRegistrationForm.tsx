@@ -14,13 +14,22 @@ import ClubDetailsForm from './ClubDetailsForm';
 import PlatformSettingsForm from './PlatformSettingsForm';
 import PaymentInfoForm from './PaymentInfoForm';
 import { WizardFormData } from 'pages/modules/forms/WizardExample';
+import { useEffect, useState } from 'react';
+import OtpModal from './OtpModal';
+import { apiCall } from 'helpers/api';
+import toast from 'react-hot-toast';
 
+const stepNames = ["ClubDetailsForm", "PlatformSettingsForm", "PaymentForm"];
 
 const ClubRegistrationForm = () => {
+  const [showOtpModal, setShowOtpModal] = useState(false);
+
   const form = useWizardForm<WizardFormData>({
     totalStep: 3,
-    validation: true
+    validation: true,
+    stepNames
   });
+
   const items = [
     {
       icon: fa1,
@@ -38,6 +47,20 @@ const ClubRegistrationForm = () => {
       label: "Payment Info"
     }
   ]
+
+  useEffect(() => {
+    if (form.openOtpModal) {
+      //call backend API
+      generateOTP()
+      setShowOtpModal(true)
+    }
+  }, [form.openOtpModal]);
+
+  const generateOTP = async () => {
+    const response = await apiCall(`/api/user/generate-otp`, { method: 'POST', body: { email: form.formData.email } });
+    localStorage.setItem("otpToken", response.data.data)
+  }
+
   return (
     // <div className="d-flex vh-100 p-5">
     //   {/* 80% Width Section */}
@@ -122,6 +145,21 @@ const ClubRegistrationForm = () => {
           </Card.Footer> */}
         </Card>
       </WizardFormProvider>
+
+            {/* OTP Modal */}
+      <OtpModal
+        show={showOtpModal}
+        onClose={() => {
+          form.setOpenOtpModal(false)
+          setShowOtpModal(false)
+        }}
+        onSuccess={() => {
+          setShowOtpModal(false);
+          form.setOpenOtpModal(false);
+          form.formData.otpVerified = true
+          form.goToStep(form.selectedStep + 1);  // move to next step on OTP success
+        }}
+      />
     </div>
 
   );

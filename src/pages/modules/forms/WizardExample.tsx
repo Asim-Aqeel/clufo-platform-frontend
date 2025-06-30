@@ -27,6 +27,7 @@ export interface WizardFormData {
   zip: number;
   date_of_expire: string;
   cvv: number;
+  otpVerified: boolean
 }
 
 const progressTabExampleCode = `

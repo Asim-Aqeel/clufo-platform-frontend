@@ -16,12 +16,21 @@ const ClubDetailsForm = ({ form }: { form: any }) => {
         city: string;
         zipCode: string;
         country: string;
+        otpVerified: boolean
     }
 
 
     const methods = useWizardFormContext<WizardFormData>();
     const { formData, onChange, validation } = methods;
 
+    const onChangeEmail = (e: any) => {
+    const updated = {
+        ...formData,
+        email: e.target.value,
+        otpVerified: false
+    };
+    methods.setFormData(updated);
+    };
     return (
         <div style={{ height: '75vh' }} className="d-flex flex-row">
             {/* 70% Width Section */}
@@ -53,7 +62,7 @@ const ClubDetailsForm = ({ form }: { form: any }) => {
                                     name="email"
                                     placeholder="Email"
                                     value={formData.email || ''}
-                                    onChange={onChange}
+                                    onChange={onChangeEmail}
                                     required={validation}
                                 />
                                 <Form.Control.Feedback type="invalid">

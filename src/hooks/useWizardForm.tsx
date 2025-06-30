@@ -19,6 +19,9 @@ export interface UseWizardFormResult<T> extends UsePhoenixFormResult<T> {
   getCanPreviousPage: boolean;
   openDeniedModal: boolean;
   setOpenDeniedModal: Dispatch<SetStateAction<boolean>>;
+  currentStepName: string;
+  openOtpModal: boolean;
+  setOpenOtpModal: Dispatch<SetStateAction<boolean>>
 }
 
 const submitEvent = new Event('submit', {
@@ -29,35 +32,48 @@ const submitEvent = new Event('submit', {
 const useWizardForm = <T,>(
   {
     validation,
-    totalStep
+    totalStep,
+    stepNames
   }: {
     validation?: boolean;
     totalStep: number;
+    stepNames: string[];
   },
   defaultValues?: Partial<T>
 ): UseWizardFormResult<T> => {
   const [selectedStep, setSelectedStep] = useState(1);
   const [openDeniedModal, setOpenDeniedModal] = useState(false);
+  const [openOtpModal, setOpenOtpModal] = useState(false);
   const formRefs = useRef<HTMLFormElement[]>([]);
   const methods = usePhoenixForm<T>(defaultValues);
 
+  const currentStepName = stepNames[selectedStep - 1] ?? 'UnknownStep';
   const goToStep = (targetStep: number) => {
-    // if (selectedStep === totalStep && targetStep < selectedStep) {
-    //   setOpenDeniedModal(true);
-    //   return;
-    // }
-    if (targetStep <= totalStep && targetStep > 0) {
-      if (selectedStep > targetStep) {
-        setSelectedStep(Number(targetStep));
-      } else {
-        const form = formRefs.current[selectedStep - 1];
+    const form = formRefs.current[selectedStep - 1];
+    if (currentStepName === "ClubDetailsForm" && !(methods.formData as any)?.otpVerified) {
+      if (form) {
+        form.dispatchEvent(submitEvent);
+        if (form.checkValidity() || !validation) {
+          setOpenOtpModal(true);
+        } else {
+          form.classList.add('was-validated');
+        }
+      }
 
-        if (form) {
-          form.dispatchEvent(submitEvent);
-          if (form.checkValidity() || !validation) {
-            setSelectedStep(Number(targetStep));
-          } else {
-            form.classList.add('was-validated');
+    } else {
+      if (targetStep <= totalStep && targetStep > 0) {
+        if (selectedStep > targetStep) {
+          setSelectedStep(Number(targetStep));
+        } else {
+          const form = formRefs.current[selectedStep - 1];
+
+          if (form) {
+            form.dispatchEvent(submitEvent);
+            if (form.checkValidity() || !validation) {
+              setSelectedStep(Number(targetStep));
+            } else {
+              form.classList.add('was-validated');
+            }
           }
         }
       }
@@ -85,7 +101,10 @@ const useWizardForm = <T,>(
     getCanNextPage,
     getCanPreviousPage,
     openDeniedModal,
-    setOpenDeniedModal
+    setOpenDeniedModal,
+    currentStepName,
+    openOtpModal,
+    setOpenOtpModal
   };
 };
 
