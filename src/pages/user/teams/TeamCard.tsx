@@ -7,12 +7,12 @@ import { useCallback, useEffect, useState } from 'react';
 import { apiCall } from 'helpers/api';
 
 const TeamsCard = ({ team, expandedCardIds, toggleCard }: { team: any, expandedCardIds: any, toggleCard: any }) => {
-    const isExpanded = expandedCardIds.includes(team.id);
+    const isExpanded = expandedCardIds.includes(team._id);
     const [subTeams, setSubTeams] = useState([]);
     const [selectedSubTeam, setSelectedSubTeam] = useState<any>(null);
 
         const fetchSubTeams = async () => {
-            const result = await apiCall(`/api/club/sub-team?reference=memberId`, {
+            const result = await apiCall(`/api/club/sub-team?outer_FILTERS=teamId:${team._id}&reference=memberId`, {
                 method: 'GET',
             });
             setSubTeams(result?.data)
@@ -26,7 +26,7 @@ const TeamsCard = ({ team, expandedCardIds, toggleCard }: { team: any, expandedC
 
         
     return (
-        <Card className="p-3 shadow-sm cursor-pointer d-flex justify-center" style={{ borderRadius: '0.5rem' }} onClick={() => toggleCard(team.id)}>
+        <Card className="p-3 shadow-sm cursor-pointer d-flex justify-center" style={{ borderRadius: '0.5rem' }} onClick={() => toggleCard(team._id)}>
             <Row className="align-items-center justify-content-between">
                 <Col xs="auto" className="flex-grow-1 d-flex align-items-center">
                     <h4 className="mb-0 text-dark fw-normal me-2">{team.data.publicDisplayName}</h4>

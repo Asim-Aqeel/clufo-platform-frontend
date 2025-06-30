@@ -78,7 +78,7 @@ const TeamList = () => {
                     {table
                         .getRowModel()
                         .rows.map(row => row.original)
-                        .map((team: any) => <TeamsCard key={team.id} team={team} expandedCardIds={expandedCardIds} toggleCard={toggleCard} />)}
+                        .map((team: any) => <TeamsCard key={team._id} team={team} expandedCardIds={expandedCardIds} toggleCard={toggleCard} />)}
                 </Row>}
 
                 <AdvanceTableFooter pagination className="mt-2 pb-0" />
