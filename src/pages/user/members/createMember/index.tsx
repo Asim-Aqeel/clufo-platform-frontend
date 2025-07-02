@@ -401,7 +401,7 @@ const CreateMember: React.FC = () => {
     setErrors(newErrors);
     if (Object.keys(newErrors).length) return;
 
-    form.memberType = selectedMemberType
+    form.memberType = selectedMemberType?selectedMemberType:state.data.memberType
 
     let data = new FormData();
     Object.entries(form).forEach(([key, val]) => {
@@ -421,6 +421,9 @@ const CreateMember: React.FC = () => {
       ? `/api/club/member/${state!._id}`
       : '/api/club/member';
     const method = isEditing ? 'PUT' : 'POST';
+    if(isEditing){
+      data.memberType
+    }
 
     try {
       await apiCall(url, { method, body: data });

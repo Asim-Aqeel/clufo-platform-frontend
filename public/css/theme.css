@@ -35461,34 +35461,3 @@ a[href].bg-body-secondary:hover, a[href].bg-body-secondary:focus {
 .treeview-body-height {
   height: 28.75rem;
 }
-
-.nav-item-wrapper.level-2 {
-  position: relative;
-  padding-left: 1.5rem;
- 
- 
-  &::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 50px;
-    height: 100%;
-    border: 1px dotted #21ADBD;
-  }
- 
-  .dot-indicator {
-    position: absolute;
-    top: 0.75rem;
-    left: 47px;
-    width: 8px;
-    height: 8px;
-    background-color: #21ADBD;
-    border-radius: 50%;
-    z-index: 2;
-  }
- 
- 
-  &.last::before {
-    height: 0.75rem;
-  }
-}
