@@ -287,7 +287,9 @@ import EmptyState from 'components/base/genericNoRecords';
               </Card>
             </div>
 
-            <div className="mx-n4 px-4 mx-lg-n6 px-lg-6 bg-body-emphasis border-top border-bottom border-translucent position-relative top-1">
+             <div className="px-4 px-lg-6 bg-body-emphasis border-top border-bottom border-translucent position-relative top-1"
+            style={{ marginLeft: '5px', marginRight: '5px' }}
+          >
              {hasNoRecord?<EmptyState
           icon={<UilBox size={48} />}
           message="No members to display"
