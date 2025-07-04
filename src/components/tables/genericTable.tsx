@@ -8,7 +8,7 @@ export type ActionButton<T> = {
     label: string;
     onClick: (row: T) => void;
     className?: string;
-    icon:any
+    icon: any
 };
 
 export const GenericTablecolumns = (
@@ -88,7 +88,7 @@ export const GenericTablecolumns = (
                 cell: (info: any) => {
                     const status = info.row.original.data.paymentStatus;
 
-                    const statusMap: Record<'paid' | 'Overdue' | 'pending' , string> = {
+                    const statusMap: Record<'paid' | 'Overdue' | 'pending', string> = {
                         paid: 'success',
                         Overdue: 'danger',
                         pending: 'warning',
@@ -115,9 +115,9 @@ export const GenericTablecolumns = (
                 cell: (info: any) => {
                     const birthday = info.row.original.data.birthday;
                     const age = calculateAge(birthday)
-                return (
+                    return (
                         <span className="text-body">
-                        {age !== null ? `${age}Y` : '-'}
+                            {age !== null ? `${age}Y` : '-'}
                         </span>
                     );
                 },
@@ -126,58 +126,83 @@ export const GenericTablecolumns = (
                     cellProps: { className: 'text-center' }
                 }
             };
+            // } else {
+            //     return {
+            //         accessorKey: key,
+            //         header: headers[key],
+            //         meta: {
+            //             cellProps: { className: 'text-body' }
+            //         }
+            //     };
+            // }
         } else {
             return {
                 accessorKey: key,
                 header: headers[key],
+                cell: (info: any) => {
+                    const value =
+                        key.includes('.') ? key.split('.').reduce((acc, curr) => acc?.[curr], info.row.original) : info.row.original[key];
+
+                    if (key === 'createdAt') {
+                        return <span className="text-body">{formatDate(value)}</span>;
+                    }
+
+                    return value;
+                },
                 meta: {
                     cellProps: { className: 'text-body' }
                 }
             };
         }
+
     });
-if (actions && actions.length > 0) {
-  const actionColumn: ColumnDef<any> = {
-    id: 'actions',
-    header: 'Actions',
-    cell: ({ row: { original } }) => (
-      <div className="d-flex gap-2 justify-content-center">
-        {actions.map(({ label, onClick, className, icon: Icon }, index) => {
-          const isDisabled = original.status === 'approved' || original.status === 'rejected';
+    if (actions && actions.length > 0) {
+        const actionColumn: ColumnDef<any> = {
+            id: 'actions',
+            header: 'Actions',
+            cell: ({ row: { original } }) => (
+                <div className="d-flex gap-2 justify-content-center">
+                    {actions.map(({ label, onClick, className, icon: Icon }, index) => {
+                        const isDisabled = original.status === 'approved' || original.status === 'rejected';
 
-          return Icon ? (
-            <button
-              key={index}
-              className={`btn btn-sm ${className || 'btn-outline-primary'}`}
-              onClick={() => onClick(original)}
-              disabled={isDisabled}
-              type="button"
-            >
-              <Icon size="16" />
-            </button>
-          ) : (
-            <button
-              key={index}
-              className={`btn btn-sm ${className || 'btn-outline-primary'}`}
-              onClick={() => onClick(original)}
-              disabled={isDisabled}
-              type="button"
-            >
-              {label}
-            </button>
-          );
-        })}
-      </div>
-    ),
-    meta: {
-      headerProps: { style: { width: '160px' } },
-      cellProps: { className: 'text-center' },
-    },
-  };
+                        return Icon ? (
+                            <button
+                                key={index}
+                                className={`btn btn-sm ${className || 'btn-outline-primary'}`}
+                                onClick={() => onClick(original)}
+                                disabled={isDisabled}
+                                type="button"
+                            >
+                                <Icon size="16" />
+                            </button>
+                        ) : (
+                            <button
+                                key={index}
+                                className={`btn btn-sm ${className || 'btn-outline-primary'}`}
+                                onClick={() => onClick(original)}
+                                disabled={isDisabled}
+                                type="button"
+                            >
+                                {label}
+                            </button>
+                        );
+                    })}
+                </div>
+            ),
+            meta: {
+                headerProps: { style: { width: '160px' } },
+                cellProps: { className: 'text-center' },
+            },
+        };
 
-  return [...dynamicColumns, actionColumn];
-}
-
+        return [...dynamicColumns, actionColumn];
+    }
+    
+    function formatDate(isoDate: string): string {
+        if (!isoDate) return '-';
+        const date = new Date(isoDate);
+        return new Intl.DateTimeFormat('en-GB').format(date); 
+    }
     return [...dynamicColumns];
 
     function calculateAge(birthday: string): number | null {
