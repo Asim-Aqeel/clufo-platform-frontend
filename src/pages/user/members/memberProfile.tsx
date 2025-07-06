@@ -1,10 +1,13 @@
 // UserProfile.tsx — CHUNK 1 of 2
 import React from 'react'
 import { Navigate, useLocation, useNavigate } from 'react-router-dom'
-import { Card, Button, Row, Col, Image, Badge } from 'react-bootstrap'
+import { Card, Row, Col, Image, Stack,Button,Badge  } from 'react-bootstrap'
+import UilEnvelope from '@iconscout/react-unicons/icons/uil-envelope'
+import UilPhone from '@iconscout/react-unicons/icons/uil-phone'
 import Flag from 'react-world-flags'
 import { UilUser } from '@iconscout/react-unicons'
 import './UserProfile.scss'
+
 
 /** Shape of your incoming data */
 interface MemberData {
@@ -78,11 +81,13 @@ const UserProfile: React.FC = () => {
   });
   }
 
+  console.log(profileState,"profileState")
+
   return (
     <div className="user-profile container py-4">
       {/* Header */}
       <Row className="mb-4 align-items-center">
-        <Col><h2>User Profile</h2></Col>
+        <Col><h2>{profileState?.selectedMember?.memberParentId? ` Kids Profile`:`User Profile`}</h2></Col>
         <Col className="text-end">
           <Button className="btn-purple me-2" onClick={()=>handleProfileEdit(profile)}>Edit Profile</Button>
           <Button variant="outline-secondary" className="me-2">Offboard Member</Button>
@@ -109,8 +114,8 @@ const UserProfile: React.FC = () => {
                     </Badge>
                   </div>
 
-                  <div className="d-flex justify-content-between align-items-start">
-                    <div className="profile-details me-13">
+                  <div className="d-flex justify-content-between align-items-start gap-6">
+                    <div className="profile-details ">
                       <h4 className="profile-name mb-4">
                         {fullName}{' '}
                         <Flag code={profile.nationality} className="flag-icon" />
@@ -213,7 +218,7 @@ const UserProfile: React.FC = () => {
         {/* Right Column */}
         <Col md={8}>
           {/* Next Event */}
-          <Card className="mb-4 event-card">
+          {profileState?.selectedMember?.memberParentId?<ParentsInformation/>:  <Card className="mb-4 event-card">
             <Card.Body>
               <h4
                 className="mb-4"
@@ -237,7 +242,10 @@ const UserProfile: React.FC = () => {
                 </Col>
               </Row>
             </Card.Body>
-          </Card>
+          </Card>}
+        
+
+          
 
           {/* Document */}
           <Card className="mb-4 document-card">
@@ -362,6 +370,76 @@ const UserProfile: React.FC = () => {
       </Row>
     </div>
   )
+}
+
+const ParentsInformation: React.FC=()=>{
+  return  (
+    <Card className="mb-4">
+      <Card.Body>
+        <h4 className="mb-4" style={{ paddingBottom: '0.5rem' }}>
+          Parents Information
+        </h4>
+
+        <Row className="">
+          {/* Primary Guardian */}
+          <Col xs={6} className="border-end pe-4">
+            <div className='d-flex flex-column'>
+              <div className='d-flex gap-6 mb-4'>
+              {/* <Image
+                src="/path/to/sara.jpg"
+                roundedCircle
+                width={64}
+                height={64}
+                alt="Sara Johnson"
+              /> */}
+
+              <UilUser fill='' width={40} height={40}/>
+
+              <div>
+                <div className="fw-bold">Sara Johnson</div>
+                <div className="text-muted small">Primary Guardian</div>
+              </div>
+              </div>
+
+              <div className="d-flex align-items-center mb-3">
+                <UilEnvelope size="18" className="me-2" />
+                <a href="mailto:info@yourdomain.co.uk">info@yourdomain.co.uk</a>
+              </div>
+
+              <div className="d-flex align-items-center">
+                <UilPhone size="18" className="me-2" />
+                <a href="tel:+44123456789">+44 123 456 789</a>
+              </div>
+            </div>
+          </Col>
+
+          {/* Emergency Contacts */}
+          <Col xs={6} className="ps-4">
+            <Stack gap={3}>
+              <div className="fw-bold">Emergency Contact</div>
+
+              <div>
+                <div className="fw-bold">Neli Patel</div>
+                <div className="text-muted small">Grand Mom</div>
+                <div className="d-flex align-items-center">
+                  <UilPhone size="18" className="me-2" />
+                  <a href="tel:+44123456789">+44 123 456 789</a>
+                </div>
+              </div>
+
+              <div>
+                <div className="fw-bold">Paul Silva</div>
+                <div className="text-muted small">Father</div>
+                <div className="d-flex align-items-center">
+                  <UilPhone size="18" className="me-2" />
+                  <a href="tel:+44123456789">+44 123 456 789</a>
+                </div>
+              </div>
+            </Stack>
+          </Col>
+        </Row>
+      </Card.Body>
+    </Card>)
 }
 
 export default UserProfile
