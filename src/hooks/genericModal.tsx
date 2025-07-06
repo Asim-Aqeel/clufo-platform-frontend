@@ -26,6 +26,7 @@ interface GenericModalProps {
   keyboard?: boolean;
   confirmText?: string;
   onConfirm?: () => void;
+  confirmDisabled?: boolean;
 }
 
 /**
@@ -42,6 +43,8 @@ export const GenericModal: React.FC<GenericModalProps> = ({
   keyboard = true,
   confirmText,
   onConfirm,
+  confirmDisabled,
+
 }) => (
   <Modal
     show={show}
@@ -62,7 +65,10 @@ export const GenericModal: React.FC<GenericModalProps> = ({
         Close
       </Button>
       {confirmText && onConfirm && (
-        <Button variant="primary" onClick={onConfirm}>
+        <Button 
+        variant="primary" 
+        onClick={onConfirm}
+        disabled={confirmDisabled}>
           {confirmText}
         </Button>
       )}

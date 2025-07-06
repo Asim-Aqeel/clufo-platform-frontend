@@ -59,7 +59,9 @@ const ClubRegistrationForm = () => {
 
   const generateOTP = async () => {
     const response = await apiCall(`/api/user/generate-otp`, { method: 'POST', body: { email: form.formData.email } });
-    localStorage.setItem("otpToken", response.data.data)
+    if(response.data.data){
+      localStorage.setItem("otpToken", response.data.data)
+    }
   }
 
   return (

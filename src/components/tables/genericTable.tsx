@@ -126,15 +126,33 @@ export const GenericTablecolumns = (
                     cellProps: { className: 'text-center' }
                 }
             };
-            // } else {
-            //     return {
-            //         accessorKey: key,
-            //         header: headers[key],
-            //         meta: {
-            //             cellProps: { className: 'text-body' }
-            //         }
-            //     };
-            // }
+        } else if (key === 'paymentStatus') {
+            return {
+                accessorKey: key,
+                header: headers[key],
+                cell: (info: any) => {
+                    const status = info.row.original.paymentStatus;
+
+                    const statusMap: Record<'paid' | 'not_requested' | 'pending', string> = {
+                        paid: 'success',
+                        not_requested: 'secondary',
+                        pending: 'warning',
+                    };
+
+                    const key = status?.toLowerCase() as keyof typeof statusMap;
+                    const badgeClass = statusMap[key] || 'info';
+
+                    return (
+                        <span className={`badge bg-${badgeClass} text-capitalize`}>
+                            {status || 'Unknown'}
+                        </span>
+                    );
+                },
+                meta: {
+                    headerProps: { style: { width: '10%', minWidth: '120px' } },
+                    cellProps: { className: 'text-center' }
+                }
+            };
         } else {
             return {
                 accessorKey: key,
@@ -163,8 +181,12 @@ export const GenericTablecolumns = (
             cell: ({ row: { original } }) => (
                 <div className="d-flex gap-2 justify-content-center">
                     {actions.map(({ label, onClick, className, icon: Icon }, index) => {
-                        const isDisabled = original.status === 'approved' || original.status === 'rejected';
+                        const isPaymentAction = label === 'Payment';
+                        const isStatusAction = label !== 'Payment';
 
+                        const isDisabled =
+                            (isPaymentAction && ['pending', 'paid', 'failed'].includes(original.paymentStatus)) ||
+                            (isStatusAction && ['approved', 'rejected'].includes(original.status));
                         return Icon ? (
                             <button
                                 key={index}
@@ -197,11 +219,11 @@ export const GenericTablecolumns = (
 
         return [...dynamicColumns, actionColumn];
     }
-    
+
     function formatDate(isoDate: string): string {
         if (!isoDate) return '-';
         const date = new Date(isoDate);
-        return new Intl.DateTimeFormat('en-GB').format(date); 
+        return new Intl.DateTimeFormat('en-GB').format(date);
     }
     return [...dynamicColumns];
 

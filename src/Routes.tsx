@@ -243,6 +243,9 @@ import AddInventory from 'pages/user/inventory/AddInventory';
 import InventoryDetails from 'pages/user/inventory/InventoryDetails';
 import InventoryReporting from 'pages/user/inventory/InventoryReporting';
 import AddEvent from 'pages/user/events/calendar/AddEvent';
+import PaymentSuccess from 'pages/user/clubRegistration/PaymentSuccess';
+import PaymentFailure from 'pages/user/clubRegistration/PaymentFailure';
+
 
 const routes: RouteObject[] = [
   {
@@ -257,6 +260,14 @@ const routes: RouteObject[] = [
         {
           path: 'registration',
           element: <ClubRegistrationForm/>
+        },
+        {
+          path: 'success',
+          element: <PaymentSuccess/>
+        },
+        {
+          path: 'fail',
+          element: <PaymentFailure/>
         }
       ]
     },
@@ -1734,7 +1745,6 @@ const routes: RouteObject[] = [
                     element: <ClubList />
                   },
             ]
-
           }
         ]
       }
