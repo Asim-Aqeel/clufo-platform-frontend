@@ -250,9 +250,18 @@ import PaymentFailure from 'pages/user/clubRegistration/PaymentFailure';
 const routes: RouteObject[] = [
   {
     element: <App />,
-    children:[{
+    children:[
+    {
       path: '/',
       element: <SplitSignIn />
+    },
+    {
+      path: 'forget-password',
+      element: <SplitForgotPassword />
+    },
+    {
+      path: 'reset-password',
+      element: <SplitResetPassword />
     },
     {
       path: 'club',

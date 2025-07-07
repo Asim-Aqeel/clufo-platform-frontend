@@ -108,7 +108,7 @@ const SignInForm = ({ layout }: { layout: 'simple' | 'card' | 'split' }) => {
           </Col>
           <Col xs="auto">
             <Link
-              to={`/pages/authentication/${layout}/forgot-password`}
+              to={`/forget-password`}
               className="fs-9 fw-semibold text-body text-decoration-underline"
             >
               Forgot Password?
