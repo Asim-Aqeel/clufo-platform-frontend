@@ -160,9 +160,9 @@ import EmptyState from 'components/base/genericNoRecords';
     });
 
     // 🔁 Call refresh when filters change
-  useEffect(() => {
-      refresh();
-    }, [teamCategory, selectedMember, searchTerm, refresh,represhPage]);
+  // useEffect(() => {
+  //     refresh();
+  //   }, [teamCategory, selectedMember, searchTerm,represhPage]);
 
     const handleSearchInputChange = (e: ChangeEvent<HTMLInputElement>) => {
       const value = e.target.value || '';

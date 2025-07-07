@@ -86,7 +86,7 @@ useEffect(() => {
         <div className="d-grid gap-2 d-md-flex justify-content-md-center">
           {!isLoading && (
             <button
-              onClick={() => navigate('/login')}
+              onClick={() => navigate('/')}
               className="btn btn-primary px-4"
             >
               Back to Login

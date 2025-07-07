@@ -43,7 +43,7 @@ const usePaginatedTable = <T,>({
   }, [loadData]);
 
   const refresh = () => {
-    // return loadData();
+    loadData();
   };
 
   const table = useAdvanceTable({

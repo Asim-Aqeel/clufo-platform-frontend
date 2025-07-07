@@ -113,39 +113,6 @@ const ClubList = () => {
   }, []);
 
   const columns = GenericTablecolumns(clubHeaders, actions)
-  // .map((col) => {
-  //   if ('accessorKey' in col && col.accessorKey === 'paymentStatus') {
-  //     return {
-  //       ...col,
-  //       cell: (info: any) => {
-  //         const status = info.row.original.paymentStatus;
-  //         let label = '';
-  //         let badge = '';
-
-  //         switch (status) {
-  //           case 'pending':
-  //             label = 'Pending';
-  //             badge = 'warning';
-  //             break;
-  //           case 'paid':
-  //             label = 'Received';
-  //             badge = 'success';
-  //             break;
-  //           case 'failed':
-  //             label = 'Failed';
-  //             badge = 'danger';
-  //             break;
-  //           default:
-  //             label = 'Not Requested';
-  //             badge = 'secondary';
-  //         }
-
-  //         return <span className={`badge bg-${badge}`}>{label}</span>;
-  //       }
-  //     };
-  //   }
-  //   return col;
-  // });
 
   const { table, refresh } = usePaginatedTable({
     fetchApi: fetchClubs,
@@ -153,9 +120,9 @@ const ClubList = () => {
     pageSize: perPage,
   });
 
-  useEffect(() => {
-    refresh();
-  }, []);
+  // useEffect(() => {
+  //   refresh();
+  // }, []);
 
   const handleSearchInputChange = (e: ChangeEvent<HTMLInputElement>) => {
     table.setGlobalFilter(e.target.value || undefined);
@@ -167,7 +134,7 @@ const ClubList = () => {
         method: 'PUT',
       });
       toast.success(`Club ${status} successfully`);
-      fetchClubs;
+      refresh();
     } catch (error: any) {
       toast.error(`Failed to ${status} club: ${error.message}`);
     }
