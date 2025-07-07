@@ -45,10 +45,10 @@ const TeamList = () => {
         return { data: result.data, total };
     }, []);
 
-    // 🔁 Call refresh when filters change
-    useEffect(() => {
-        refresh(); // this triggers the API call with new filters
-    }, []);
+    // // 🔁 Call refresh when filters change
+    // useEffect(() => {
+    //     refresh(); // this triggers the API call with new filters
+    // }, []);
 
     const { table, refresh } = usePaginatedTable({
         fetchApi: fetchTeams,

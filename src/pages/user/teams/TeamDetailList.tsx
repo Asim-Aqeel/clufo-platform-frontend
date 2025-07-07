@@ -54,9 +54,9 @@ const TeamDetailList = ({subTeamId} : { subTeamId: any }) => {
     }, [subTeamId]);
 
     // 🔁 Call refresh when filters change
-    useEffect(() => {
-        refresh(); // this triggers the API call with new filters
-    }, [subTeamId]);
+    // useEffect(() => {
+    //     refresh(); // this triggers the API call with new filters
+    // }, [subTeamId]);
 
     const { table, refresh } = usePaginatedTable({
         fetchApi: fetchMembers,
