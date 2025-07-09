@@ -165,10 +165,7 @@ const ClubDetailsForm = ({ form }: { form: any }) => {
                                     required={validation}
                                 >
                                     <option value="">Select your country ...</option>
-                                    <option value="Afghanistan">Afghanistan</option>
-                                    <option value="Albania">Albania</option>
-                                    <option value="Algeria">Algeria</option>
-                                    <option value="American Samoa">American Samoa</option>
+                                    <option value="Afghanistan">Switzerland</option>
                                 </Form.Select>
                                 <Form.Control.Feedback type="invalid">
                                     This field is required.

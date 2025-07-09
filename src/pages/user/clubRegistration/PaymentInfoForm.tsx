@@ -19,29 +19,24 @@ const PaymentInfoForm = ({ form }: { form: any }) => {
     const navigate = useNavigate();
 
     interface WizardFormData {
-        paymentPlatform: string;
+        paymentEmail: string;
     }
 
     const methods = useWizardFormContext<WizardFormData>();
-    const { formData, onChange, formRefs, selectedStep } = methods;
+    const { formData, onChange, formRefs, selectedStep, validation } = methods;
 
 const handleSubmit = async () => {
-    const form = formRefs.current[selectedStep - 1];
-    if (!formData.paymentPlatform) {
-        toast.error('Please select a payment method before submitting.');
-        return;
-    }
-    if (!form?.checkValidity()) {
-        form?.classList.add('was-validated');
-        return;
-    }
     try {
-        await apiCall('/api/club/signup', {
+        const result = await apiCall('/api/club/signup', {
             method: 'POST',
             body: formData,
         });
-        toast.success('Successfully Submitted');
-        navigate('/');
+        if(!result.data.error){
+            toast.success('Successfully Submitted');
+            navigate('/');
+        }else{
+            toast.error(result.data.error);
+        }
     } catch (error: any) {
         console.log('Error submitting:', error);
         toast.error(error?.message || 'An error occurred during submission');
@@ -68,8 +63,26 @@ const handleSubmit = async () => {
                 <div>
                     <h3 className="mb-4 ">Payment Platform</h3>
                     <div className="mb-5">
-                        <h5 className="mb-3">Methods</h5>
-                        <Row className="g-3">
+                        <h5 className="mb-3">Payment Email</h5>
+                        <Row className="g-3 mb-3">
+                            <Col sm={6}>
+                                <Form.Group className="mb-2">
+                                    {/* <Form.Label>Address Line 1</Form.Label> */}
+                                    <Form.Control
+                                        type="text"
+                                        name="email"
+                                        placeholder="Email"
+                                        value={formData.paymentEmail}
+                                        onChange={onChange}
+                                        required={validation}
+                                    />
+                                    <Form.Control.Feedback type="invalid">
+                                        This field is required.
+                                    </Form.Control.Feedback>
+                                </Form.Group>
+                            </Col>
+                        </Row>
+                        {/* <Row className="g-3">
                             {MethodOptions.map(({ label, value, img }) => (
                                 <Col xs={6} md={4} lg={3} key={value}>
                                     <Form.Group>
@@ -104,9 +117,9 @@ const handleSubmit = async () => {
                                     </Form.Group>
                                 </Col>
                             ))}
-                        </Row>
+                        </Row> */}
                     </div>
-                    <div>
+                    {/* <div>
                         <h5 className="mb-3">Wallets</h5>
                         <Row className="g-3">
                             {WalletOptions.map(({ label, value, img }) => (
@@ -144,7 +157,7 @@ const handleSubmit = async () => {
                                 </Col>
                             ))}
                         </Row>
-                    </div>
+                    </div> */}
 
                     <style> {`.payment-box:hover {
                         border-color: #7641D8 !important;
