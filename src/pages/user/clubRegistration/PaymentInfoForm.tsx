@@ -70,7 +70,7 @@ const handleSubmit = async () => {
                                     {/* <Form.Label>Address Line 1</Form.Label> */}
                                     <Form.Control
                                         type="text"
-                                        name="email"
+                                        name="paymentEmail"
                                         placeholder="Email"
                                         value={formData.paymentEmail}
                                         onChange={onChange}
