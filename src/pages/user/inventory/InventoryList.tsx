@@ -6,33 +6,23 @@ import AdvanceTableProvider from 'providers/AdvanceTableProvider';
 import { apiCall } from 'helpers/api';
 import GenericTable, { GenericTablecolumns } from 'components/tables/genericTable';
 import usePaginatedTable from 'hooks/usePaginatedTable';
-import { UilApps, UilBox, UilEdit, UilEye, UilFilter, UilListUl, UilPlus, UilTrash } from '@iconscout/react-unicons'; // Added UilPlus for 'Add Inventory Item'
+import { UilApps, UilBox, UilEdit, UilEye, UilFileSearchAlt, UilFilter, UilListUl, UilPlus, UilTrash } from '@iconscout/react-unicons';
 import { useNavigate } from 'react-router-dom';
 import { useModal } from 'hooks/useModal';
 import { GenericModal } from 'hooks/genericModal';
 import toast from 'react-hot-toast';
 import GenericLoader from 'components/base/GenericLoader';
 import EmptyState from 'components/base/genericNoRecords';
-
-export type InventoryItem = {
-    _id: string;
-    itemNumber: string;
-    name: string;
-    purchaseDate: string;
-    assetType: string;
-    assignTo: string;
-    status: string;
-};
-
-
+import AssignInventoryModal from './AssignInventoryModal';
+import ReturnRequestReviewModal from './ReturnRquestReviewModal';
 
 const inventoryHeaders = {
-    ['_id']: 'Item. #', 
-    ['data.itemName']: 'Name',    
+    ['data.serialNumber']: 'Item. #',
+    ['data.itemName']: 'Name',
     ['data.purchaseDate']: 'Purchase Date',
     ['data.assetType']: 'Asset Type',
-    ['data.assignedToTeam']: 'Assign to',
-    ['data.status']: 'Status',
+    ['assignedTo.data.email']: 'Assign to',
+    ['status']: 'Status',
 };
 
 const InventoryList = () => {
@@ -45,18 +35,24 @@ const InventoryList = () => {
     const [searchTerm, setSearchTerm] = useState('');
     const [showFilters, setShowFilters] = useState(true);
 
-    const { isOpen, open, close } = useModal();
-    const [selectedRow, setSelectedRow] = useState<InventoryItem | null>(null); 
+    const { isOpen, open, close } = useModal(); // For delete confirmation
+    const { isOpen: isAssignModalOpen, open: openAssignModal, close: closeAssignModal } = useModal(); // For assign modal
+    const { isOpen: isReturnReviewModalOpen, open: openReturnReviewModal, close: closeReturnReviewModal } = useModal(); // For return request review modal
+
+    const [selectedRow, setSelectedRow] = useState<InventoryItem | null>(null);
     const [hasNoRecord, setHasNoRecord] = useState(false);
-    const [refreshPage, setRefreshPage] = useState(false); 
+    const [refreshPage, setRefreshPage] = useState(false);
+    const [selectedInventoryItems, setSelectedInventoryItems] = useState<InventoryItem[]>([]); // Changed to store InventoryItem objects
+    const [selectedReturnRequest, setSelectedReturnRequest] = useState<ReturnRequest | null>(null); // State for the return request to review
 
     const fetchInventory = useCallback(async (page: number, perPage: number, sortBy?: string, order?: string) => {
-        let query = `/api/club/inventory?page=${page}&perPage=${perPage}`; 
+        let query = `/api/club/inventory?page=${page}&perPage=${perPage}&reference=assignedById,assignedTo,lastLogId`;
+        // let query = `/api/club/inventory?page=${page}&perPage=${perPage}`;
 
         if (sortBy) query += `&sort=${order === 'desc' ? '-' : ''}${sortBy}`;
         if (searchTerm) query += `&search=${searchTerm}`;
-        if (assetTypeFilter) query += `&assetType=${assetTypeFilter}`; // New filter
-        if (statusFilter) query += `&status=${statusFilter}`; // New filter
+        if (assetTypeFilter) query += `&assetType=${assetTypeFilter}`;
+        if (statusFilter) query += `&status=${statusFilter}`;
 
         const result = await apiCall(query, { method: 'GET' });
         setLoader(false);
@@ -67,24 +63,27 @@ const InventoryList = () => {
         const updatedData = Array.isArray(result?.data)
             ? result.data.map((record: any) => ({
                 ...record,
+                // Ensure the 'data' property exists and has 'itemName' for the GenericModal title
+                data: {
+                    ...record.data,
+                    itemName: record.name || record.data?.itemName, // Use 'name' or existing 'itemName'
+                }
             }))
             : [];
 
         return { data: updatedData, total };
-    }, [searchTerm, assetTypeFilter, statusFilter]); // Dependencies for useCallback
-
-
+    }, [searchTerm, assetTypeFilter, statusFilter]);
 
     const viewInventoryItem = (row: InventoryItem) => {
         console.warn(row, "Viewing Inventory Item");
         navigate('/apps/inventory/details', {
-            state: { _id: row?._id, inventoryItem: row }, // Pass the entire item or just the ID
+            state: { _id: row?._id, inventoryItem: row },
         });
     };
 
     const editInventoryItem = (row: InventoryItem) => {
         console.warn(row, "Editing Inventory Item");
-        navigate('/apps/inventory/edit', { // Adjust path to your edit screen
+        navigate('/apps/inventory/edit', {
             state: { _id: row._id, inventoryItem: row },
         });
     };
@@ -97,7 +96,7 @@ const InventoryList = () => {
 
     const handleDeleteConfirm = async () => {
         setLoader(true);
-        const url = `/api/club/inventory/${selectedRow?._id}`; // Updated API endpoint
+        const url = `/api/club/inventory/${selectedRow?._id}`;
         const method = 'DELETE';
 
         try {
@@ -105,11 +104,38 @@ const InventoryList = () => {
             setLoader(false);
             setRefreshPage(!refreshPage);
             toast.success('Inventory item deleted successfully!');
+            setSelectedInventoryItems([]); // Clear selection after deletion
         } catch (err: any) {
             toast.error(err.message);
         } finally {
-            close(); 
+            close();
         }
+    };
+
+    const handleRowSelect = (row: InventoryItem, isSelected: boolean) => {
+        setSelectedInventoryItems(prevSelected =>
+            isSelected ? [...prevSelected, row] : prevSelected.filter(item => item._id !== row._id)
+        );
+    };
+
+    const handleAssignSelection = () => {
+        if (selectedInventoryItems.length === 0) {
+            toast.error('Please select at least one item to assign.');
+            return;
+        }
+        openAssignModal(); // This now opens the new AssignInventoryModal
+    };
+
+    const handleAssignmentSuccess = () => {
+        // This callback will be called from the modal on successful assignment
+        setRefreshPage(prev => !prev); // Trigger a refresh of the main table
+        setSelectedInventoryItems([]); // Clear selected items after assignment
+        console.log("reload called")
+    };
+
+    const handleReviewReturnRequest = (row: InventoryItem) => {
+        setSelectedReturnRequest(row);
+        openReturnReviewModal();
     };
 
     const actions = [
@@ -126,9 +152,17 @@ const InventoryList = () => {
             className: 'btn-outline-warning',
         },
         {
+            label: 'Review Return Request', // New action
+            icon: UilFileSearchAlt, // Icon for review
+            onClick: (row: any) => handleReviewReturnRequest(row),
+            className: 'btn-outline-info',
+            // In a real application, you might conditionally render this based on item status
+            // For example: show: row.data.status === 'Pending Return'
+        },
+        {
             label: 'Delete',
             icon: UilTrash,
-            onClick: (_e: any, row: any) => deleteInventoryItem(_e, row),
+            onClick: ( row: any) => deleteInventoryItem(row), // Corrected to pass row directly
             className: 'btn-outline-danger',
         },
     ];
@@ -137,11 +171,16 @@ const InventoryList = () => {
         fetchApi: fetchInventory,
         columns: GenericTablecolumns(inventoryHeaders, actions),
         pageSize: perPage,
+        onRowSelect: handleRowSelect,
+        selectedRows: selectedInventoryItems,
+        enableSelection: true,
     });
 
     useEffect(() => {
         refresh();
-    }, [assetTypeFilter, statusFilter, searchTerm, refresh, refreshPage]);
+
+        console.log("reload do")
+    }, [assetTypeFilter, statusFilter, searchTerm,  refreshPage]);
 
     const handleSearchInputChange = (e: ChangeEvent<HTMLInputElement>) => {
         const value = e.target.value || '';
@@ -150,7 +189,7 @@ const InventoryList = () => {
     };
 
     const handleAddInventoryItemRedirect = () => {
-        navigate('/apps/inventory/add'); 
+        navigate('/apps/inventory/add');
     };
 
     if (loader) {
@@ -214,6 +253,17 @@ const InventoryList = () => {
                                     <Button
                                         variant="outline-primary"
                                         className="w-100 d-flex align-items-center justify-content-center"
+                                        onClick={handleAssignSelection}
+                                        disabled={selectedInventoryItems.length === 0}
+                                    >
+                                        Assign Selection ({selectedInventoryItems.length})
+                                    </Button>
+                                </Col>
+
+                                <Col style={{ minWidth: 180 }}>
+                                    <Button
+                                        variant="outline-primary"
+                                        className="w-100 d-flex align-items-center justify-content-center"
                                         onClick={() => setShowFilters(!showFilters)}
                                     >
                                         <UilFilter size="16" className="me-1" />
@@ -227,7 +277,7 @@ const InventoryList = () => {
                                         className="w-100 d-flex align-items-center justify-content-center"
                                         onClick={handleAddInventoryItemRedirect}
                                     >
-                                        <UilPlus size="18" className="me-1" /> {/* Plus icon for adding */}
+                                        <UilPlus size="18" className="me-1" />
                                         Add Inventory Item
                                     </Button>
                                 </Col>
@@ -256,6 +306,7 @@ const InventoryList = () => {
                     </div>
                 </AdvanceTableProvider>
 
+                {/* Delete Confirmation Modal */}
                 <GenericModal
                     show={isOpen}
                     onClose={close}
@@ -263,12 +314,31 @@ const InventoryList = () => {
                     backdrop="static"
                     keyboard={false}
                     confirmText="Yes, Delete"
-                    onConfirm={handleDeleteConfirm} 
+                    onConfirm={handleDeleteConfirm}
                 >
                     <h4>
                         {`Are you sure you want to delete "${selectedRow?.data?.itemName}" (Item #${selectedRow?._id}) from your inventory list?`}
                     </h4>
                 </GenericModal>
+
+                {/* Assign Inventory Modal */}
+                <AssignInventoryModal
+                    show={isAssignModalOpen}
+                    onClose={closeAssignModal}
+                    selectedItems={selectedInventoryItems}
+                    onAssignmentSuccess={handleAssignmentSuccess} // Pass the callback
+                />
+
+                {/* Return Request Review Modal */}
+                <ReturnRequestReviewModal
+                    show={isReturnReviewModalOpen}
+                    onClose={closeReturnReviewModal}
+                    returnRequest={selectedReturnRequest}
+                    onAcceptSuccess={() => {
+                        setRefreshPage(prev => !prev); // Refresh the inventory list
+                        setSelectedReturnRequest(null); // Clear the selected request
+                    }}
+                />
             </div>
         </div>
     );

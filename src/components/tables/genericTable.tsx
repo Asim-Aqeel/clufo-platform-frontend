@@ -36,13 +36,18 @@ export const GenericTablecolumns = (
                 cell: (info: any) => {
                     const status = info.row.original.status;
 
-                    const statusMap: Record<'active' | 'inactive' | 'pending' | 'banned' | 'approved' | 'rejected', string> = {
+                    const statusMap: Record<'active' | 'inactive' | 'pending' | 'banned' | 'approved' | 'rejected' | 'assigned' | 'available' | 'damage' | 'return pending' | 'report damage review', string> = {
                         active: 'success',
                         inactive: 'secondary',
                         pending: 'warning',
                         banned: 'danger',
                         approved: 'primary',
-                        rejected: 'danger'
+                        rejected: 'danger',
+                        assigned: 'info',
+                        available: 'success',
+                        damage: 'danger',
+                        'return pending': 'warning',
+                        'report damage review': 'warning'
                     };
 
                     const key = status?.toLowerCase() as keyof typeof statusMap;
@@ -181,9 +186,9 @@ export const GenericTablecolumns = (
             cell: ({ row: { original } }) => (
                 <div className="d-flex gap-2 justify-content-center">
                     {actions.map(({ label, onClick, className, icon: Icon }, index) => {
+                        if (label === 'Review Return Request' && original.status !== 'Return Pending' && original.status !== 'Report Damage Review') return;
                         const isPaymentAction = label === 'Payment';
                         const isStatusAction = label !== 'Payment';
-
                         const isDisabled =
                             (isPaymentAction && ['pending', 'paid', 'failed'].includes(original.paymentStatus)) ||
                             (isStatusAction && ['approved', 'rejected'].includes(original.status));

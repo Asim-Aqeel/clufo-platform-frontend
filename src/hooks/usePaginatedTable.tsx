@@ -9,6 +9,9 @@ interface UsePaginatedTableProps<T> {
   manualPagination?: boolean;
   enableSorting?: boolean;
   enableSelection?: boolean;
+  idKey?: string; 
+  onRowSelect?: (row: T, isSelected: boolean) => void;
+  selectedRows?: string[]; 
 }
 
 const usePaginatedTable = <T,>({
@@ -18,6 +21,9 @@ const usePaginatedTable = <T,>({
   manualPagination = true,
   enableSorting = true,
   enableSelection = true,
+  idKey = '_id', 
+  onRowSelect,
+  selectedRows = [], 
 }: UsePaginatedTableProps<T>) => {
   const [data, setData] = useState<T[]>([]);
   const [currentPage, setCurrentPage] = useState(1);
@@ -57,12 +63,14 @@ const usePaginatedTable = <T,>({
     manualPagination,
     manualSorting: true,
     onSortingChange: setSorting,
+    getRowId: (originalRow: T) => String(originalRow[idKey]),
     state: {
       pagination: {
         pageIndex: currentPage - 1,
         pageSize: pageSize,
       },
       sorting,
+      rowSelection: Object.fromEntries(selectedRows.map(id => [id[idKey], true])), 
     },
     onPaginationChange: (updater: any) => {
       let newPagination;
@@ -75,6 +83,33 @@ const usePaginatedTable = <T,>({
         newPagination = updater;
       }
       setCurrentPage(newPagination.pageIndex + 1);
+    },
+    onRowSelectionChange: (updater: any) => {
+      let newRowSelection: { [key: string]: boolean };
+      const prevRowSelection = table.getState().rowSelection;
+
+      if (typeof updater === 'function') {
+        newRowSelection = updater(prevRowSelection);
+      } else {
+        newRowSelection = updater;
+      }
+
+      const newlySelectedIds = Object.keys(newRowSelection).filter(id => newRowSelection[id] && !prevRowSelection[id]);
+      const newlyUnselectedIds = Object.keys(prevRowSelection).filter(id => prevRowSelection[id] && !newRowSelection[id]);
+
+      newlySelectedIds.forEach(id => {
+        const selectedObj = data.find(item => String(item[idKey]) === id);
+        if (selectedObj) {
+          onRowSelect?.(selectedObj, true); 
+        }
+      });
+
+      newlyUnselectedIds.forEach(id => {
+        const unselectedObj = data.find(item => String(item[idKey]) === id);
+        if (unselectedObj) {
+          onRowSelect?.(unselectedObj, false); 
+        }
+      });
     },
   });
 

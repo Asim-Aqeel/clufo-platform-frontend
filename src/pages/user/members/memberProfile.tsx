@@ -7,6 +7,7 @@ import UilPhone from '@iconscout/react-unicons/icons/uil-phone'
 import Flag from 'react-world-flags'
 import { UilUser } from '@iconscout/react-unicons'
 import './UserProfile.scss'
+import UserInventoryCard from './userInventoryCard'
 
 
 /** Shape of your incoming data */
@@ -326,7 +327,7 @@ const UserProfile: React.FC = () => {
           </Card>
 
           {/* Assignments */}
-          <Card className="mb-4 assignments-card">
+          {/* <Card className="mb-4 assignments-card">
             <Card.Body>
               <h4
                 className="mb-4"
@@ -365,7 +366,8 @@ const UserProfile: React.FC = () => {
                 </Col>
               </Row>
             </Card.Body>
-          </Card>
+          </Card> */}
+          <UserInventoryCard userProfile={profileState}/>
         </Col>
       </Row>
     </div>
