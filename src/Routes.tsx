@@ -245,6 +245,10 @@ import InventoryReporting from 'pages/user/inventory/InventoryReporting';
 import AddEvent from 'pages/user/events/calendar/AddEvent';
 import PaymentSuccess from 'pages/user/clubRegistration/PaymentSuccess';
 import PaymentFailure from 'pages/user/clubRegistration/PaymentFailure';
+import PaymentList from 'pages/user/settings/paymentList';
+import PaymentAdd from 'pages/user/settings/paymentAdd';
+import PostList from 'pages/user/wordpress/posts/list';
+import PostAdd from 'pages/user/wordpress/posts/add';
 
 
 const routes: RouteObject[] = [
@@ -1386,6 +1390,37 @@ const routes: RouteObject[] = [
                   {
                     path: 'add-event',
                     element: <AddEvent />
+                  }
+                ]
+              },
+              {
+                path: '/settings',
+                children: [
+                  {
+                    path: 'payment-list',
+                    element: <PaymentList />
+                  },
+                  {
+                    path: 'payment-add',
+                    element: <PaymentAdd />
+                  }
+                ]
+              },
+              {
+                path: '/wordpress',
+                children: [
+                  {
+                    path: 'posts',
+                    children: [
+                      {
+                        path: 'list',
+                        element: <PostList />
+                      },
+                      {
+                        path: 'add',
+                        element: <PostAdd />
+                      }
+                    ]
                   }
                 ]
               },

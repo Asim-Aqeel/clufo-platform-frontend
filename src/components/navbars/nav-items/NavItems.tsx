@@ -18,7 +18,7 @@ const NavItems = () => {
     config: { navbarPosition }
   } = useAppContext();
   const [openSearchModal, setOpenSearchModal] = useState(false);
-
+  const user = JSON.parse(localStorage.getItem('user') || '{}');
   return (
     <div className="navbar-nav navbar-nav-icons flex-row">
       <Nav.Item>
@@ -87,14 +87,14 @@ const NavItems = () => {
             <div className=' d-flex align-items-center gap-2'>
             <Avatar src={avatar57} size="l" />
             <div className=' d-flex flex-column align-items-center'><span className='fs-8'>Welcome Back</span> 
-            <strong className='fs-8' style={{color:'black'}}>Clufo member</strong>
+            <strong className='fs-8' style={{color:'black'}}>{user.username}</strong>
             </div>
             
             </div>
             
             
           </Dropdown.Toggle>
-          <ProfileDropdownMenu />
+          <ProfileDropdownMenu user={user}/>
         </Dropdown>
       </Nav.Item>
 

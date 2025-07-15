@@ -98,7 +98,7 @@ const Footer = () => {
           </Col>
           <Col xs="auto">
             <p className="mb-0 text-white">
-              Thank you for creating with Phoenix | 2023 ©{' '}
+              Clufo | 2025 ©{' '}
               <Link to="https://themewagon.com/" className="text-white">
                 Themewagon
               </Link>

@@ -50,11 +50,16 @@ const NavbarVerical = () => {
           <div className="navbar-vertical-content">
           <div className="navbar-avatar-container text-center my-2 mb-4">
             <img
-              src={club || '/images/avatar-placeholder.png'} // fallback placeholder
+              src={club || '/images/avatar-placeholder.png'}
               alt="Club Logo"
-              className="navbar-avatar-img"
+              className="navbar-avatar-img img-fluid rounded-circle mx-auto d-block"
+              style={{
+                width: !isNavbarVerticalCollapsed ? '120px' : '60px',
+                transition: 'width 0.3s ease',
+              }}
             />
           </div>
+
             <Nav className="flex-column" as="ul" id="navbarVerticalNav">
               {user.super_admin && superAdminRoutes.map(route => (
                 <Nav.Item key={route.label}>

@@ -178,7 +178,7 @@ import EmptyState from 'components/base/genericNoRecords';
 
    if(loader){
       return (
-       <GenericLoader message="Fetching Memers "/>
+       <GenericLoader message="Fetching Members "/>
       )
     }
 

@@ -126,6 +126,32 @@ export const userRoutes: RouteItems[] = [
         }
       ]
     },
+    {
+      name: 'Settings',
+      active: true,
+      icon: 'user',
+      pages: [
+        {
+          name: 'Payment',
+          active: true,
+          path: '/settings/payment-list',
+          pathName: 'Payment List',
+        }
+      ]
+    },
+      {
+      name: 'Wordpress',
+      active: true,
+      icon: 'user',
+      pages: [
+        {
+          name: 'Post',
+          active: true,
+          path: '/wordpress/posts/list',
+          pathName: 'Post list',
+        }
+      ]
+    },
     ]
   },
   {

@@ -158,6 +158,57 @@ export const GenericTablecolumns = (
                     cellProps: { className: 'text-center' }
                 }
             };
+        } else if (key === 'data.category') {
+            return {
+                accessorKey: key,
+                header: headers[key],
+                cell: (info: any) => {
+                    const status = info.row.original.data.category[0];
+
+                    const statusMap: Record<'news' | 'uncategorized' | 'pending', string> = {
+                        news: 'info',
+                        pending: 'secondary',
+                        uncategorized: 'danger',
+                    };
+
+                    const key = status?.toLowerCase() as keyof typeof statusMap;
+                    const badgeClass = statusMap[key] || 'info';
+
+                    return (
+                        <span className={`badge bg-${badgeClass} text-capitalize`}>
+                            {status || 'Unknown'}
+                        </span>
+                    );
+                },
+                meta: {
+                    headerProps: { style: { width: '10%', minWidth: '120px' } },
+                    cellProps: { className: 'text-center' }
+                }
+            };
+        } else if (key === 'data.isVerified') {
+            return {
+                accessorKey: key,
+                header: headers[key],
+                cell: (info: any) => {
+                    const status = info.row.original.data.isVerified;
+                    const statusMap: Record<'verified' | 'not_verified' , string> = {
+                        verified: 'success',
+                        not_verified: 'secondary',
+                    };
+
+                    const key = (status == true) ? "verified" : "not_verified";
+
+                    return (
+                        <span className={`badge bg-${statusMap[key]} text-capitalize`}>
+                            {key || 'Unknown'}
+                        </span>
+                    );
+                },
+                meta: {
+                    headerProps: { style: { width: '10%', minWidth: '120px' } },
+                    cellProps: { className: 'text-center' }
+                }
+            };
         } else {
             return {
                 accessorKey: key,

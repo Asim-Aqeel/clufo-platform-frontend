@@ -24,8 +24,11 @@ const PaymentSuccess = () => {
         return;
       }
 
-      setStatus('🎉 Payment successful!');
-      setIsLoading(false);
+      if ((result as any)?.status === 'success') {
+        setStatus('🎉 Payment successful!');
+        setIsLoading(false);
+      }
+
     } catch (err: any) {
       setStatus('❌ Payment verification failed. Please contact support.');
       setIsLoading(false);

@@ -7,23 +7,11 @@ import { Link, useNavigate } from 'react-router-dom';
 import Scrollbar from 'components/base/Scrollbar';
 import classNames from 'classnames';
 
-const ProfileDropdownMenu = ({ className }: { className?: string }) => {
+const ProfileDropdownMenu = ({ className, user }: { className?: string, user: any }) => {
   const [navItems] = useState([
     {
       label: 'Profile',
       icon: 'user'
-    },
-    {
-      label: 'Dashboard',
-      icon: 'pie-chart'
-    },
-    {
-      label: 'Posts & Activity',
-      icon: 'lock'
-    },
-    {
-      label: 'Settings & Privacy ',
-      icon: 'settings'
     },
     {
       label: 'Help Center',
@@ -32,6 +20,10 @@ const ProfileDropdownMenu = ({ className }: { className?: string }) => {
     {
       label: 'Language',
       icon: 'globe'
+    },
+    {
+      label: 'Settings & Privacy ',
+      icon: 'settings'
     }
   ]);
 
@@ -56,16 +48,10 @@ const ProfileDropdownMenu = ({ className }: { className?: string }) => {
         <Card.Body className="p-0">
           <div className="d-flex flex-column align-items-center justify-content-center gap-2 pt-4 pb-3">
             <Avatar src={avatar} size="xl" />
-            <h6 className="text-body-emphasis">Jerry Seinfield</h6>
+            <h6 className="text-body-emphasis">{user.username}</h6>
           </div>
-          <div className="mb-3 mx-3">
-            <Form.Control
-              type="text"
-              placeholder="Update your status"
-              size="sm"
-            />
-          </div>
-          <div style={{ height: '10rem' }}>
+          <hr/>
+          <div style={{ height: '8rem' }}>
             <Scrollbar>
               <Nav className="nav flex-column mb-2 pb-1">
                 {navItems.map(item => (
@@ -85,7 +71,7 @@ const ProfileDropdownMenu = ({ className }: { className?: string }) => {
           </div>
         </Card.Body>
         <Card.Footer className="p-0 border-top border-translucent">
-          <Nav className="nav flex-column my-3">
+          {/* <Nav className="nav flex-column my-3">
             <Nav.Item>
               <Nav.Link href="#!" className="px-3">
                 <FeatherIcon
@@ -97,8 +83,8 @@ const ProfileDropdownMenu = ({ className }: { className?: string }) => {
               </Nav.Link>
             </Nav.Item>
           </Nav>
-          <hr />
-          <div className="px-3">
+          <hr /> */}
+          <div className="px-3 pt-3">
             <button
               onClick={handleLogout}
               className="btn btn-phoenix-secondary d-flex flex-center w-100"

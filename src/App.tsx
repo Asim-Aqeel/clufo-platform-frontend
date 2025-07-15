@@ -56,8 +56,8 @@ const App = () => {
           <Outlet />
           {showSettingPanelButton && (
             <>
-              <SettingsToggle />
-              <SettingsPanel />
+              {/* <SettingsToggle /> */}
+              {/* <SettingsPanel /> */}
             </>
           )}
         </>

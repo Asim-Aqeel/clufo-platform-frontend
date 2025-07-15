@@ -9,6 +9,7 @@ const ClubDetailsForm = ({ form }: { form: any }) => {
 
     interface WizardFormData {
         name: string;
+        username: string;
         email: string;
         password: string;
         addressLine1: string;
@@ -37,20 +38,40 @@ const ClubDetailsForm = ({ form }: { form: any }) => {
             <div className="d-flex flex-column justify-content-between w-70 h-100">
                 <div>
                     <h4>Please Enter Following Informations</h4>
-                    <Form.Group className="mb-2">
-                        {/* <Form.Label className="text-body">Name</Form.Label> */}
-                        <Form.Control
-                            type="text"
-                            name="name"
-                            placeholder="Club Name"
-                            value={formData.name || ''}
-                            onChange={onChange}
-                            required={validation}
-                        />
-                        <Form.Control.Feedback type="invalid">
-                            This field is required.
-                        </Form.Control.Feedback>
-                    </Form.Group>
+                    <Row className="g-3 mb-3">
+                        <Col sm={6}>
+                            <Form.Group className="mb-2">
+                                {/* <Form.Label className="text-body">Name</Form.Label> */}
+                                <Form.Control
+                                    type="text"
+                                    name="name"
+                                    placeholder="Club Name"
+                                    value={formData.name || ''}
+                                    onChange={onChange}
+                                    required={validation}
+                                />
+                                <Form.Control.Feedback type="invalid">
+                                    This field is required.
+                                </Form.Control.Feedback>
+                            </Form.Group>
+                        </Col>
+                        <Col sm={6}>
+                            <Form.Group className="mb-2">
+                                {/* <Form.Label className="text-body">Name</Form.Label> */}
+                                <Form.Control
+                                    type="text"
+                                    name="username"
+                                    placeholder="User Name"
+                                    value={formData.name || ''}
+                                    onChange={onChange}
+                                    required={validation}
+                                />
+                                <Form.Control.Feedback type="invalid">
+                                    This field is required.
+                                </Form.Control.Feedback>
+                            </Form.Group>
+                        </Col>
+                    </Row>
                     <br />
                     <h4>Login Details</h4>
                     <Row className="g-3 mb-3">

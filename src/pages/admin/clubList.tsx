@@ -107,7 +107,7 @@ const ClubList = () => {
     const total = Number(result.headers.get('X-Total-Count')) || 0;
     const dataWithStatus = result.data.map((item: any) => ({
       ...item,
-      paymentStatus: item.paymentId.status || 'not_requested',
+      paymentStatus: item.paymentId?.status || 'not_requested',
     }));
     return { data: dataWithStatus, total };
   }, []);
