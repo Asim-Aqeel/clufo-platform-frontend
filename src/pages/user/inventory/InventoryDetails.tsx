@@ -14,6 +14,7 @@ import usePaginatedTable from "hooks/usePaginatedTable";
 import { GenericTablecolumns } from "components/tables/genericTable";
 import AdvanceTableProvider from "providers/AdvanceTableProvider";
 import AdvanceTableFooter from "components/base/AdvanceTableFooter";
+import InventoryExpandedRow from "./inventoryExpandedRow";
 
 const STATIC_ASSIGNMENT_HISTORY = [
     { date: "June 12", description: "Assign to U19 women A", condition: "Good", assignedBy: "Admin" },
@@ -37,10 +38,14 @@ const InventoryDetails = () => {
     const [history, setHistory] = useState([]);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState(null);
+    const [expandedIndex, setExpandedIndex] = useState(null); // <-- Add this
 
+    const toggleExpand = (index) => {
+        setExpandedIndex(expandedIndex === index ? null : index);
+    };
     const fetchInventoryHistory = useCallback(async (page: number, perPage: number, sortBy?: string, order?: string) => {
         // let query = `/api/club/inventory/history?page=${page}&perPage=${perPage}&reference=assignedById,assignedTo,lastLogId`;
-        let query = `/api/club/inventory/history?page=${page}&perPage=${perPage}&sort=createdAt&reference=from,approvedBy&outer_FILTERS=inventoryId:${item._id}`;
+        let query = `/api/club/inventory/history?page=${page}&perPage=${perPage}&outer_sort=-createdAt&reference=from,approvedBy&outer_FILTERS=inventoryId:${item._id}`;
 
         if (sortBy) query += `&sort=${order === 'desc' ? '-' : ''}${sortBy}`;
         // if (searchTerm) query += `&search=${searchTerm}`;
@@ -191,7 +196,7 @@ const InventoryDetails = () => {
 
             <Row className="g-5">
 
-                {displayedItem.playerJerseyKits.generated.length > 0 && (
+                {/* {displayedItem.playerJerseyKits.generated.length > 0 && (
                     <Col lg={12}>
                         <div className="bg-white p-5 rounded-3 h-100">
                             <div className="mt-4">
@@ -239,8 +244,8 @@ const InventoryDetails = () => {
                             </div>
                         </div>
                     </Col>
-                )}
-
+                )} */}
+                <InventoryExpandedRow data={displayedItem} />
                 {/* Assignment History & Log Card */}
                 <Col lg={6}>
                     <div className="bg-white p-5 rounded-3 h-100">
@@ -306,10 +311,38 @@ const InventoryDetails = () => {
                                             displayDate = formatActivityDate(entry.createdAt);
                                             break;
 
-                                        case "Update": // This maps to "Item Condition Change to Good" in your image
-                                            // Assuming "Update" type with specific data means a condition change
-                                            descriptionContent = <span>Item Updated</span>;
-                                            conditionText = entry.data?.condition || "N/A";
+                                        // case "Update": // This maps to "Item Condition Change to Good" in your image
+                                        //     // Assuming "Update" type with specific data means a condition change
+                                        //     descriptionContent = <span>Item Updated</span>;
+                                        //     conditionText = entry.data?.condition || "N/A";
+                                        //     performedByContent = <span>Updated by <a href="#!">{performedByName || 'N/A'}</a></span>;
+                                        //     displayDate = formatActivityDate(entry.createdAt);
+                                        //     break;
+                                        case "Update":
+                                            const changes = entry.data?.changes || [];
+                                            descriptionContent = (
+                                                <div>
+                                                    {changes.length === 1 ? (
+                                                        <p className="mb-0">{changes[0]}</p>
+                                                    ) : (
+                                                        <div>
+                                                            <p className="mb-0">{changes.length} changes made</p>
+                                                            <button
+                                                                className="btn btn-link p-0 text-primary text-sm"
+                                                                onClick={() => setExpandedIndex(expandedIndex === index ? null : index)}
+                                                            >
+                                                                {expandedIndex === index ? "Hide Details" : "Show Details"}
+                                                            </button>
+                                                            {expandedIndex === index && (
+                                                                <ul className="mt-2 ms-3 text-muted" style={{ fontSize: "0.9rem" }}>
+                                                                    {changes.map((c, i) => <li key={i}>{c}</li>)}
+                                                                </ul>
+                                                            )}
+                                                        </div>
+                                                    )}
+                                                </div>
+                                            );
+                                            conditionText = entry.data?.condition || "Good"; // Assuming condition is based on data, otherwise "Good"
                                             performedByContent = <span>Updated by <a href="#!">{performedByName || 'N/A'}</a></span>;
                                             displayDate = formatActivityDate(entry.createdAt);
                                             break;

@@ -2,6 +2,7 @@ import classNames from 'classnames';
 import { useAdvanceTableContext } from 'providers/AdvanceTableProvider';
 import { Table, TableProps } from 'react-bootstrap';
 import { flexRender } from '@tanstack/react-table';
+import React from 'react';
 
 interface AdvanceTableProps {
   headerClassName?: string;
@@ -9,6 +10,7 @@ interface AdvanceTableProps {
   rowClassName?: string;
   tableProps?: TableProps;
   hasFooter?: boolean;
+  renderSubComponent?: (row: any) => React.ReactNode; // 🆕 Added
 }
 
 const AdvanceTable = ({
@@ -16,7 +18,8 @@ const AdvanceTable = ({
   bodyClassName,
   rowClassName,
   tableProps,
-  hasFooter
+  hasFooter,
+  renderSubComponent // 🆕 Accept prop
 }: AdvanceTableProps) => {
   const table = useAdvanceTableContext();
   const { getRowModel, getFlatHeaders, getFooterGroups } = table;
@@ -54,13 +57,24 @@ const AdvanceTable = ({
         </thead>
         <tbody className={bodyClassName}>
           {getRowModel().rows.map(row => (
-            <tr key={row.id} className={rowClassName}>
-              {row.getVisibleCells().map(cell => (
-                <td key={cell.id} {...cell.column.columnDef.meta?.cellProps}>
-                  {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                </td>
-              ))}
-            </tr>
+            <React.Fragment key={row.id}>
+              <tr className={rowClassName}>
+                {row.getVisibleCells().map(cell => (
+                  <td key={cell.id} {...cell.column.columnDef.meta?.cellProps}>
+                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                  </td>
+                ))}
+              </tr>
+
+              {/* 🆕 Render SubComponent if row is expanded */}
+              {row.getIsExpanded() && renderSubComponent && (
+                <tr>
+                  <td colSpan={row.getVisibleCells().length}>
+                    {renderSubComponent(row)}
+                  </td>
+                </tr>
+              )}
+            </React.Fragment>
           ))}
         </tbody>
         {hasFooter && (

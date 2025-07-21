@@ -245,7 +245,7 @@ const AddInventory = () => {
         newSubItems[index][field] = value;
         setFormData({ ...formData, subItems: newSubItems });
     };
-
+    const sizeOptions = ['XS', 'S', 'M', 'L', 'XL', 'XXL']
 
     useEffect(() => {
         const {
@@ -257,6 +257,9 @@ const AddInventory = () => {
             includeShirt,
             includeShort,
             includeSleeve,
+            shirtColor,
+            shortColor,
+            sleeveColor,
             generated: currentGenerated = []
         } = formData.playerJerseyKits;
 
@@ -266,28 +269,50 @@ const AddInventory = () => {
         if (includeShirt) includedItems.push('Shirt');
         if (includeShort) includedItems.push('Short');
         if (includeSleeve) includedItems.push('Sleeve');
+
         if (useQuantity && Number(quantityValue) > 0) {
             const quantity = parseInt(quantityValue, 10);
-            kits = Array.from({ length: quantity }, (_, i) => ({
-                kitNumber: i + 1,
-                includes: includedItems
-            }));
+            kits = Array.from({ length: quantity }, (_, i) => {
+                const existing = currentGenerated.find(k => k.kitNumber === i + 1);
+                return {
+                    kitNumber: i + 1,
+                    includes: includedItems,
+                    sizes: existing?.sizes || {},
+                    conditions: existing?.conditions || {},
+                    colors: existing?.colors || {
+                        shirt: includeShirt ? shirtColor || '' : '',
+                        short: includeShort ? shortColor || '' : '',
+                        sleeve: includeSleeve ? sleeveColor || '' : ''
+                    }
+                };
+            });
         }
 
         if (useNumRange && Number(rangeFrom) <= Number(rangeTo)) {
             const from = parseInt(rangeFrom, 10);
             const to = parseInt(rangeTo, 10);
-            kits = Array.from({ length: to - from + 1 }, (_, i) => ({
-                kitNumber: from + i,
-                includes: includedItems
-            }));
+            kits = Array.from({ length: to - from + 1 }, (_, i) => {
+                const kitNumber = from + i;
+                const existing = currentGenerated.find(k => k.kitNumber === kitNumber);
+                return {
+                    kitNumber,
+                    includes: includedItems,
+                    sizes: existing?.sizes || {},
+                    conditions: existing?.conditions || {},
+                    colors: existing?.colors || {
+                        shirt: includeShirt ? shirtColor || '' : '',
+                        short: includeShort ? shortColor || '' : '',
+                        sleeve: includeSleeve ? sleeveColor || '' : ''
+                    }
+                };
+            });
         }
-        // Prevent infinite loop by comparing old and new
+
         const prevKitsString = JSON.stringify(currentGenerated);
         const nextKitsString = JSON.stringify(kits);
 
         if (prevKitsString !== nextKitsString) {
-            setFormData((prev) => ({
+            setFormData(prev => ({
                 ...prev,
                 playerJerseyKits: {
                     ...prev.playerJerseyKits,
@@ -303,8 +328,12 @@ const AddInventory = () => {
         formData.playerJerseyKits.rangeTo,
         formData.playerJerseyKits.includeShirt,
         formData.playerJerseyKits.includeShort,
-        formData.playerJerseyKits.includeSleeve
+        formData.playerJerseyKits.includeSleeve,
+        formData.playerJerseyKits.shirtColor,
+        formData.playerJerseyKits.shortColor,
+        formData.playerJerseyKits.sleeveColor
     ]);
+
 
 
 
@@ -680,18 +709,8 @@ const AddInventory = () => {
                                         />
                                     </Form.Group>
                                 </Col>
-                                <Col md={6}>
-                                    <Form.Group controlId="color">
-                                        <Form.Control
-                                            type="text"
-                                            name="color"
-                                            placeholder="Color"
-                                            value={formData.color}
-                                            onChange={onChange}
-                                        />
-                                    </Form.Group>
-                                </Col>
-                                <Col xs={12}>
+
+                                <Col xs={6}>
                                     <Form.Group controlId="purchaseDate">
                                         <Form.Control
                                             type="date"
@@ -702,6 +721,17 @@ const AddInventory = () => {
                                         />
                                     </Form.Group>
                                 </Col>
+                                {formData.group !== "Set" && <Col md={12}>
+                                    <Form.Group controlId="color">
+                                        <Form.Control
+                                            type="text"
+                                            name="color"
+                                            placeholder="Color"
+                                            value={formData.color}
+                                            onChange={onChange}
+                                        />
+                                    </Form.Group>
+                                </Col>}
                                 <Col xs={12}>
                                     <Form.Group controlId="remarks">
                                         <Form.Control
@@ -787,6 +817,42 @@ const AddInventory = () => {
                                                             }
                                                         />
                                                     </Form.Group>
+                                                    <Row className="mt-0">
+                                                        {['shirt', 'short', 'sleeve'].map(item => {
+                                                            const capitalized = item.charAt(0).toUpperCase() + item.slice(1);
+                                                            const includeKey = `include${capitalized}`;
+                                                            const colorKey = `${item}Color`;
+
+                                                            if (!formData.playerJerseyKits[includeKey]) return null;
+
+                                                            return (
+                                                                <Col md={4} key={item}>
+                                                                    <Form.Label className="fw-semibold p-0">Enter Colors</Form.Label>
+
+                                                                    <Form.Group>
+                                                                        <Form.Label>{capitalized} Color</Form.Label>
+                                                                        <Form.Control
+                                                                            type="text"
+                                                                            placeholder={`Enter ${capitalized} Color`}
+                                                                            value={formData.playerJerseyKits[colorKey] || ''}
+                                                                            onChange={(e) => {
+                                                                                const value = e.target.value;
+                                                                                setFormData(prev => ({
+                                                                                    ...prev,
+                                                                                    playerJerseyKits: {
+                                                                                        ...prev.playerJerseyKits,
+                                                                                        [colorKey]: value
+                                                                                    }
+                                                                                }));
+                                                                            }}
+                                                                        />
+                                                                    </Form.Group>
+                                                                </Col>
+                                                            );
+                                                        })}
+                                                    </Row>
+
+
                                                     <Form.Label className="fw-semibold p-0">Kit Generation Method</Form.Label>
 
                                                     {/* Quantity Checkbox */}
@@ -881,29 +947,285 @@ const AddInventory = () => {
                                                             />
                                                         </div>
                                                     )}
+
+                                                    {/* Size Selection Checkboxes */}
+                                                    <div className="mb-3">
+                                                        <Form.Check
+                                                            type="checkbox"
+                                                            label="One Size"
+                                                            checked={formData.playerJerseyKits.oneSize || false}
+                                                            onChange={(e) => {
+                                                                const checked = e.target.checked;
+                                                                setFormData(prev => ({
+                                                                    ...prev,
+                                                                    playerJerseyKits: {
+                                                                        ...prev.playerJerseyKits,
+                                                                        oneSize: checked,
+                                                                        differentSizes: checked ? false : prev.playerJerseyKits.differentSizes,
+                                                                        // Reset sizes and generated if toggled
+                                                                        sizes: {},
+                                                                        generated: checked ? prev.playerJerseyKits.generated : prev.playerJerseyKits.generated
+                                                                    }
+                                                                }));
+                                                            }}
+                                                        />
+                                                        <Form.Check
+                                                            type="checkbox"
+                                                            label="Different Sizes"
+                                                            checked={formData.playerJerseyKits.differentSizes || false}
+                                                            onChange={(e) => {
+                                                                const checked = e.target.checked;
+                                                                setFormData(prev => ({
+                                                                    ...prev,
+                                                                    playerJerseyKits: {
+                                                                        ...prev.playerJerseyKits,
+                                                                        differentSizes: checked,
+                                                                        oneSize: checked ? false : prev.playerJerseyKits.oneSize,
+                                                                        // Clear one size sizes when toggled
+                                                                        sizes: {},
+                                                                        // You can reset or keep generated kits as needed
+                                                                        generated: prev.playerJerseyKits.generated
+                                                                    }
+                                                                }));
+                                                            }}
+                                                        />
+                                                    </div>
+                                                    {formData.playerJerseyKits.oneSize && (
+                                                        <>
+                                                            {/* One-Size: Set Size & Condition for All Kits */}
+                                                            {['shirt', 'short', 'sleeve'].map(item => {
+                                                                const capitalized = item.charAt(0).toUpperCase() + item.slice(1);
+                                                                const includeKey = `include${capitalized}`;
+                                                                if (!formData.playerJerseyKits[includeKey]) return null;
+
+                                                                // Get first value to populate selects (they should all match)
+                                                                const firstKit = formData.playerJerseyKits.generated[0] || {};
+                                                                const currentSize = firstKit.sizes?.[item] || '';
+                                                                const currentCondition = firstKit.conditions?.[item] || '';
+
+                                                                return (
+                                                                    <Form.Group key={item} className="mt-2">
+                                                                        <Row className="align-items-center">
+                                                                            <Col md={6}>
+                                                                                <Form.Label>{capitalized} Size</Form.Label>
+                                                                                <Form.Select
+                                                                                    value={currentSize}
+                                                                                    onChange={(e) => {
+                                                                                        const value = e.target.value;
+                                                                                        setFormData(prev => {
+                                                                                            const updatedGenerated = prev.playerJerseyKits.generated.map(kit => ({
+                                                                                                ...kit,
+                                                                                                sizes: {
+                                                                                                    ...kit.sizes,
+                                                                                                    [item]: value,
+                                                                                                }
+                                                                                            }));
+                                                                                            return {
+                                                                                                ...prev,
+                                                                                                playerJerseyKits: {
+                                                                                                    ...prev.playerJerseyKits,
+                                                                                                    generated: updatedGenerated,
+                                                                                                },
+                                                                                            };
+                                                                                        });
+                                                                                    }}
+                                                                                >
+                                                                                    <option value="">Select {capitalized} Size</option>
+                                                                                    {sizeOptions.map(sz => (
+                                                                                        <option key={sz} value={sz}>{sz}</option>
+                                                                                    ))}
+                                                                                </Form.Select>
+                                                                            </Col>
+                                                                            <Col md={6}>
+                                                                                <Form.Label>{capitalized} Condition</Form.Label>
+                                                                                <Form.Select
+                                                                                    value={currentCondition}
+                                                                                    onChange={(e) => {
+                                                                                        const value = e.target.value;
+                                                                                        setFormData(prev => {
+                                                                                            const updatedGenerated = prev.playerJerseyKits.generated.map(kit => ({
+                                                                                                ...kit,
+                                                                                                conditions: {
+                                                                                                    ...kit.conditions,
+                                                                                                    [item]: value,
+                                                                                                }
+                                                                                            }));
+                                                                                            return {
+                                                                                                ...prev,
+                                                                                                playerJerseyKits: {
+                                                                                                    ...prev.playerJerseyKits,
+                                                                                                    generated: updatedGenerated,
+                                                                                                },
+                                                                                            };
+                                                                                        });
+                                                                                    }}
+                                                                                >
+                                                                                    <option value="">Select {capitalized} Condition</option>
+                                                                                    {conditions.map(cond => (
+                                                                                        <option key={cond.id} value={cond.id}>{cond.name}</option>
+                                                                                    ))}
+                                                                                </Form.Select>
+                                                                            </Col>
+                                                                        </Row>
+                                                                    </Form.Group>
+                                                                );
+                                                            })}
+
+                                                            {/* Display Generated Kits */}
+                                                            {formData.playerJerseyKits.generated.length > 0 && (
+                                                                <div className="mt-4">
+                                                                    <h5 className="mb-3">Generated Kits</h5>
+                                                                    {formData.playerJerseyKits.generated.map((kit, kitIndex) => (
+                                                                        <div key={kitIndex} className="mb-3 p-3 border rounded">
+                                                                            <div className="d-flex justify-content-between align-items-center mb-2">
+                                                                                <div>
+                                                                                    <strong className="me-2">Kit #{kit.kitNumber}</strong>
+                                                                                    {kit.includes.length > 0 && (
+                                                                                        <small className="text-muted">Includes: {kit.includes.join(', ')}</small>
+                                                                                    )}
+                                                                                </div>
+                                                                                <span className="badge bg-secondary rounded-pill">
+                                                                                    {kit.includes.length} items
+                                                                                </span>
+                                                                            </div>
+
+                                                                            {['shirt', 'short', 'sleeve'].map(item => {
+                                                                                const capitalized = item.charAt(0).toUpperCase() + item.slice(1);
+                                                                                const includeKey = `include${capitalized}`;
+                                                                                if (!formData.playerJerseyKits[includeKey]) return null;
+
+                                                                                return (
+                                                                                    <Row key={item} className="align-items-center mb-2">
+                                                                                        <Col md={3}>
+                                                                                            <Form.Label className="mb-0 text-capitalize">{item} Size</Form.Label>
+                                                                                        </Col>
+                                                                                        <Col md={4}>
+                                                                                            <Form.Select
+                                                                                                value={kit.sizes?.[item] || ''}
+                                                                                                disabled
+                                                                                            >
+                                                                                                <option value="">Select {capitalized} Size</option>
+                                                                                                {sizeOptions.map(sz => (
+                                                                                                    <option key={sz} value={sz}>{sz}</option>
+                                                                                                ))}
+                                                                                            </Form.Select>
+                                                                                        </Col>
+                                                                                        <Col md={5}>
+                                                                                            <Form.Select
+                                                                                                value={kit.conditions?.[item] || ''}
+                                                                                                disabled
+                                                                                            >
+                                                                                                <option value="">Select Condition</option>
+                                                                                                {conditions.map(cond => (
+                                                                                                    <option key={cond.id} value={cond.id}>{cond.name}</option>
+                                                                                                ))}
+                                                                                            </Form.Select>
+                                                                                        </Col>
+                                                                                    </Row>
+                                                                                );
+                                                                            })}
+                                                                        </div>
+                                                                    ))}
+                                                                </div>
+                                                            )}
+                                                        </>
+                                                    )}
+
+
+                                                    {formData.playerJerseyKits.differentSizes && formData.playerJerseyKits.generated.length > 0 && (
+                                                        <div className="mt-4">
+                                                            <h5>Sizes and Conditions for each Generated Kit</h5>
+                                                            {formData.playerJerseyKits.generated.map((kit, kitIndex) => (
+                                                                <div key={kitIndex} className="mb-3 p-3 border rounded">
+                                                                    <h6>Kit #{kit.kitNumber}</h6>
+                                                                    {['shirt', 'short', 'sleeve'].map(item => {
+                                                                        const capitalized = item.charAt(0).toUpperCase() + item.slice(1);
+                                                                        const includeKey = `include${capitalized}`;
+                                                                        if (!formData.playerJerseyKits[includeKey]) return null;
+                                                                        console.log('object :>> ', kit.conditions?.[item]);
+                                                                        console.log('item :>> ', item);
+                                                                        console.log('kit.conditions :>> ', kit);
+                                                                        return (
+                                                                            <Row key={item} className="align-items-center mb-2">
+                                                                                <Col md={3}>
+                                                                                    <Form.Label className="mb-0 text-capitalize">{item} Size</Form.Label>
+                                                                                </Col>
+                                                                                <Col md={4}>
+                                                                                    <Form.Select
+                                                                                        value={kit.sizes?.[item] || ''}
+                                                                                        onChange={(e) => {
+                                                                                            const value = e.target.value;
+                                                                                            setFormData(prev => {
+                                                                                                const updatedGenerated = [...prev.playerJerseyKits.generated];
+                                                                                                updatedGenerated[kitIndex] = {
+                                                                                                    ...updatedGenerated[kitIndex],
+                                                                                                    sizes: {
+                                                                                                        ...updatedGenerated[kitIndex].sizes,
+                                                                                                        [item]: value,
+                                                                                                    },
+                                                                                                };
+                                                                                                return {
+                                                                                                    ...prev,
+                                                                                                    playerJerseyKits: {
+                                                                                                        ...prev.playerJerseyKits,
+                                                                                                        generated: updatedGenerated,
+                                                                                                    },
+                                                                                                };
+                                                                                            });
+                                                                                        }}
+                                                                                    >
+                                                                                        <option value="">Select {capitalized} Size</option>
+                                                                                        {sizeOptions.map(sz => (
+                                                                                            <option key={sz} value={sz}>{sz}</option>
+                                                                                        ))}
+                                                                                    </Form.Select>
+                                                                                </Col>
+                                                                                <Col md={5}>
+                                                                                    <Form.Select
+                                                                                        value={kit.conditions?.[item] || ''}
+                                                                                        onChange={(e) => {
+                                                                                            const value = e.target.value;
+                                                                                            setFormData(prev => {
+                                                                                                const updatedGenerated = [...prev.playerJerseyKits.generated];
+                                                                                                updatedGenerated[kitIndex] = {
+                                                                                                    ...updatedGenerated[kitIndex],
+                                                                                                    conditions: {
+                                                                                                        ...updatedGenerated[kitIndex].conditions,
+                                                                                                        [item]: value,
+                                                                                                    },
+                                                                                                };
+                                                                                                return {
+                                                                                                    ...prev,
+                                                                                                    playerJerseyKits: {
+                                                                                                        ...prev.playerJerseyKits,
+                                                                                                        generated: updatedGenerated,
+                                                                                                    },
+                                                                                                };
+                                                                                            });
+                                                                                        }}
+                                                                                    >
+                                                                                        <option value="">Select Condition</option>
+                                                                                        {conditions.map(cond => (
+                                                                                            <option key={cond.id} value={cond.id}>{cond.name}</option>
+                                                                                        ))}
+                                                                                    </Form.Select>
+                                                                                </Col>
+                                                                            </Row>
+                                                                        );
+                                                                    })}
+                                                                </div>
+                                                            ))}
+                                                        </div>
+                                                    )}
+
+
+
+
+
                                                 </div>
                                             </ListGroup.Item>
 
-                                            {formData.playerJerseyKits.generated.length > 0 && (
-                                                <div className="mt-4">
-                                                    <h5 className="mb-3">Generated Kits</h5>
-                                                    <ListGroup>
-                                                        {formData.playerJerseyKits.generated.map((kit, i) => (
-                                                            <ListGroup.Item key={i} className="d-flex justify-content-between align-items-center">
-                                                                <div>
-                                                                    <strong className="me-2">Kit #{kit.kitNumber}</strong>
-                                                                    {kit.includes.length > 0 && (
-                                                                        <small className="text-muted">
-                                                                            Includes: {kit.includes.join(', ')}
-                                                                        </small>
-                                                                    )}
-                                                                </div>
-                                                                <span className="badge bg-secondary rounded-pill">{kit.includes.length} items</span>
-                                                            </ListGroup.Item>
-                                                        ))}
-                                                    </ListGroup>
-                                                </div>
-                                            )}
+
 
                                         </ListGroup>
                                     </div>
@@ -922,6 +1244,7 @@ const AddInventory = () => {
                                                 </Button>
                                             </div>
                                         </h5>
+
                                         <ListGroup>
                                             {formData.goalkeeperKits.map((kit, index) => (
                                                 <ListGroup.Item key={kit.id} className="p-3 mb-2">
@@ -970,12 +1293,67 @@ const AddInventory = () => {
                                                                 />
                                                             </Form.Group>
                                                         </Col>
+
+                                                        {/* Size - changed to Select */}
+                                                        <Col md={5}>
+                                                            <Form.Group controlId={`size-${kit.id}`}>
+                                                                {/* <Form.Label>Size</Form.Label> */}
+                                                                <Form.Select
+                                                                    value={kit.sizes || ''}
+                                                                    onChange={(e) => {
+                                                                        const newGoalkeeperKits = [...formData.goalkeeperKits];
+                                                                        newGoalkeeperKits[index] = {
+                                                                            ...newGoalkeeperKits[index],
+                                                                            sizes: e.target.value,
+                                                                        };
+                                                                        setFormData(prev => ({
+                                                                            ...prev,
+                                                                            goalkeeperKits: newGoalkeeperKits,
+                                                                        }));
+                                                                    }}
+                                                                >
+                                                                    <option value="">Select Size</option>
+                                                                    {sizeOptions.map(sz => (
+                                                                        <option key={sz} value={sz}>{sz}</option>
+                                                                    ))}
+                                                                </Form.Select>
+                                                            </Form.Group>
+                                                        </Col>
+
+                                                        {/* Condition - remains Select */}
+                                                        <Col md={6}>
+                                                            <Form.Group controlId={`condition-${kit.id}`}>
+                                                                {/* <Form.Label>Condition</Form.Label> */}
+                                                                <Form.Select
+                                                                    value={kit.conditions || ''}
+                                                                    onChange={(e) => {
+                                                                        const newGoalkeeperKits = [...formData.goalkeeperKits];
+                                                                        newGoalkeeperKits[index] = {
+                                                                            ...newGoalkeeperKits[index],
+                                                                            conditions: e.target.value,
+                                                                        };
+                                                                        setFormData(prev => ({
+                                                                            ...prev,
+                                                                            goalkeeperKits: newGoalkeeperKits,
+                                                                        }));
+                                                                    }}
+                                                                >
+                                                                    <option value="">Select Condition</option>
+                                                                    {conditions.map(cond => (
+                                                                        <option key={cond.id} value={cond.id}>
+                                                                            {cond.name}
+                                                                        </option>
+                                                                    ))}
+                                                                </Form.Select>
+                                                            </Form.Group>
+                                                        </Col>
+
                                                         <Col md={1} className="d-flex justify-content-end">
                                                             <Button
                                                                 variant="link"
                                                                 className="p-0 text-danger"
                                                                 onClick={() => handleRemoveKitSet(kit.id)}
-                                                                disabled={formData.goalkeeperKits.length === 1} // Disable remove button if only one item
+                                                                disabled={formData.goalkeeperKits.length === 1}
                                                             >
                                                                 <UilTrashAlt size={20} />
                                                             </Button>
@@ -984,6 +1362,8 @@ const AddInventory = () => {
                                                 </ListGroup.Item>
                                             ))}
                                         </ListGroup>
+
+
                                     </div>
                                 </>
                             )}

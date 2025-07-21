@@ -3,6 +3,8 @@ import AdvanceTable from 'components/base/AdvanceTable';
 import AdvanceTableFooter from 'components/base/AdvanceTableFooter';
 import Avatar from 'components/base/Avatar';
 import { Link } from 'react-router-dom';
+import { UilAngleDown, UilAngleRight } from '@iconscout/react-unicons';
+import InventoryExpandedRow from 'pages/user/inventory/inventoryExpandedRow';
 
 export type ActionButton<T> = {
     label: string;
@@ -16,7 +18,25 @@ export const GenericTablecolumns = (
     actions?: ActionButton<any>[]
 ): ColumnDef<any>[] => {
     const dynamicColumns = Object.keys(headers).map((key) => {
-        if (key === 'email') {
+          if (key === 'expander') {
+            return {
+              id: 'expander',
+              header: () => null,
+              cell: ({ row }) =>
+                row.getCanExpand() ? (
+                  <button
+                    className="btn btn-sm btn-light d-flex align-items-center justify-content-center border shadow-sm p-0"
+                    {...{ onClick: row.getToggleExpandedHandler() }}
+                  >
+                    {row.getIsExpanded() ? <UilAngleDown size="16" /> : <UilAngleRight size="16" />}
+                  </button>
+                ) : null,
+              meta: {
+                headerProps: { style: { width: '40px' } },
+                cellProps: { className: 'text-center' },
+              },
+            }
+        } else if (key === 'email') {
             return {
                 accessorKey: key,
                 header: headers[key],
@@ -300,7 +320,12 @@ export const GenericTablecolumns = (
 const GenericTable = () => {
     return (
         <div>
-            <AdvanceTable tableProps={{ className: 'phoenix-table fs-9' }} />
+            <AdvanceTable
+              tableProps={{ className: 'phoenix-table fs-9' }}
+              renderSubComponent={(row) => (
+                <InventoryExpandedRow data={row.original.data} padding={"ps-8"} />
+              )}
+            />
             <AdvanceTableFooter pagination />
         </div>
     );

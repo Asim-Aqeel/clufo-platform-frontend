@@ -1,6 +1,6 @@
 import { useEffect, useState, useCallback } from 'react';
 import useAdvanceTable from './useAdvanceTable';
-import { SortingState } from '@tanstack/react-table';
+import { SortingState, ExpandedState } from '@tanstack/react-table';
 
 interface UsePaginatedTableProps<T> {
   fetchApi: (page: number, perPage: number, sortBy?: string, order?: 'asc' | 'desc') => Promise<{ data: T[]; total: number }>;
@@ -29,6 +29,7 @@ const usePaginatedTable = <T,>({
   const [currentPage, setCurrentPage] = useState(1);
   const [totalCount, setTotalCount] = useState(0);
   const [sorting, setSorting] = useState<SortingState>([]);
+  const [expanded, setExpanded] = useState<ExpandedState>({}); // ✅ added
 
   const loadData = useCallback(async () => {
     let sortBy: string | undefined;
@@ -64,14 +65,19 @@ const usePaginatedTable = <T,>({
     manualSorting: true,
     onSortingChange: setSorting,
     getRowId: (originalRow: T) => String(originalRow[idKey]),
+    getRowCanExpand: () => true, // ✅ required for expandable rows
     state: {
       pagination: {
         pageIndex: currentPage - 1,
         pageSize: pageSize,
       },
       sorting,
-      rowSelection: Object.fromEntries(selectedRows.map(id => [id[idKey], true])), 
+      rowSelection: Object.fromEntries(
+        selectedRows.map(id => [id[idKey], true])
+      ),
+      expanded, // ✅ add expanded state
     },
+    onExpandedChange: setExpanded, // ✅ handle row expansion
     onPaginationChange: (updater: any) => {
       let newPagination;
       if (typeof updater === 'function') {

@@ -17,6 +17,7 @@ import AssignInventoryModal from './AssignInventoryModal';
 import ReturnRequestReviewModal from './ReturnRquestReviewModal';
 
 const inventoryHeaders = {
+    ['expander']: '',
     ['data.serialNumber']: 'Item. #',
     ['data.itemName']: 'Name',
     ['data.purchaseDate']: 'Purchase Date',
@@ -34,7 +35,8 @@ const InventoryList = () => {
     const [statusFilter, setStatusFilter] = useState('');
     const [searchTerm, setSearchTerm] = useState('');
     const [showFilters, setShowFilters] = useState(true);
-
+    const [statuses, setStatuses] = useState([]);
+    const [assetTypes, setAssetTypes] = useState([]);
     const { isOpen, open, close } = useModal(); // For delete confirmation
     const { isOpen: isAssignModalOpen, open: openAssignModal, close: closeAssignModal } = useModal(); // For assign modal
     const { isOpen: isReturnReviewModalOpen, open: openReturnReviewModal, close: closeReturnReviewModal } = useModal(); // For return request review modal
@@ -51,8 +53,8 @@ const InventoryList = () => {
 
         if (sortBy) query += `&sort=${order === 'desc' ? '-' : ''}${sortBy}`;
         if (searchTerm) query += `&search=${searchTerm}`;
-        if (assetTypeFilter) query += `&assetType=${assetTypeFilter}`;
-        if (statusFilter) query += `&status=${statusFilter}`;
+        if (assetTypeFilter) query += `&filters=assetType:${assetTypeFilter}`;
+        if (statusFilter) query += `&outer_FILTERS=status:${statusFilter}`;
 
         const result = await apiCall(query, { method: 'GET' });
         setLoader(false);
@@ -162,7 +164,7 @@ const InventoryList = () => {
         {
             label: 'Delete',
             icon: UilTrash,
-            onClick: ( row: any) => deleteInventoryItem(row), // Corrected to pass row directly
+            onClick: (row: any) => deleteInventoryItem(row), // Corrected to pass row directly
             className: 'btn-outline-danger',
         },
     ];
@@ -177,10 +179,22 @@ const InventoryList = () => {
     });
 
     useEffect(() => {
+        setStatuses([{ id: "Available", name: "Available" }, { id: "Assigned", name: "Assigned" }, { id: "Damage", name: "Damage" }]);
+        setAssetTypes([{ id: "Practice Equipment", name: "Practice Equipment" }, { id: "office", name: "Office" }, { id: "ground Equipment", name: "Ground Equipment" }]);
+        loadDummy()   //dummy call to resolve error from backend 
         refresh();
 
         console.log("reload do")
-    }, [assetTypeFilter, statusFilter, searchTerm,  refreshPage]);
+    }, [assetTypeFilter, statusFilter, searchTerm, refreshPage]);
+
+    const loadDummy = async () => {
+        try {
+            await apiCall(`/api/club/member?page=1&perPage=1`, { method: 'GET' });
+            await apiCall(`/api/club/inventory/history?page=1&perPage=1`, { method: 'GET' });
+        } catch (err) {
+            console.error(err)
+        }
+    }
 
     const handleSearchInputChange = (e: ChangeEvent<HTMLInputElement>) => {
         const value = e.target.value || '';
@@ -224,10 +238,10 @@ const InventoryList = () => {
                                                 value={assetTypeFilter}
                                                 onChange={(e) => setAssetTypeFilter(e.target.value)}
                                             >
-                                                <option value="">Asset Type</option>
-                                                <option value="Practice Equipment">Practice Equipment</option>
-                                                <option value="Office">Office</option>
-                                                <option value="Ground Equipment">Ground Equipment</option>
+                                                <option value="">Select Asset Type</option> {/* Changed placeholder */}
+                                                {assetTypes.map((type) => (
+                                                    <option key={type.id} value={type.id}>{type.name}</option>
+                                                ))}
                                                 {/* Add more asset types as needed */}
                                             </Form.Select>
                                         </Col>
@@ -238,11 +252,10 @@ const InventoryList = () => {
                                                 value={statusFilter}
                                                 onChange={(e) => setStatusFilter(e.target.value)}
                                             >
-                                                <option value="">Status</option>
-                                                <option value="Available">Available</option>
-                                                <option value="Damage">Damage</option>
-                                                <option value="Audit Pending">Audit Pending</option>
-                                                <option value="Assigned">Assigned</option>
+                                                <option value="">Status</option> {/* Changed placeholder */}
+                                                {statuses.map((s) => (
+                                                    <option key={s.id} value={s.id}>{s.name}</option>
+                                                ))}
                                                 {/* Add more statuses as needed */}
                                             </Form.Select>
                                         </Col>

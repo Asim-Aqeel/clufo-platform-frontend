@@ -26,6 +26,7 @@ const UserInventoryCard: React.FC<{ userProfile: any }> = ({ userProfile }) => {
     const [showDetail, setShowDetail] = useState(true);
     const [showReturn, setShowReturn] = useState(false);
     const [showReport, setShowReport] = useState(false);
+    const [reload, DoReload] = useState(false);
     // Fetch inventory from API
     const fetchInventoryItems = async () => {
         try {
@@ -47,7 +48,7 @@ const UserInventoryCard: React.FC<{ userProfile: any }> = ({ userProfile }) => {
         if (userProfile?._id) {
             fetchInventoryItems();
         }
-    }, [userProfile]);
+    }, [userProfile,reload]);
 
     const handleCardClick = (item: InventoryItemDisplay) => {
         console.log("clicked")
@@ -95,6 +96,7 @@ const UserInventoryCard: React.FC<{ userProfile: any }> = ({ userProfile }) => {
 
             console.log('Return confirmed successfully:', result);
             closeAll()
+            DoReload((reload)=>!reload)
         } catch (error) {
             console.error('Error confirming return:', error);
             alert('Failed to confirm return: ' + (error.message || 'Unknown error'));
@@ -136,11 +138,11 @@ const UserInventoryCard: React.FC<{ userProfile: any }> = ({ userProfile }) => {
                                         <div className="text-sm text-gray-600 space-y-1">
                                             <p className="flex items-center mb-0">
                                                 <span className="text-yellow-500 ">&#9888;</span>
-                                                <a className=" mx-2">Report Damage</a>
+                                                <span className="text-primary mx-2">Report Damage</span>
                                             </p>
                                             <p className="flex items-center mb-0">
                                                 <span className="text-blue-500 mr-0">&#8634;</span>
-                                                <a className=" mx-3">Return Item</a>
+                                                <span className="text-primary mx-3">Return Item</span>
                                             </p>
                                         </div>
                                     </Card.Body>

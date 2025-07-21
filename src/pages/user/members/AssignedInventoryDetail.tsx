@@ -49,6 +49,8 @@ const AssignedInventoryDetail: React.FC<Props> = ({ isOpen, onClose, onReturn, o
                 className="w-100 py-2 fw-semibold"
                 style={{ backgroundColor: '#6f42c1', borderRadius: 8 }}
                 onClick={onReturn}
+                disabled={item?.status!="Assigned"}
+
               >
                 <i className="bi bi-arrow-return-left me-2" /> Return Item
               </Button>
@@ -58,6 +60,7 @@ const AssignedInventoryDetail: React.FC<Props> = ({ isOpen, onClose, onReturn, o
                 className="w-100 py-2 fw-semibold"
                 style={{ backgroundColor: '#6f42c1', borderRadius: 8 }}
                 onClick={onReport}
+                disabled={item?.status!="Assigned"}
               >
                 <i className="bi bi-exclamation-triangle-fill me-2" /> Report Damage
               </Button>
