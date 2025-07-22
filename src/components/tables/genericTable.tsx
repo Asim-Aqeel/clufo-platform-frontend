@@ -229,6 +229,28 @@ export const GenericTablecolumns = (
                     cellProps: { className: 'text-center' }
                 }
             };
+        } else if (headers[key] === 'Sponsor') {
+            return {
+                accessorKey: key,
+                header: headers[key],
+                cell: (info: any) => {
+                    const { data } = info.row.original;
+                    return (
+                        <Link to="#!" className=" d-flex align-items-center text-body">
+                            <Avatar src={data?.imageUrl} size="m" />
+                            <p className="mb-0 ms-3 text-body-emphasis fw-semibold">{data?.name}</p>
+                        </Link>
+                    );
+                },
+                meta: {
+                    headerProps: {
+                        style: { width: '15%', minWidth: '200px' },
+                        className: 'px-1'
+                    },
+                    cellProps: { className: 'align-middle white-space-nowrap py-2' }
+                }
+            }
+
         } else {
             return {
                 accessorKey: key,

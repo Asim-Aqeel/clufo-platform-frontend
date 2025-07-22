@@ -66,7 +66,7 @@ export const userRoutes: RouteItems[] = [
     {
       name: 'My Teams',
       active: true,
-      icon: 'user',
+      icon: 'shield',
       pages: [
         {
           name: 'Team List',
@@ -82,10 +82,10 @@ export const userRoutes: RouteItems[] = [
         },
       ]
     },
-     {
+    {
       name: 'Inventory',
       active: true,
-      icon: 'layers',
+      icon: 'package',
       pages: [
         {
           name: 'Inventory List',
@@ -110,7 +110,7 @@ export const userRoutes: RouteItems[] = [
     {
       name: 'Events',
       active: true,
-      icon: 'user',
+      icon: 'calendar',
       pages: [
         {
           name: 'Event Calendar',
@@ -127,22 +127,22 @@ export const userRoutes: RouteItems[] = [
       ]
     },
     {
-      name: 'Settings',
+      name: 'Sponsor',
       active: true,
-      icon: 'user',
+      icon: 'star',
       pages: [
         {
-          name: 'Payment',
+          name: 'Sponsor List',
           active: true,
-          path: '/settings/payment-list',
-          pathName: 'Payment List',
+          path: '/sponsors/sponsor-list',
+          pathName: 'Sponsor list',
         }
       ]
     },
-      {
+    {
       name: 'Wordpress',
       active: true,
-      icon: 'user',
+      icon: 'book-open',
       pages: [
         {
           name: 'Post',
@@ -152,6 +152,19 @@ export const userRoutes: RouteItems[] = [
         }
       ]
     },
+    {
+      name: 'Settings',
+      active: true,
+      icon: 'settings',
+      pages: [
+        {
+          name: 'Payment',
+          active: true,
+          path: '/settings/payment-list',
+          pathName: 'Payment List',
+        }
+      ]
+    }
     ]
   },
   {

@@ -14,6 +14,7 @@ interface FormData {
     content: string;
     status: string;
     category: string;
+    image: File | null;
 }
 
 const PostAdd = () => {
@@ -27,7 +28,8 @@ const PostAdd = () => {
         title: "",
         content: "",
         status: "",
-        category: ""
+        category: "",
+        image: null,
     });
 
     useEffect(() => {
@@ -44,10 +46,19 @@ const PostAdd = () => {
             event.stopPropagation();
         } else {
             try {
+                const data = new FormData();
+                data.append('title', formData.title);
+                data.append('content', formData.content);
+                data.append('status', formData.status);
+                data.append('category[]', formData.category);
+
+                if (formData.image) {
+                    data.append('image', formData.image);
+                }
                 if (editData) {
-                    await updatePaymentMethod()
+                    await updatePost(data)
                 } else {
-                    await createPaymentMethod()
+                    await createPost(data)
                 }
             } catch (error: any) {
                 toast.error(`Error: ${error.message || 'Something went wrong'}`);
@@ -57,25 +68,29 @@ const PostAdd = () => {
         setValidated(true);
     };
 
-    const createPaymentMethod = async () => {
+    const createPost = async (data: any) => {
         try {
-            await apiCall('/api/club/payment-method', {
+            const result = await apiCall('/api/club/w-post', {
                 method: 'POST',
-                body: { ...formData }
+                body: data
             });
-            navigate('/settings/payment-list');
+            if(result.data.success){
+                navigate('/wordpress/posts/list');
+            }
         } catch (error: any) {
             toast.error(`Error: ${error.message || 'Something went wrong'}`);
         }
     }
 
-    const updatePaymentMethod = async () => {
+    const updatePost = async (data: any) => {
         try {
-            await apiCall(`/api/club/payment-method/${_id}`, {
+            const result = await apiCall(`/api/club/w-post/${_id}`, {
                 method: 'PUT',
-                body: { ...formData }
+                body: data
             });
-            navigate('/settings/payment-list');
+            if(result.data.success){
+                navigate('/wordpress/posts/list');
+            }
         } catch (error: any) {
             toast.error(`Error: ${error.message || 'Something went wrong'}`);
         }
@@ -88,6 +103,14 @@ const PostAdd = () => {
             [name]: value
         }));
     };
+
+    const handleImageChange = (e: any) => {
+        const file = e.target.files[0];
+        setFormData(prev => ({
+            ...prev,
+            image: file,
+        }));
+    }
 
     return (
         <div className="mb-9">
@@ -172,6 +195,36 @@ const PostAdd = () => {
                                     </Form.Group>
                                 </Col>
                             </Row>
+
+                       <Row className="g-3 mb-4">
+    <Col sm={12}>
+        <Form.Group controlId="image">
+            <Form.Label>Upload Image</Form.Label>
+
+            {/* Show preview if formData.image is a URL */}
+            {typeof formData.image === 'string' && (
+                <div className="mb-2">
+                    <img
+                        src={formData.image}
+                        alt="Preview"
+                        style={{ width: 150, height: 'auto', borderRadius: 4 }}
+                    />
+                </div>
+            )}
+
+            <Form.Control
+                type="file"
+                name="image"
+                accept="image/*"
+                onChange={handleImageChange}
+                disabled={viewOnly}
+            />
+            <Form.Control.Feedback type="invalid">
+                Please upload an image.
+            </Form.Control.Feedback>
+        </Form.Group>
+    </Col>
+</Row>
 
                             <div className="d-flex justify-content-end mt-5">
                                 <Button variant="outline-primary" className="me-2 px-4 py-2" onClick={() => navigate('/wordpress/posts/list')}>

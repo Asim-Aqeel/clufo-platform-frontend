@@ -62,7 +62,7 @@ const ClubDetailsForm = ({ form }: { form: any }) => {
                                     type="text"
                                     name="username"
                                     placeholder="User Name"
-                                    value={formData.name || ''}
+                                    value={formData.username || ''}
                                     onChange={onChange}
                                     required={validation}
                                 />

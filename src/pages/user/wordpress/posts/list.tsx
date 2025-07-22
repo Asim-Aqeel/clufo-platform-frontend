@@ -69,13 +69,13 @@ const PostList = () => {
 
     const viewPaymentMethod = (a: any, row: any) => {
         navigate('/wordpress/posts/add', {
-            state: { _id: row._id, gateway: row.gateway, status: row.status, ...row?.data, viewOnly: true }
+            state: { _id: row._id, ...row?.data, viewOnly: true }
         });
     }
 
     const editPaymentMethod = (_e: any, row: any) => {
         navigate('/wordpress/posts/add', {
-            state: { _id: row._id, gateway: row.gateway, status: row.status, ...row?.data }
+            state: { _id: row._id, ...row?.data }
         });
     };
 
@@ -86,14 +86,14 @@ const PostList = () => {
 
     const handleDelete = async () => {
         setLoader(true)
-        const url = `/api/club/payment-method/${selectedRow?._id}`
+        const url = `/api/club/w-post/${selectedRow?._id}`
         const method = 'DELETE'
 
         try {
             await apiCall(url, { method });
             setLoader(false)
             refresh();
-            toast.success('Payment Method Deleted successfully!');
+            toast.success('Post Deleted successfully!');
             // optionally navigate or reset
         } catch (err: any) {
             toast.error(err.message);
@@ -104,20 +104,20 @@ const PostList = () => {
         {
             label: 'View',
             icon: UilEye,
-            onClick: (row: any) => viewPaymentMethod('edit', row),
+            onClick: (row: any) => viewPaymentMethod('view', row),
             className: 'btn-outline-primary',
 
         },
         {
             label: 'Edit',
             icon: UilEdit,
-            onClick: (row: any) => editPaymentMethod('reject', row),
+            onClick: (row: any) => editPaymentMethod('edit', row),
             className: 'btn-outline-warning',
         },
         {
             label: 'Delete',
             icon: UilTrash,
-            onClick: (row: any) => deleteMember('reject', row),
+            onClick: (row: any) => deleteMember('delete', row),
             className: 'btn-outline-danger',
         },
     ];

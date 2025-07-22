@@ -249,6 +249,8 @@ import PaymentList from 'pages/user/settings/paymentList';
 import PaymentAdd from 'pages/user/settings/paymentAdd';
 import PostList from 'pages/user/wordpress/posts/list';
 import PostAdd from 'pages/user/wordpress/posts/add';
+import SponsorAdd from 'pages/user/sponsors/sponsorAdd';
+import SponsorList from 'pages/user/sponsors/sponsorList';
 
 
 const routes: RouteObject[] = [
@@ -1394,15 +1396,15 @@ const routes: RouteObject[] = [
                 ]
               },
               {
-                path: '/settings',
+                path: '/sponsors',
                 children: [
                   {
-                    path: 'payment-list',
-                    element: <PaymentList />
+                    path: 'sponsor-list',
+                    element: <SponsorList />
                   },
                   {
-                    path: 'payment-add',
-                    element: <PaymentAdd />
+                    path: 'sponsor-add',
+                    element: <SponsorAdd />
                   }
                 ]
               },
@@ -1421,6 +1423,19 @@ const routes: RouteObject[] = [
                         element: <PostAdd />
                       }
                     ]
+                  }
+                ]
+              },
+              {
+                path: '/settings',
+                children: [
+                  {
+                    path: 'payment-list',
+                    element: <PaymentList />
+                  },
+                  {
+                    path: 'payment-add',
+                    element: <PaymentAdd />
                   }
                 ]
               },
