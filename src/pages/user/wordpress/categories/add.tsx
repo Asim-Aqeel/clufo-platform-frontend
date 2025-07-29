@@ -7,6 +7,7 @@ import { faLightbulb } from '@fortawesome/free-regular-svg-icons';
 import { apiCall } from "helpers/api";
 import { useLocation, useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
+import GenericFormLoader from "components/base/GenericFormLoader";
 
 
 interface FormData {
@@ -27,6 +28,7 @@ const CategoryAdd = () => {
         slug: "",
         description: ""
     });
+    const [loading, setLoading] = useState(false);
 
     useEffect(() => {
         if (editData) {
@@ -35,6 +37,7 @@ const CategoryAdd = () => {
     }, [editData]);
 
     const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+        setLoading(true)
         event.preventDefault();
         const form = event.currentTarget;
 
@@ -52,8 +55,8 @@ const CategoryAdd = () => {
                 toast.error(`Error: ${error.message || 'Something went wrong'}`);
             }
         }
-
         setValidated(true);
+        setLoading(false)
     };
 
     const createPost = async (data: any) => {
@@ -95,6 +98,7 @@ const CategoryAdd = () => {
     return (
         <div className="mb-9">
             <h2 className="mb-4">Add Category</h2>
+            {loading && <GenericFormLoader />}
             <Row>
                 <Col lg={8} xxl={9}>
                     <Form noValidate validated={validated} onSubmit={handleSubmit}>
