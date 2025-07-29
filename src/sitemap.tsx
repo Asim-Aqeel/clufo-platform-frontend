@@ -145,6 +145,12 @@ export const userRoutes: RouteItems[] = [
       icon: 'book-open',
       pages: [
         {
+          name: 'Category',
+          active: true,
+          path: '/wordpress/categories/list',
+          pathName: 'Category list',
+        },
+        {
           name: 'Post',
           active: true,
           path: '/wordpress/posts/list',

@@ -42,9 +42,7 @@ const PostList = () => {
     const { isOpen, open, close } = useModal();
     const [selectedRow, setSelectedRow] = useState(null as any);
     const [hasNoRecord, setHasNoRecord] = useState(false)
-    const [represhPage, setRefreshPage] = useState(false)
-    const [subTeams, setSubTeams] = useState([]);
-
+    const [syncBtnState, setSyncBtnState] = useState(false)
 
     const fetchPosts = useCallback(async (page: number, perPage: number, sortBy?: string, order?: string) => {
         let query = `/api/club/w-post?page=${page}&perPage=${perPage}`;
@@ -144,6 +142,7 @@ const PostList = () => {
 
     const syncPost = async () => {
         try {
+        setSyncBtnState(true)
         const result = await apiCall(`/api/club/w-post/sync`, { method: 'GET' });
         if(result.data.success) {
             toast.success('Posts synced successfully');
@@ -154,6 +153,7 @@ const PostList = () => {
         }catch (error) {
             toast.error('Failed to sync posts');
         }
+        setSyncBtnState(false)
     }
 
     return (
@@ -181,7 +181,7 @@ const PostList = () => {
                                         onClick={syncPost}
                                     >
                                         <UilPlus size="16" className="me-1" />
-                                        Sync
+                                        {syncBtnState ? "Sync in Progress" : "Sync"}
                                     </Button>
                                     <Button
                                         className="d-flex align-items-center"

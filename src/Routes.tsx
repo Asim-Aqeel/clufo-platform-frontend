@@ -251,6 +251,8 @@ import PostList from 'pages/user/wordpress/posts/list';
 import PostAdd from 'pages/user/wordpress/posts/add';
 import SponsorAdd from 'pages/user/sponsors/sponsorAdd';
 import SponsorList from 'pages/user/sponsors/sponsorList';
+import CategoryList from 'pages/user/wordpress/categories/list';
+import CategoryAdd from 'pages/user/wordpress/categories/add';
 
 
 const routes: RouteObject[] = [
@@ -1421,6 +1423,19 @@ const routes: RouteObject[] = [
                       {
                         path: 'add',
                         element: <PostAdd />
+                      }
+                    ]
+                  },
+                  {
+                    path: 'categories',
+                    children: [
+                      {
+                        path: 'list',
+                        element: <CategoryList />
+                      },
+                      {
+                        path: 'add',
+                        element: <CategoryAdd />
                       }
                     ]
                   }
