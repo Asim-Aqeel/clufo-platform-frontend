@@ -8,13 +8,13 @@ import { apiCall } from "helpers/api";
 import { useLocation, useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
 import CountryDropdown from "../members/createMember/CountryDropdown";
-
+import Select, { MultiValue } from 'react-select';
 
 interface FormData {
     image: File | null;
     previewImage: string | null;
     name?: string;
-    packageLevel?: string;
+    packageLevel?: string[];
     industry?: string;
     phone?: string;
     phoneCountry?: string;
@@ -30,7 +30,16 @@ interface FormData {
     contactPersonRemarks?: string;
 }
 
+interface OptionType {
+  value: string;
+  label: string;
+}
+
 const SponsorAdd = () => {
+    const packageOptions = ["Gold", "Silver", "Bronze"].map(item => ({
+    value: item,
+    label: item,
+    }));
     const navigate = useNavigate();
     const location = useLocation();
     const editData = location.state;
@@ -42,7 +51,7 @@ const SponsorAdd = () => {
         image: null as File | null,
         previewImage: editData?.imageUrl || null,
         name: '',
-        packageLevel: '',
+        packageLevel: [],
         industry: '',
         phone: '',
         phoneCountry: '',
@@ -57,6 +66,7 @@ const SponsorAdd = () => {
         contactPersonPhone: '',
         contactPersonRemarks: '',
     });
+    const [selectedLevels, setSelectedLevels] = useState<MultiValue<OptionType>>([]);
 
     useEffect(() => {
         if (editData) {
@@ -65,10 +75,18 @@ const SponsorAdd = () => {
                 previewImage: editData.imageUrl || null
             });
         }
+
+        // Map the strings to option objects for react-select
+        const selected = editData.packageLevel?.map((level: string) =>
+            packageOptions.find(opt => opt.value === level)
+        ).filter(Boolean) as { value: string; label: string }[];
+
+        setSelectedLevels(selected);
     }, [editData]);
 
     const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
+        const selectedValues: string[] = selectedLevels.map((item: any) => item.value);
         const form = event.currentTarget;
         if (form.checkValidity() === false) {
             console.log('Form is invalid');
@@ -79,11 +97,13 @@ const SponsorAdd = () => {
                 Object.entries(formData).forEach(([key, value]) => {
                     // Optional: skip previewImage if not needed on backend
                     if (key === 'previewImage') return;
-
+                    if (key === 'packageLevel') return;
                     if (value !== undefined && value !== null) {
                         data.append(key, value);
                     }
                 })
+
+                selectedValues.forEach(value => data.append('packageLevel[]', value));
                 if (editData) {
                     await updateSponsor(data)
                 } else {
@@ -251,18 +271,13 @@ const SponsorAdd = () => {
                                     </Form.Group>
 
                                     <Form.Group className="mb-3">
-                                        <Form.Control
-                                            as="select"
+                                        <Select
+                                            isMulti
                                             name="packageLevel"
-                                            value={formData.packageLevel || ''}
-                                            onChange={onChange}
-                                            required
-                                        >
-                                            <option value="">Select Package Level</option>
-                                            <option value="Gold">Gold</option>
-                                            <option value="Silver">Silver</option>
-                                            <option value="Bronze">Bronze</option>
-                                        </Form.Control>
+                                            options={packageOptions}
+                                            value={selectedLevels}
+                                            onChange={setSelectedLevels} 
+                                            />
                                     </Form.Group>
 
                                     <Form.Group>
