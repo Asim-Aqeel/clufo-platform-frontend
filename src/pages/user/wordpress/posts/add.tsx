@@ -8,6 +8,7 @@ import { apiCall } from "helpers/api";
 import { useLocation, useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
 import GenericFormLoader from "components/base/GenericFormLoader";
+import QuillEditor from "components/base/QuilEditor";
 
 
 interface FormData {
@@ -37,7 +38,15 @@ const PostAdd = () => {
 
     useEffect(() => {
         if (editData) {
-            setFormData(editData);
+            // Example: Parse `content` from HTML or JSON string (adjust based on your case)
+            const parsedContent = typeof editData.content === "string"
+                ? JSON.parse(editData.content) // Your custom function
+                : editData.content;
+
+            setFormData({
+                ...editData,
+                content: parsedContent,
+            });
         }
     }, [editData]);
 
@@ -63,7 +72,7 @@ const PostAdd = () => {
             try {
                 const data = new FormData();
                 data.append('title', formData.title);
-                data.append('content', formData.content);
+                data.append('content', JSON.stringify(formData.content));
                 data.append('status', formData.status);
                 data.append('category[]', formData.category);
 
@@ -128,6 +137,10 @@ const PostAdd = () => {
         }));
     }
 
+    const handleEditorChange = (value: any) => {
+        formData.content = value
+    };
+
     return (
         <div className="mb-9">
             <h2 className="mb-4">Add Post</h2>
@@ -156,21 +169,9 @@ const PostAdd = () => {
                             </Row>
                             <Row className="g-3 mb-4">
                                 <Col sm={12}>
-                                    <Form.Group controlId="content">
-                                       <Form.Control
-                                            as="textarea"
-                                            rows={4}  // Adjust the number of rows for height
-                                            name="content"
-                                            placeholder="Content"
-                                            value={formData.content}
-                                            onChange={onChange}
-                                            required
-                                            disabled={viewOnly}
-                                        />
-                                        <Form.Control.Feedback type="invalid">
-                                            Please Enter Content.
-                                        </Form.Control.Feedback>
-                                    </Form.Group>
+                                    <div className="">
+                                        <QuillEditor value={formData.content} onChange={handleEditorChange} readOnly={viewOnly}/>
+                                    </div>
                                 </Col>
                             </Row>
 
@@ -205,7 +206,7 @@ const PostAdd = () => {
                                         >
                                             <option value="">Select Category</option>
                                             {categories.map((category: any) => (
-                                                <option key={category._id} value={category._id}>
+                                                <option key={category._id} value={category.data.slug}>
                                                     {category.data.name}
                                                 </option>
                                             ))}
