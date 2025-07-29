@@ -74,14 +74,15 @@ const SponsorAdd = () => {
                 ...editData,
                 previewImage: editData.imageUrl || null
             });
+
+            // Map the strings to option objects for react-select
+            const selected = editData.packageLevel?.map((level: string) =>
+                packageOptions.find(opt => opt.value === level)
+            ).filter(Boolean) as { value: string; label: string }[];
+
+            setSelectedLevels(selected);
         }
 
-        // Map the strings to option objects for react-select
-        const selected = editData.packageLevel?.map((level: string) =>
-            packageOptions.find(opt => opt.value === level)
-        ).filter(Boolean) as { value: string; label: string }[];
-
-        setSelectedLevels(selected);
     }, [editData]);
 
     const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
