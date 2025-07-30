@@ -64,6 +64,26 @@ export const userRoutes: RouteItems[] = [
       ]
     },
     {
+  name: 'Product',
+  active: true,
+  icon: 'user',
+  pages: [
+    {
+      name: 'Dashboard',
+      active: true,
+      path: '/product/dashboard-layout',
+      pathName: 'dashboard-layout',
+    },
+    {
+      name: 'Product List',
+      active: true,
+      path: '/product/product-list',
+      pathName: 'product-list',
+    },
+  ]
+},
+
+    {
       name: 'My Teams',
       active: true,
       icon: 'shield',

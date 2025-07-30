@@ -137,7 +137,7 @@ import CardSignOut from 'pages/pages/authentication/card/SignOut';
 import CardResetPassword from 'pages/pages/authentication/card/ResetPassword';
 import CardTwoFA from 'pages/pages/authentication/card/TwoFA';
 import CardLockScreen from 'pages/pages/authentication/card/LockScreen';
-import Leads from 'pages/apps/crm/Leads';
+import Leads from 'pages/apps/crm/Leads'; 
 import Reports from 'pages/apps/crm/Reports';
 import AddContact from 'pages/apps/crm/AddContact';
 import PricingGrid from 'pages/pages/pricing/PricingGrid';
@@ -233,6 +233,9 @@ import ClubList from 'pages/admin/clubList';
 import CreateMember from 'pages/user/members/createMember';
 import TeamList from 'pages/user/teams/teamList';
 import MemberList from 'pages/user/members/memberList';
+import ProductList from 'pages/user/CRM/productList';
+import CreateProduct from 'pages/user/CRM/createProduct/product';
+import DashboardLayout from 'pages/user/CRM/createProduct/Dashboard';
 import AddTeam from 'pages/user/teams/AddTeam';
 import AddSubTeam from 'pages/user/teams/AddSubTeam';
 import TeamAssignment from 'pages/user/teams/TeamAssignment';
@@ -1387,6 +1390,25 @@ const routes: RouteObject[] = [
                     element: <WizardExample />
                   }
                 ]
+                
+              },
+               {
+                path: '/product',
+                children: [
+                  {
+                    path: 'dashboard-layout',
+                    element: <DashboardLayout/>
+                  },
+                  {
+                    path: 'product-list',
+                    element: <ProductList/> 
+                  },
+                  {
+                    path: 'create-product',
+                    element: <CreateProduct />  
+                  },
+                ]
+                
               },
               {
                 path: '/events',
