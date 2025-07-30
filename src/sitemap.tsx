@@ -139,6 +139,25 @@ export const userRoutes: RouteItems[] = [
         }
       ]
     },
+     {
+      name: 'Finance',
+      active: true,
+      icon: 'dollar-sign',
+      pages: [
+        {
+          name: 'Invoicing',
+          active: true,
+          path: '/finance/invoice-list',
+          pathName: 'Invoicing',
+        },
+         {
+          name: 'Expense',
+          active: true,
+          path: '/finance/expense-list',
+          pathName: 'Expense',
+        }
+      ]
+    },
     {
       name: 'Wordpress',
       active: true,

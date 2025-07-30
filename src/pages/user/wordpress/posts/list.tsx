@@ -65,19 +65,19 @@ const PostList = () => {
     }, [searchTerm]);
 
 
-    const viewPaymentMethod = (a: any, row: any) => {
+    const viewPost = (a: any, row: any) => {
         navigate('/wordpress/posts/add', {
             state: { _id: row._id, ...row?.data, viewOnly: true }
         });
     }
 
-    const editPaymentMethod = (_e: any, row: any) => {
+    const editPost = (_e: any, row: any) => {
         navigate('/wordpress/posts/add', {
             state: { _id: row._id, ...row?.data }
         });
     };
 
-    const deleteMember = (_e: any, row: any) => {
+    const deletePost = (_e: any, row: any) => {
         setSelectedRow(row);
         open();
     }
@@ -102,20 +102,20 @@ const PostList = () => {
         {
             label: 'View',
             icon: UilEye,
-            onClick: (row: any) => viewPaymentMethod('view', row),
+            onClick: (row: any) => viewPost('view', row),
             className: 'btn-outline-primary',
 
         },
         {
             label: 'Edit',
             icon: UilEdit,
-            onClick: (row: any) => editPaymentMethod('edit', row),
+            onClick: (row: any) => editPost('edit', row),
             className: 'btn-outline-warning',
         },
         {
             label: 'Delete',
             icon: UilTrash,
-            onClick: (row: any) => deleteMember('delete', row),
+            onClick: (row: any) => deletePost('delete', row),
             className: 'btn-outline-danger',
         },
     ];

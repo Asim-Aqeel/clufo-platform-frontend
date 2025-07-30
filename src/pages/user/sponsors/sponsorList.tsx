@@ -44,19 +44,19 @@ const SponsorList = () => {
         return { data: result.data, total };
     }, [searchTerm]);
 
-    const viewPaymentMethod = (a: any, row: any) => {
+    const viewSponsor = (a: any, row: any) => {
         navigate('/sponsors/sponsor-add', {
             state: { _id: row._id, ...row?.data, viewOnly: true }
         });
     }
 
-    const editPaymentMethod = (_e: any, row: any) => {
+    const editSponsor = (_e: any, row: any) => {
         navigate('/sponsors/sponsor-add', {
             state: { _id: row._id, ...row?.data }
         });
     };
 
-    const deleteMember = (_e: any, row: any) => {
+    const deleteSponsor = (_e: any, row: any) => {
         setSelectedRow(row);
         open();
     }
@@ -81,20 +81,20 @@ const SponsorList = () => {
         {
             label: 'View',
             icon: UilEye,
-            onClick: (row: any) => viewPaymentMethod('view', row),
+            onClick: (row: any) => viewSponsor('view', row),
             className: 'btn-outline-primary',
 
         },
         {
             label: 'Edit',
             icon: UilEdit,
-            onClick: (row: any) => editPaymentMethod('edit', row),
+            onClick: (row: any) => editSponsor('edit', row),
             className: 'btn-outline-warning',
         },
         {
             label: 'Delete',
             icon: UilTrash,
-            onClick: (row: any) => deleteMember('delete', row),
+            onClick: (row: any) => deleteSponsor('delete', row),
             className: 'btn-outline-danger',
         },
     ];

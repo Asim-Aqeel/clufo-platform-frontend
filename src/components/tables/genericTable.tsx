@@ -49,14 +49,14 @@ export const GenericTablecolumns = (
                     cellProps: { className: 'white-space-nowrap' }
                 }
             };
-        } else if (key === 'status') {
+        } else if (key === 'status' || key === "data.status") {
             return {
                 accessorKey: key,
                 header: headers[key],
                 cell: (info: any) => {
-                    const status = info.row.original.status;
+                    const status = info.row.original.status || info.row.original.data.status;
 
-                    const statusMap: Record<'active' | 'inactive' | 'pending' | 'banned' | 'approved' | 'rejected' | 'assigned' | 'available' | 'damage' | 'return pending' | 'report damage review', string> = {
+                    const statusMap: Record<'active' | 'inactive' | 'pending' | 'banned' | 'approved' | 'rejected' | 'assigned' | 'available' | 'damage' | 'return pending' | 'report damage review' | 'paid' | 'unpaid' | 'partiallypaid' | 'draft', string> = {
                         active: 'success',
                         inactive: 'secondary',
                         pending: 'warning',
@@ -67,7 +67,12 @@ export const GenericTablecolumns = (
                         available: 'success',
                         damage: 'danger',
                         'return pending': 'warning',
-                        'report damage review': 'warning'
+                        'report damage review': 'warning',
+                        paid: 'success',
+                        unpaid: 'danger',
+                        "partiallypaid": 'warning',
+                        draft: "secondary"
+
                     };
 
                     const key = status?.toLowerCase() as keyof typeof statusMap;

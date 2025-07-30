@@ -253,6 +253,10 @@ import SponsorAdd from 'pages/user/sponsors/sponsorAdd';
 import SponsorList from 'pages/user/sponsors/sponsorList';
 import CategoryList from 'pages/user/wordpress/categories/list';
 import CategoryAdd from 'pages/user/wordpress/categories/add';
+import InvoiceList from 'pages/user/finance/invoicing/invoiceList';
+import InvoiceAdd from 'pages/user/finance/invoicing/invoiceAdd';
+import ExpenseList from 'pages/user/finance/expense/expenseList';
+import ExpenseAdd from 'pages/user/finance/expense/expenseAdd';
 
 
 const routes: RouteObject[] = [
@@ -1394,6 +1398,27 @@ const routes: RouteObject[] = [
                   {
                     path: 'add-event',
                     element: <AddEvent />
+                  }
+                ]
+              },
+              {
+                path: '/finance',
+                children: [
+                  {
+                    path: 'invoice-list',
+                    element: <InvoiceList />
+                  },
+                  {
+                    path: 'invoice-add',
+                    element: <InvoiceAdd />
+                  },
+                  {
+                    path: 'expense-list',
+                    element: <ExpenseList />
+                  },
+                  {
+                    path: 'expense-add',
+                    element: <ExpenseAdd />
                   }
                 ]
               },

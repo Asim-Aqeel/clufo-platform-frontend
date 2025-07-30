@@ -54,19 +54,19 @@ const CategoryList = () => {
     }, [searchTerm]);
 
 
-    const viewPaymentMethod = (a: any, row: any) => {
+    const viewCategory = (a: any, row: any) => {
         navigate('/wordpress/categories/add', {
             state: { _id: row._id, ...row?.data, viewOnly: true }
         });
     }
 
-    const editPaymentMethod = (_e: any, row: any) => {
+    const editCategory = (_e: any, row: any) => {
         navigate('/wordpress/categories/add', {
             state: { _id: row._id, ...row?.data }
         });
     };
 
-    const deleteMember = (_e: any, row: any) => {
+    const deleteCategory = (_e: any, row: any) => {
         setSelectedRow(row);
         open();
     }
@@ -91,20 +91,20 @@ const CategoryList = () => {
         {
             label: 'View',
             icon: UilEye,
-            onClick: (row: any) => viewPaymentMethod('view', row),
+            onClick: (row: any) => viewCategory('view', row),
             className: 'btn-outline-primary',
 
         },
         {
             label: 'Edit',
             icon: UilEdit,
-            onClick: (row: any) => editPaymentMethod('edit', row),
+            onClick: (row: any) => editCategory('edit', row),
             className: 'btn-outline-warning',
         },
         {
             label: 'Delete',
             icon: UilTrash,
-            onClick: (row: any) => deleteMember('delete', row),
+            onClick: (row: any) => deleteCategory('delete', row),
             className: 'btn-outline-danger',
         },
     ];
