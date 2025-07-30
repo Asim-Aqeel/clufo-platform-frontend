@@ -233,9 +233,9 @@ import ClubList from 'pages/admin/clubList';
 import CreateMember from 'pages/user/members/createMember';
 import TeamList from 'pages/user/teams/teamList';
 import MemberList from 'pages/user/members/memberList';
-import ProductList from 'pages/user/CRM/productList';
-import CreateProduct from 'pages/user/CRM/createProduct/product';
-import DashboardLayout from 'pages/user/CRM/createProduct/Dashboard';
+import ProductList from 'pages/user/shop/productList';
+import CreateProduct from 'pages/user/shop/productAdd';
+import DashboardLayout from 'pages/user/shop/Dashboard';
 import AddTeam from 'pages/user/teams/AddTeam';
 import AddSubTeam from 'pages/user/teams/AddSubTeam';
 import TeamAssignment from 'pages/user/teams/TeamAssignment';
@@ -1393,7 +1393,7 @@ const routes: RouteObject[] = [
                 
               },
                {
-                path: '/product',
+                path: '/shop',
                 children: [
                   {
                     path: 'dashboard-layout',

@@ -149,14 +149,6 @@ const InvoiceList = () => {
                                 </Col>
 
                                 <Col xs={12} md="auto" className="d-flex justify-content-end gap-2">
-                                    {/* <Button
-                                        className="d-flex align-items-center"
-                                        variant="outline-primary"
-                                        onClick={syncPost}
-                                    >
-                                        <UilPlus size="16" className="me-1" />
-                                        {syncBtnState ? "Sync in Progress" : "Sync"}
-                                    </Button> */}
                                     <Button
                                         className="d-flex align-items-center"
                                         variant="outline-primary"

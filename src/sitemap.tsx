@@ -64,20 +64,20 @@ export const userRoutes: RouteItems[] = [
       ]
     },
     {
-  name: 'Product',
+  name: 'Shop',
   active: true,
   icon: 'user',
   pages: [
     {
       name: 'Dashboard',
       active: true,
-      path: '/product/dashboard-layout',
+      path: '/shop/dashboard-layout',
       pathName: 'dashboard-layout',
     },
     {
       name: 'Product List',
       active: true,
-      path: '/product/product-list',
+      path: '/shop/product-list',
       pathName: 'product-list',
     },
   ]

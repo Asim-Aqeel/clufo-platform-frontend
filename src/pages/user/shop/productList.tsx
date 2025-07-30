@@ -32,7 +32,7 @@ const ProductList = () => {
   const [statusFilter, setStatusFilter] = useState('');
   const [searchTerm, setSearchTerm] = useState('');
   const { isOpen, open, close } = useModal();
-  const [selectedRow, setSelectedRow] = useState(null);
+  const [selectedRow, setSelectedRow] = useState(null as any);
   const [hasNoRecord, setHasNoRecord] = useState(false);
   const [refreshPage, setRefreshPage] = useState(false);
 
@@ -62,13 +62,13 @@ const ProductList = () => {
 
   const viewProduct = (a: any, row: any) => {
     console.warn(row, "testing")
-    navigate('/product/create-product', {
+    navigate('/shop/create-product', {
       state: { _id: row._id, ...row?.data, viewOnly: true }
     });
   }
 
   const editProduct = (a: any, row: any) => {
-    navigate('/product/create-product', {
+    navigate('/shop/create-product', {
       state: { _id: row._id, ...row?.data }
     });
   };
@@ -143,7 +143,7 @@ const ProductList = () => {
 
   return (
           <div>
-              <PageBreadcrumb items={[{ label: 'Product List', url: '/product/product-list' }]} />
+              <PageBreadcrumb items={[{ label: 'Product List', url: '/shop/product-list' }]} />
               <div className="mb-9">
                   <h2 className="mb-5">Product List</h2>
                   <AdvanceTableProvider {...table}>
@@ -163,7 +163,7 @@ const ProductList = () => {
                                       <Button
                                           className="d-flex align-items-center"
                                           variant="outline-primary"
-                                          onClick={() => navigate('/product/create-product')}
+                                          onClick={() => navigate('/shop/create-product')}
                                       >
                                           <UilPlus size="16" className="me-1" />
                                           Add Product 

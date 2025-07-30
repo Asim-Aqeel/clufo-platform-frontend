@@ -19,7 +19,9 @@ interface FormData {
     status: string;
     isRecurring: boolean;
     recuringCycle: string;
-    lineItems: any
+    lineItems: any;
+    discountType: string;
+    discount: string
 }
 
 type LineItem = {
@@ -46,7 +48,9 @@ const InvoiceAdd = () => {
         status: "",
         isRecurring: false,
         recuringCycle: "",
-        lineItems: []
+        lineItems: [],
+        discountType: "",
+        discount: ""
     });
     const [loading, setLoading] = useState(false);
     const [showLineItems, setShowLineItems] = useState(false);
@@ -160,8 +164,8 @@ const InvoiceAdd = () => {
     const calculateTotal = () => {
         const subTotal = calculateSubTotal();
         const tax = calculateTax();
-        const discount = 0; // Replace with your discount logic if needed
-        return subTotal + tax - discount;
+        const discount = Number(formData.discount || editData.discount) || 0; // ✅ Use discount from formData
+        return Math.max(subTotal + tax - discount, 0); // Prevent negative totals
     };
 
     return (
@@ -275,18 +279,22 @@ const InvoiceAdd = () => {
                                     />
                                 </Col>
                                 <Col sm={4}>
-                                    <Form.Group controlId="recuringCycle">
-                                        <Form.Control
-                                            type="text"
+                                      <Form.Group controlId="recuringCycle">
+                                        <Form.Select
                                             name="recuringCycle"
-                                            placeholder="Recuring Cycle"
                                             value={formData.recuringCycle}
                                             onChange={onChange}
                                             required
                                             disabled={viewOnly}
-                                        />
+                                        >
+                                            <option value="">Select Cycle</option>
+                                            <option value="day">Day</option>
+                                            <option value="month">Month</option>
+                                            <option value="year">Year</option>
+
+                                        </Form.Select>
                                         <Form.Control.Feedback type="invalid">
-                                            Please Enter Time Period
+                                            Please select Cycle.
                                         </Form.Control.Feedback>
                                     </Form.Group>
                                 </Col>
@@ -401,14 +409,45 @@ const InvoiceAdd = () => {
 
 
                                     {/* Discount + Totals */}
-                                    <Row className="justify-content-end">
-                                        <Col sm={4}>
-                                            {/* Discount inputs if any */}
+                                    <Row className="g-0 justify-content-end">
+                                        <Col sm={3}>
+                                            <Form.Group controlId="discountType">
+                                                <Form.Select
+                                                    name="discountType"
+                                                    value={formData.discountType}
+                                                    onChange={onChange}
+                                                    disabled={viewOnly}
+                                                >
+                                                    <option value="">Select Discount</option>
+                                                    <option value="day">Day</option>
+                                                    <option value="month">Month</option>
+                                                    <option value="year">Year</option>
+
+                                                </Form.Select>
+                                                <Form.Control.Feedback type="invalid">
+                                                    Please select Cycle.
+                                                </Form.Control.Feedback>
+                                            </Form.Group>
+                                        </Col>
+                                        <Col sm={2}>
+                                            <Form.Group controlId="discount">
+                                                <Form.Control
+                                                    type="number"
+                                                    name="discount"
+                                                    placeholder="0.00"
+                                                    value={formData.discount}
+                                                    onChange={onChange}
+                                                    disabled={viewOnly}
+                                                />
+                                                <Form.Control.Feedback type="invalid">
+                                                    Please Enter Discount
+                                                </Form.Control.Feedback>
+                                            </Form.Group>
                                         </Col>
                                         <Col sm={4}>
                                             <div className="text-end">
                                                 <div>Sub Total: £{calculateSubTotal().toFixed(2)}</div>
-                                                <div>Discount: £0.00</div>
+                                                <div>Discount: £{Number(formData.discount).toFixed(2)}</div>
                                                 <div>Tax: £{calculateTax().toFixed(2)}</div>
                                                 <div><strong>Total: £{calculateTotal().toFixed(2)}</strong></div>
                                             </div>

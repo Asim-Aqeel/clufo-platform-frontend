@@ -124,7 +124,7 @@ const CreateProduct: React.FC = () => {
         method: 'POST',
         body: data
       });
-      navigate('/product/product-list');
+      navigate('/shop/product-list');
     } catch (error: any) {
       toast.error(`Error: ${error.message || 'Something went wrong'}`);
     }
@@ -132,11 +132,11 @@ const CreateProduct: React.FC = () => {
 
   const updateProduct = async (data: any) => {
     try {
-      await apiCall(`/product/product-list/${_id}`, {
+      await apiCall(`/product/${_id}`, {
         method: 'PUT',
         body: data
       });
-      navigate('/product/product-list');
+      navigate('/shop/product-list');
     } catch (error: any) {
       toast.error(`Error: ${error.message || 'Something went wrong'}`);
     }
@@ -295,53 +295,60 @@ const CreateProduct: React.FC = () => {
 
                   <Col md={9}>
                     <div
-                      className={`p-4 border rounded bg-light text-center d-flex flex-column align-items-center justify-content-center ${errors.image ? 'border-danger' : ''}`}
-                      style={{ position: "relative", cursor: "pointer", height: 150 }}
-                      onClick={() => !formData.previewImage && document.getElementById('product-image')?.click()}
+                      className={`d-flex align-items-center justify-content-center border rounded p-3 position-relative flex-column ${errors.image ? 'border-danger' : 'border-secondary'
+                        }`}
+                      style={{
+                        height: 180,
+                        overflow: 'hidden',
+                        backgroundColor: '#fafafa',
+                        cursor: 'pointer',
+                      }}
+                      onClick={() => document.getElementById('product-image')?.click()}
                     >
-                      <label
-                        htmlFor="product-image"
-                        style={{ cursor: "pointer", display: formData.previewImage ? "none" : "block" }}
-                      >
-                        <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
-                          <path d="M20 28V12M20 12L13 19M20 12L27 19" stroke="#8A8A8A" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                        </svg>
-                        <p className="mt-2 text-muted">
-                          Drop file here or <span className="upload-link text-primary">upload</span> your image
-                        </p>
-                        <small className="text-muted">Recommended size: 200 × 200 px</small>
-                      </label>
+                      {!formData.previewImage && (
+                        <div className="text-center">
+                          <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                            <path
+                              d="M20 28V12M20 12L13 19M20 12L27 19"
+                              stroke="#8A8A8A"
+                              strokeWidth="2"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            />
+                          </svg>
+                          <p className="mt-2 text-muted">
+                            Drop file here or <span className="text-primary fw-semibold">Upload</span> your logo
+                          </p>
+                          <small className="text-muted">Recommended size: 200 × 200 px</small>
+                        </div>
+                      )}
 
                       <input
                         type="file"
                         id="product-image"
-                        style={{ display: "none" }}
+                        style={{ display: 'none' }}
                         onChange={handleFileChange}
                         accept="image/*"
                         required={!editData && !formData.previewImage}
                       />
 
                       {formData.previewImage && (
-                        <div style={{ marginTop: 10, position: 'relative' }}>
+                        <div className="position-relative w-100 h-100">
                           <img
                             src={formData.previewImage}
-                            alt="Product Image"
-                            style={{ width: "100%", height: "150px", objectFit: "contain" }}
+                            alt="Sponsor Logo"
+                            className="w-100 h-100"
+                            style={{ objectFit: 'contain' }}
                           />
                           <Button
                             variant="danger"
                             size="sm"
-                            style={{
-                              position: 'absolute',
-                              top: 5,
-                              right: 5,
-                              padding: '0 6px',
-                              fontSize: 12,
-                            }}
                             onClick={(e) => {
                               e.stopPropagation();
                               handleRemoveImage();
                             }}
+                            className="position-absolute"
+                            style={{ top: 8, right: 8, padding: '0 6px', fontSize: 14 }}
                             title="Remove"
                           >
                             ×
@@ -583,7 +590,7 @@ const CreateProduct: React.FC = () => {
 
                 {/* Submit Buttons */}
                 <div className="d-flex justify-content-end">
-                  <Button variant="light" className="me-3" onClick={() => navigate('/product/product-list')}>Save Draft</Button>
+                  <Button variant="outline-primary" className="me-2 px-4 py-2" onClick={() => navigate('/shop/product-list')}>Cancel</Button>
                   <Button variant="primary" type="submit" disabled={viewOnly}>
                     {editData ? "Update Product" : "Add Product"}
                   </Button>
